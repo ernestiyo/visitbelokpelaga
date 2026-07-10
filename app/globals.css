@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+:root {
+  --background: #fafaf8;
+  --foreground: #0f1e11;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  /* Fonts — Konkhmer Sleokchher (body), Sanggar (display/hero) */
+  --font-sans: var(--font-konkhmer-sleokchher);
+  --font-display: var(--font-sanggar);
+
+  /* Typography scale — display/hero (Sanggar) turun ke caption (label) */
+  --text-colossal: 8rem;
+  --text-colossal--line-height: 0.9;
+  --text-hero: 4.5rem;
+  --text-hero--line-height: 1.05;
+  --text-display: 3rem;
+  --text-display--line-height: 1.1;
+  --text-title: 2rem;
+  --text-title--line-height: 1.2;
+  --text-subtitle: 1.25rem;
+  --text-subtitle--line-height: 1.5;
+  --text-caption: 0.8125rem;
+  --text-caption--line-height: 1.4;
+
+  /* Spacing scale tambahan — padding section konsisten */
+  --spacing-section-sm: 4rem;
+  --spacing-section: 6rem;
+  --spacing-section-lg: 8rem;
+
+  /* Spacing untuk teknik overlap/bleed antar section (Editorial Travelogue) */
+  --spacing-bleed-sm: 3rem;
+  --spacing-bleed: 6rem;
+
+  /* Dark — hijau tua hampir hitam, warna gelap utama identitas */
+  --color-dark-900: #081910;
+  --color-dark-800: #0f1e11;
+  --color-dark-700: #162817;
+  --color-dark-50: #f0f4f1;
+
+  /* Gold — aksen utama */
+  --color-gold-50: #fffdf0;
+  --color-gold-400: #fad75a;
+  --color-gold-500: #f0c635;
+  --color-gold-600: #d4a800;
+
+  /* Red — aksen sekunder */
+  --color-red-50: #fdf2f2;
+  --color-red-500: #b91c1c;
+  --color-red-700: #9e1818;
+
+  /* Cream — netral hangat, background utama & teks muted */
+  --color-cream-50: #fafaf8;
+  --color-cream-100: #f5f3ee;
+  --color-cream-200: #eae7e0;
+  --color-cream-500: #6b6b5e;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

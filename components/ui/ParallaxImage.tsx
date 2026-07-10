@@ -1,0 +1,78 @@
+"use client";
+
+import Image from "next/image";
+import { useEffect, useRef } from "react";
+import { cn } from "@/lib/utils";
+
+export interface ParallaxImageProps {
+  src: string;
+  alt: string;
+  /** WAJIB sertakan posisi (relative/absolute) — komponen ini sengaja tidak
+   * memaksakan salah satunya supaya tidak bentrok dengan className caller
+   * (mis. "absolute inset-0" di atas parent yang sudah relative). */
+  className?: string;
+  /** Jarak translateY maksimum dalam px saat elemen melewati viewport */
+  intensity?: number;
+  sizes?: string;
+}
+
+export function ParallaxImage({
+  src,
+  alt,
+  className,
+  intensity = 40,
+  sizes = "100vw",
+}: ParallaxImageProps) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const layerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const container = containerRef.current;
+    const layer = layerRef.current;
+    if (!container || !layer) return;
+
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    if (prefersReducedMotion) return;
+
+    let rafId: number | null = null;
+
+    function updateTransform() {
+      rafId = null;
+      if (!container || !layer) return;
+
+      const rect = container.getBoundingClientRect();
+      const viewportHeight = window.innerHeight;
+      const progress = Math.min(
+        Math.max(
+          (viewportHeight - rect.top) / (viewportHeight + rect.height),
+          0,
+        ),
+        1,
+      );
+      const translateY = (progress - 0.5) * 2 * intensity;
+      layer.style.transform = `translateY(${translateY}px) scale(1.15)`;
+    }
+
+    function onScroll() {
+      if (rafId !== null) return;
+      rafId = requestAnimationFrame(updateTransform);
+    }
+
+    updateTransform();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (rafId !== null) cancelAnimationFrame(rafId);
+    };
+  }, [intensity]);
+
+  return (
+    <div ref={containerRef} className={cn("overflow-hidden", className)}>
+      <div ref={layerRef} className="absolute inset-0">
+        <Image src={src} alt={alt} fill sizes={sizes} className="object-cover" />
+      </div>
+    </div>
+  );
+}
