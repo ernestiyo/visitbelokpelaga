@@ -98,19 +98,15 @@ export default function Home() {
         </div>
 
         <div className="relative z-10 max-w-2xl">
-          <ScrollDrift x={70}>
-            <p className="text-caption font-semibold tracking-[0.3em] text-gold-400 uppercase">
-              Kecamatan Petang · Badung · Bali
-            </p>
-          </ScrollDrift>
+          <p className="text-caption font-semibold tracking-[0.3em] text-gold-400 uppercase">
+            Kecamatan Petang · Badung · Bali
+          </p>
           <h1 className="mt-6 font-display leading-[0.95] font-bold text-cream-50">
             <span className="block text-5xl sm:text-6xl lg:text-7xl">Dua Desa,</span>
             <span className="block text-5xl sm:text-6xl lg:text-7xl">Satu Perjalanan,</span>
-            <ScrollDrift x={40} y={-50}>
-              <span className="block text-6xl sm:text-7xl lg:text-colossal">
-                Dataran Tinggi
-              </span>
-            </ScrollDrift>
+            <span className="block text-6xl sm:text-7xl lg:text-colossal">
+              Dataran Tinggi
+            </span>
           </h1>
           <p className="mt-6 max-w-md text-lg leading-relaxed text-cream-200">
             Dari kebun {pelaga.komoditasUnggulan.slice(0, 2).join(" dan ").toLowerCase()}{" "}
