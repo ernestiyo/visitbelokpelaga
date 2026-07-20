@@ -1,0 +1,202 @@
+"use client";
+
+import { Navigation } from "lucide-react";
+import dynamic from "next/dynamic";
+import Link from "next/link";
+import { useMemo, useState } from "react";
+import { Badge, KATEGORI_STYLES } from "@/components/ui/Badge";
+import type { KategoriDestinasi } from "@/data/destinasi";
+import type { JenisLokasi, Lokasi } from "@/data/lokasi";
+import { googleMapsDirectionsUrl } from "@/lib/maps";
+import { cn } from "@/lib/utils";
+import { JENIS_META, lokasiIcon, lokasiLabel } from "./lokasiVisual";
+
+const MapCanvas = dynamic(() => import("./MapCanvas"), {
+  ssr: false,
+  loading: () => (
+    <div className="flex h-[60vh] w-full items-center justify-center rounded-[4px] border border-cream-200 bg-cream-100 lg:h-[75vh]">
+      <p className="text-sm text-cream-500">Memuat peta…</p>
+    </div>
+  ),
+});
+
+const JENIS_TABS: Array<JenisLokasi | "semua"> = [
+  "semua",
+  "attraction",
+  "amenities",
+  "accommodation",
+];
+
+const KATEGORI_LIST = Object.keys(KATEGORI_STYLES) as KategoriDestinasi[];
+
+export interface PetaExplorerProps {
+  lokasiList: Lokasi[];
+}
+
+export function PetaExplorer({ lokasiList }: PetaExplorerProps) {
+  const [activeJenis, setActiveJenis] = useState<JenisLokasi | "semua">("semua");
+  const [activeKategori, setActiveKategori] = useState<KategoriDestinasi | null>(null);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+
+  const filteredList = useMemo(() => {
+    return lokasiList.filter((lokasi) => {
+      if (activeJenis !== "semua" && lokasi.jenis !== activeJenis) return false;
+      if (activeKategori && lokasi.jenis === "attraction" && lokasi.kategori !== activeKategori) {
+        return false;
+      }
+      return true;
+    });
+  }, [lokasiList, activeJenis, activeKategori]);
+
+  function handleJenisChange(jenis: JenisLokasi | "semua") {
+    setActiveJenis(jenis);
+    if (jenis !== "attraction") setActiveKategori(null);
+  }
+
+  return (
+    <div>
+      {/* Filter jenis lokasi */}
+      <div className="flex flex-wrap gap-2">
+        {JENIS_TABS.map((jenis) => {
+          const isActive = activeJenis === jenis;
+          const meta = jenis === "semua" ? null : JENIS_META[jenis];
+          const Icon = meta?.icon;
+          return (
+            <button
+              key={jenis}
+              type="button"
+              onClick={() => handleJenisChange(jenis)}
+              className={cn(
+                "inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold tracking-wide transition-colors",
+                isActive
+                  ? "border-gold-600 bg-gold-400 text-dark-900"
+                  : "border-cream-200 bg-cream-50 text-dark-700 hover:bg-cream-100",
+              )}
+            >
+              {Icon && <Icon size={15} strokeWidth={2.5} aria-hidden="true" />}
+              {jenis === "semua" ? "Semua Lokasi" : meta!.label}
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Filter kategori — hanya relevan untuk Tempat Wisata */}
+      {activeJenis === "attraction" && (
+        <div className="mt-3 flex flex-wrap gap-2">
+          <button
+            type="button"
+            onClick={() => setActiveKategori(null)}
+            className={cn(
+              "rounded-full border px-3 py-1 text-caption font-semibold tracking-wide uppercase transition-colors",
+              activeKategori === null
+                ? "border-gold-600 bg-gold-50 text-gold-600"
+                : "border-cream-200 text-cream-500 hover:bg-cream-100",
+            )}
+          >
+            Semua Kategori
+          </button>
+          {KATEGORI_LIST.map((kategori) => (
+            <button
+              key={kategori}
+              type="button"
+              onClick={() => setActiveKategori(kategori)}
+            >
+              <Badge
+                kategori={kategori}
+                className={cn(
+                  activeKategori === kategori &&
+                    "ring-2 ring-gold-500 ring-offset-1 ring-offset-cream-50",
+                )}
+              />
+            </button>
+          ))}
+        </div>
+      )}
+
+      <p className="mt-4 text-caption tracking-wide text-cream-500 uppercase">
+        Menampilkan {filteredList.length} dari {lokasiList.length} lokasi
+      </p>
+
+      <div className="mt-4 grid grid-cols-1 gap-8 lg:grid-cols-[3fr_2fr] lg:items-start">
+        <div className="lg:sticky lg:top-24">
+          <MapCanvas
+            lokasiList={filteredList}
+            selectedId={selectedId}
+            onSelect={setSelectedId}
+          />
+        </div>
+
+        <div className="flex flex-col gap-3">
+          {filteredList.length === 0 && (
+            <p className="text-sm text-cream-500">
+              Tidak ada lokasi untuk filter ini.
+            </p>
+          )}
+          {filteredList.map((lokasi) => {
+            const Icon = lokasiIcon(lokasi);
+            const isSelected = lokasi.id === selectedId;
+            return (
+              <div
+                key={lokasi.id}
+                className={cn(
+                  "rounded-[4px] border transition-colors",
+                  isSelected
+                    ? "border-gold-500 bg-gold-50"
+                    : "border-cream-200 bg-cream-50 hover:border-cream-500/40",
+                )}
+              >
+                <button
+                  type="button"
+                  onClick={() => setSelectedId(isSelected ? null : lokasi.id)}
+                  className="flex w-full items-start gap-3 px-4 py-3 text-left"
+                >
+                  <span
+                    className={cn(
+                      "flex h-9 w-9 shrink-0 items-center justify-center rounded-full",
+                      isSelected ? "bg-gold-400 text-dark-900" : "bg-dark-900 text-cream-50",
+                    )}
+                  >
+                    <Icon size={16} strokeWidth={2.5} aria-hidden="true" />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block text-caption font-semibold tracking-wide text-cream-500 uppercase">
+                      {JENIS_META[lokasi.jenis].label} · {lokasiLabel(lokasi)}
+                    </span>
+                    <span className="mt-0.5 block font-display text-lg leading-snug text-dark-900">
+                      {lokasi.nama}
+                    </span>
+                    <span className="mt-0.5 block text-sm text-cream-500">
+                      {lokasi.jamBuka}
+                    </span>
+                  </span>
+                </button>
+
+                {isSelected && (
+                  <div className="flex flex-wrap gap-4 border-t border-gold-500/30 px-4 py-3">
+                    <a
+                      href={googleMapsDirectionsUrl(lokasi.koordinat)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-dark-900 underline decoration-gold-400 decoration-2 underline-offset-4"
+                    >
+                      <Navigation size={14} strokeWidth={2.5} aria-hidden="true" />
+                      Rute ke Lokasi
+                    </a>
+                    {lokasi.jenis === "attraction" && (
+                      <Link
+                        href={`/destinasi/${lokasi.desa}/${lokasi.slug}`}
+                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-dark-700"
+                      >
+                        Lihat Detail →
+                      </Link>
+                    )}
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  );
+}

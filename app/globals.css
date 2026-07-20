@@ -82,3 +82,13 @@ body {
     scroll-behavior: auto !important;
   }
 }
+
+/* Peta (/peta) — desaturasi tile OSM supaya nyatu ke kanvas cream/dark,
+   hanya kena tile-nya sendiri supaya pin custom (dark/gold) tetap penuh warna. */
+.map-tile-muted .leaflet-tile-pane {
+  filter: grayscale(0.35) sepia(0.25) saturate(0.7) brightness(1.05) contrast(0.95);
+}
+
+.map-tile-muted .leaflet-popup-content-wrapper {
+  border-radius: 4px;
+}
