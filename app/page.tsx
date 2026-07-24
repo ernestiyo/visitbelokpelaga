@@ -96,6 +96,11 @@ export default function Home() {
             <Ornamen name="crown" className="h-full w-full" />
           </ScrollDrift>
         </div>
+        <div className="pointer-events-none absolute bottom-16 left-8 z-[2] hidden h-28 w-28 text-cream-50/20 lg:block xl:left-16 xl:h-36 xl:w-36">
+          <ScrollDrift rotate={-40} y={40} scale={0.15} className="h-full w-full">
+            <Ornamen name="mahkota" className="h-full w-full" />
+          </ScrollDrift>
+        </div>
 
         <div className="relative z-10 max-w-2xl">
           <p className="text-caption font-semibold tracking-[0.3em] text-gold-400 uppercase">
@@ -143,14 +148,19 @@ export default function Home() {
         <div className="relative mx-auto max-w-6xl">
           <SectionRule ornament="divider-horizontal" label="Koridor Dataran Tinggi" />
 
-          <div className="mt-8 grid gap-x-12 gap-y-16 lg:grid-cols-[1fr_2fr] lg:items-start">
-            <p className="font-display text-3xl leading-snug text-dark-900 sm:text-4xl lg:text-title">
+          <div className="relative mt-8 grid gap-x-12 gap-y-16 lg:grid-cols-[1fr_2fr] lg:items-start">
+            <div className="pointer-events-none absolute inset-y-0 left-1/3 z-0 hidden w-4 -translate-x-1/2 text-gold-400/25 lg:block">
+              <ScrollDrift y={30} className="h-full w-full">
+                <Ornamen name="divider-vertical" className="h-full w-full" />
+              </ScrollDrift>
+            </div>
+            <p className="relative font-display text-3xl leading-snug text-dark-900 sm:text-4xl lg:text-title">
               {pelaga.nama} jadi gerbangnya, {belokSidan.nama} jadi
               puncaknya. Satu jalur berkelok naik dari kebun ke ladang
               bunga — cukup satu hari untuk menjelajah keduanya.
             </p>
 
-            <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:gap-12">
+            <div className="relative grid grid-cols-1 gap-10 sm:grid-cols-2 lg:gap-12">
               {stats.map((stat, index) => (
                 <RevealOnView
                   key={stat.label}
@@ -276,8 +286,13 @@ export default function Home() {
                         <p className="mt-3 max-w-md text-sm leading-relaxed text-cream-500">
                           {destinasi.deskripsi}
                         </p>
-                        <span className="mt-6 inline-block text-sm font-semibold text-dark-900 underline decoration-gold-400 decoration-2 underline-offset-4">
-                          Baca Selengkapnya →
+                        <span className="mt-6 inline-flex items-center gap-2">
+                          <span className="text-sm font-semibold text-dark-900 underline decoration-gold-400 decoration-2 underline-offset-4">
+                            Baca Selengkapnya →
+                          </span>
+                          <span className="h-4 w-4 text-gold-500 transition-transform duration-500 ease-out group-hover:rotate-90 group-hover:scale-125">
+                            <Ornamen name="corner-accent" className="h-full w-full" />
+                          </span>
                         </span>
                       </div>
                     </div>
@@ -291,6 +306,11 @@ export default function Home() {
 
       {/* D) Dua Desa — kanvas cream, panel asimetris */}
       <section className="relative overflow-hidden bg-cream-100 px-5 py-24 md:px-8 lg:px-16">
+        <div className="pointer-events-none absolute top-1/2 left-1/2 z-0 hidden h-[32rem] w-[32rem] -translate-x-1/2 -translate-y-1/2 text-dark-900/4 lg:block">
+          <ScrollDrift scale={0.12} rotate={15} className="h-full w-full">
+            <Ornamen name="barong-complex" className="h-full w-full" />
+          </ScrollDrift>
+        </div>
         <div className="pointer-events-none absolute top-0 left-0 h-32 w-32 -translate-x-6 -translate-y-6 text-dark-900/10">
           <RevealOnView variant="fade-float" className="h-full w-full">
             <ScrollDrift rotate={-70} className="h-full w-full">
@@ -393,6 +413,16 @@ export default function Home() {
         </div>
 
         <div className="relative mx-auto max-w-2xl">
+          <div className="pointer-events-none absolute top-1/2 -left-16 z-0 hidden h-20 w-4 -translate-y-1/2 text-gold-400/25 lg:block">
+            <ScrollDrift x={-15} y={15} className="h-full w-full">
+              <Ornamen name="lines-vertical" className="h-full w-full" />
+            </ScrollDrift>
+          </div>
+          <div className="pointer-events-none absolute top-1/2 -right-16 z-0 hidden h-20 w-4 -translate-y-1/2 text-gold-400/25 lg:block">
+            <ScrollDrift x={15} y={-15} className="h-full w-full">
+              <Ornamen name="lines-vertical" className="h-full w-full" />
+            </ScrollDrift>
+          </div>
           <ScrollDrift x={-70} className="mx-auto w-fit">
             <SectionRule ornament="divider-horizontal" className="mx-auto justify-center" />
           </ScrollDrift>

@@ -3,8 +3,10 @@
 import { Navigation } from "lucide-react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { useMemo, useState } from "react";
 import { Badge, KATEGORI_STYLES } from "@/components/ui/Badge";
+import { ScrollDrift } from "@/components/ui/ScrollDrift";
 import type { KategoriDestinasi } from "@/data/destinasi";
 import type { JenisLokasi, Lokasi } from "@/data/lokasi";
 import { googleMapsDirectionsUrl } from "@/lib/maps";
@@ -31,9 +33,17 @@ const KATEGORI_LIST = Object.keys(KATEGORI_STYLES) as KategoriDestinasi[];
 
 export interface PetaExplorerProps {
   lokasiList: Lokasi[];
+  /** Ornamen di-render di Server Component induk (Ornamen membaca file SVG
+   * lewat fs, tidak bisa diimpor langsung ke komponen client ini) */
+  mahkotaOrnament?: ReactNode;
+  dividerOrnament?: ReactNode;
 }
 
-export function PetaExplorer({ lokasiList }: PetaExplorerProps) {
+export function PetaExplorer({
+  lokasiList,
+  mahkotaOrnament,
+  dividerOrnament,
+}: PetaExplorerProps) {
   const [activeJenis, setActiveJenis] = useState<JenisLokasi | "semua">("semua");
   const [activeKategori, setActiveKategori] = useState<KategoriDestinasi | null>(null);
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -56,7 +66,7 @@ export function PetaExplorer({ lokasiList }: PetaExplorerProps) {
   return (
     <div>
       {/* Filter jenis lokasi */}
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap items-center gap-2">
         {JENIS_TABS.map((jenis) => {
           const isActive = activeJenis === jenis;
           const meta = jenis === "semua" ? null : JENIS_META[jenis];
@@ -78,6 +88,19 @@ export function PetaExplorer({ lokasiList }: PetaExplorerProps) {
             </button>
           );
         })}
+        {mahkotaOrnament && (
+          <span
+            aria-hidden="true"
+            className={cn(
+              "h-5 w-5 text-gold-500 transition-all duration-500 ease-out",
+              activeJenis === "semua"
+                ? "scale-0 rotate-0 opacity-0"
+                : "scale-100 rotate-12 opacity-100",
+            )}
+          >
+            {mahkotaOrnament}
+          </span>
+        )}
       </div>
 
       {/* Filter kategori — hanya relevan untuk Tempat Wisata */}
@@ -117,7 +140,14 @@ export function PetaExplorer({ lokasiList }: PetaExplorerProps) {
         Menampilkan {filteredList.length} dari {lokasiList.length} lokasi
       </p>
 
-      <div className="mt-4 grid grid-cols-1 gap-8 lg:grid-cols-[3fr_2fr] lg:items-start">
+      <div className="relative mt-4 grid grid-cols-1 gap-8 lg:grid-cols-[3fr_2fr] lg:items-start">
+        {dividerOrnament && (
+          <div className="pointer-events-none absolute inset-y-0 left-[60%] z-10 hidden w-4 -translate-x-1/2 text-gold-400/25 lg:block">
+            <ScrollDrift y={25} className="h-full w-full">
+              {dividerOrnament}
+            </ScrollDrift>
+          </div>
+        )}
         <div className="lg:sticky lg:top-24">
           <MapCanvas
             lokasiList={filteredList}

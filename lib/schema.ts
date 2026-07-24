@@ -1,6 +1,7 @@
 import type { Desa } from "@/data/desa";
 import { destinasiList } from "@/data/destinasi";
 import type { Destinasi, FaqItem } from "@/data/destinasi";
+import type { Hidangan } from "@/data/gastronomi";
 import { SITE_NAME, SITE_URL } from "./metadata";
 
 interface GeoCoordinates {
@@ -72,6 +73,21 @@ export interface WebSiteSchema {
   url: string;
   description: string;
   inLanguage: string;
+}
+
+interface ListItemSchema {
+  "@type": "ListItem";
+  position: number;
+  name: string;
+  description: string;
+}
+
+export interface GastronomiItemListSchema {
+  "@context": "https://schema.org";
+  "@type": "ItemList";
+  name: string;
+  description: string;
+  itemListElement: ListItemSchema[];
 }
 
 function desaNamaLabel(desa: Destinasi["desa"]): string {
@@ -156,5 +172,27 @@ export function websiteSchema(): WebSiteSchema {
     description:
       "Jelajahi Desa Wisata Pelaga dan Belok/Sidan di Kecamatan Petang, Kabupaten Badung, Bali.",
     inLanguage: "id-ID",
+  };
+}
+
+// ItemList (bukan Recipe) — data hidangan belum punya recipeIngredient/
+// recipeInstructions yang lengkap, jadi ItemList dipakai supaya structured
+// data tetap valid tanpa mengklaim eligibility rich-result yang tidak
+// didukung datanya.
+export function gastronomiItemListSchema(
+  hidanganList: Hidangan[],
+): GastronomiItemListSchema {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Gastronomi Pelaga & Belok/Sidan",
+    description:
+      "Daftar hidangan dan jajanan tradisional khas kawasan Pelaga dan Belok/Sidan, Kecamatan Petang, Bali.",
+    itemListElement: hidanganList.map((hidangan, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: hidangan.nama,
+      description: hidangan.deskripsiSingkat,
+    })),
   };
 }

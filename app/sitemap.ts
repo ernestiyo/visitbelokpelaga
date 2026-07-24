@@ -3,9 +3,9 @@ import { desaList } from "@/data/desa";
 import { destinasiList } from "@/data/destinasi";
 import { SITE_URL } from "@/lib/metadata";
 
-// Halaman placeholder (/budaya, /gastronomi, /panduan) sengaja tidak
-// dimasukkan sampai kontennya diisi oleh proker lain. /peta sudah punya
-// konten sendiri (Proker 1) jadi dimasukkan seperti halaman lain.
+// Halaman placeholder (/budaya, /panduan) sengaja tidak dimasukkan sampai
+// kontennya diisi oleh proker lain. /peta dan /gastronomi sudah punya
+// konten sendiri jadi dimasukkan seperti halaman lain.
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
 
@@ -21,6 +21,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: now,
       changeFrequency: "weekly",
       priority: 0.9,
+    },
+    {
+      url: `${SITE_URL}/gastronomi`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.7,
     },
     {
       url: `${SITE_URL}/peta`,
