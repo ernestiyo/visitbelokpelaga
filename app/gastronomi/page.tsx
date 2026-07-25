@@ -1,17 +1,16 @@
 import { Cookie, MapPin, Soup } from "lucide-react";
 import type { Metadata } from "next";
-import Image from "next/image";
 import type { LucideIcon } from "lucide-react";
+import { HidanganPhotoCarousel } from "@/components/sections/gastronomi/HidanganPhotoCarousel";
 import { Button } from "@/components/ui/Button";
 import { Ornamen } from "@/components/ui/Ornamen";
-import type { RevealVariant } from "@/components/ui/RevealOnView";
 import { RevealOnView } from "@/components/ui/RevealOnView";
 import { ScrollDrift } from "@/components/ui/ScrollDrift";
 import { SectionRule } from "@/components/ui/SectionRule";
 import type { DesaSlug } from "@/data/destinasi";
 import type { Hidangan, KategoriHidangan } from "@/data/gastronomi";
 import { hidanganList } from "@/data/gastronomi";
-import { HIDANGAN_PHOTOS, HIDANGAN_PHOTOS_SECONDARY } from "@/lib/gastronomiPhotos";
+import { HIDANGAN_PHOTOS } from "@/lib/gastronomiPhotos";
 import { generatePageMetadata } from "@/lib/metadata";
 import { gastronomiItemListSchema } from "@/lib/schema";
 import { cn } from "@/lib/utils";
@@ -47,8 +46,6 @@ const KATEGORI_HIDANGAN_STYLE: Record<KategoriHidangan, KategoriStyle> = {
   },
 };
 
-const REVEAL_VARIANTS: RevealVariant[] = ["slide-left", "slide-right"];
-
 // Kartu hidangan gaya "artikel majalah" — foto banner lebar dengan rasio
 // tetap (independen dari panjang teks), lalu isi cerita mengalir di bawahnya
 // dalam kolom ganda di layar besar. Ini menggantikan layout dua-kolom
@@ -63,69 +60,39 @@ function HidanganCard({
   index: number;
   priority?: boolean;
 }) {
-  const isReversed = index % 2 === 1;
-  const foto = HIDANGAN_PHOTOS[hidangan.slug];
-  const fotoDetail = HIDANGAN_PHOTOS_SECONDARY[hidangan.slug];
+  const fotoList = HIDANGAN_PHOTOS[hidangan.slug] ?? [];
   const { icon: Icon, pillClassName, placeholderGradient } =
     KATEGORI_HIDANGAN_STYLE[hidangan.kategori];
   const ordinal = String(index + 1).padStart(2, "0");
 
   return (
-    <RevealOnView
-      variant={REVEAL_VARIANTS[index % REVEAL_VARIANTS.length]}
-      className={index > 0 ? "mt-24 lg:mt-32" : ""}
-    >
+    <RevealOnView variant="fade-up" className={index > 0 ? "mt-24 lg:mt-32" : ""}>
       <article className="group relative">
-        <div
-          className={cn(
-            "relative aspect-[16/10] overflow-hidden rounded-[4px] sm:aspect-[21/9] lg:w-5/6",
-            isReversed ? "lg:ml-auto" : "lg:mr-auto",
-          )}
-        >
-          {foto ? (
-            <Image
-              src={foto.src}
-              alt={foto.alt}
-              fill
-              sizes="(min-width: 1024px) 83vw, 100vw"
-              className="object-cover"
-              priority={priority}
-            />
-          ) : (
-            <div
-              className={cn(
-                "flex h-full w-full items-center justify-center bg-gradient-to-br",
-                placeholderGradient,
-              )}
-            >
-              <Icon className="size-14 text-cream-50/70" strokeWidth={1.5} aria-hidden="true" />
-            </div>
-          )}
-          {fotoDetail && (
-            <div
-              className={cn(
-                "absolute -bottom-6 hidden h-28 w-36 overflow-hidden rounded-[4px] border-4 border-cream-50 shadow-lg lg:block",
-                isReversed ? "-left-6" : "-right-6",
-              )}
-            >
-              <Image
-                src={fotoDetail.src}
-                alt={fotoDetail.alt}
-                fill
-                sizes="144px"
-                className="object-cover"
-              />
-            </div>
-          )}
+        <div className="relative aspect-[4/5] overflow-hidden rounded-[4px] lg:mr-auto lg:w-2/3">
+          <HidanganPhotoCarousel
+            photos={fotoList}
+            priority={priority}
+            placeholder={
+              <div
+                className={cn(
+                  "flex h-full w-full items-center justify-center bg-gradient-to-br",
+                  placeholderGradient,
+                )}
+              >
+                <Icon
+                  className="size-14 text-cream-50/70"
+                  strokeWidth={1.5}
+                  aria-hidden="true"
+                />
+              </div>
+            }
+          />
         </div>
 
-        <div className={cn("relative mt-10 max-w-3xl lg:mt-14", isReversed && "lg:ml-auto")}>
+        <div className="relative mt-10 max-w-3xl lg:mt-14">
           <div
             aria-hidden="true"
-            className={cn(
-              "pointer-events-none absolute -top-8 z-0 select-none sm:-top-12",
-              isReversed ? "-right-2 lg:right-0" : "-left-2 lg:left-0",
-            )}
+            className="pointer-events-none absolute -top-8 -left-2 z-0 select-none sm:-top-12 lg:left-0"
           >
             <span className="block text-6xl leading-none font-bold text-dark-900/8 sm:text-7xl lg:text-colossal">
               {ordinal}
@@ -153,13 +120,15 @@ function HidanganCard({
               {hidangan.tagline}
             </p>
 
-            <div className="mt-6 columns-1 gap-x-10 text-cream-500 lg:columns-2">
+            <div className="mt-6 max-w-2xl text-cream-500">
               {hidangan.cerita.map((paragraf, paragrafIndex) => (
                 <p
                   key={paragrafIndex}
                   className={cn(
-                    "mb-4 leading-relaxed break-inside-avoid",
-                    paragrafIndex === 0 && "text-base font-medium text-dark-700 sm:text-lg",
+                    "mb-4 leading-relaxed last:mb-0",
+                    paragrafIndex === 0
+                      ? "border-l-2 border-gold-400/40 pl-4 text-base font-medium text-dark-700 sm:text-lg"
+                      : "text-sm sm:text-[0.9375rem]",
                   )}
                 >
                   {paragraf}
