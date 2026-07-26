@@ -218,7 +218,7 @@ export function PetaExplorer({
           />
         </div>
 
-        <div className="flex flex-col gap-3">
+        <div className="flex max-h-[60vh] flex-col gap-3 overflow-y-auto pr-1 lg:max-h-[75vh]">
           {filteredList.length === 0 && (
             <p className="text-sm text-cream-500">
               Tidak ada lokasi untuk filter ini.
