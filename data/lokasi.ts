@@ -380,6 +380,49 @@ const amenitiesLokasi: AmenitiesLokasi[] = [
     subJenis: "warung",
     rentangHarga: "Rp25.000 - Rp50.000",
   },
+  // Tambahan Juli 2026: Warung Bu Ketut Ani disebut eksplisit di itinerary
+  // 2D1N guidebook (makan siang 12.00) tapi luput dari daftar Rumah Makan
+  // di ekstraksi pertama. Warung Bu Ani 1 & Yummy Kitchen adalah permintaan
+  // user langsung — TIDAK ADA di guidebook, dicek manual ke Google Maps.
+  {
+    jenis: "amenities",
+    id: "amenities-pelaga-14",
+    slug: "warung-bu-ketut-ani",
+    desa: "pelaga",
+    nama: "Warung Bu Ketut Ani",
+    deskripsi:
+      "Warung masakan Bali autentik di Banjar Kiadan dengan mujair nyat-nyat, nasi ayam betutu, dan nasi merah berlauk sup kacang.",
+    koordinat: { lat: -8.2964432, lng: 115.2221364 },
+    jamBuka: "Tidak tercantum",
+    subJenis: "resto",
+    rentangHarga: "Sekitar Rp28.000 per porsi",
+  },
+  {
+    jenis: "amenities",
+    id: "amenities-pelaga-15",
+    slug: "yummy-kitchen",
+    desa: "pelaga",
+    nama: "Yummy Kitchen",
+    deskripsi:
+      "Rumah makan di Jl. Catur dengan porsi besar dan bahan segar, buka dari pagi sampai malam. Sering jadi titik kumpul komunitas lari/hash.",
+    koordinat: { lat: -8.2942681, lng: 115.2312425 },
+    jamBuka: "08.30 - 22.00 WITA",
+    subJenis: "resto",
+    rentangHarga: "Belum ada data",
+  },
+  {
+    jenis: "amenities",
+    id: "amenities-belok-sidan-11",
+    slug: "warung-bu-ani-1",
+    desa: "belok-sidan",
+    nama: "Warung Bu Ani 1",
+    deskripsi:
+      "Warung mujair/ikan air tawar sederhana di Belok/Sidan, buka dari pagi sampai sore. Pilihan menunya terbatas.",
+    koordinat: { lat: -8.2735038, lng: 115.2276379 },
+    jamBuka: "07.00 - 19.00 WITA",
+    subJenis: "resto",
+    rentangHarga: "Belum ada data",
+  },
 ];
 
 // Sumber: guidebook wisata kolaborator KKN, dicek-silang ke Google Maps

@@ -1,6 +1,7 @@
 import { Cookie, MapPin, Soup } from "lucide-react";
 import type { Metadata } from "next";
 import type { LucideIcon } from "lucide-react";
+import Link from "next/link";
 import { HidanganPhotoCarousel } from "@/components/sections/gastronomi/HidanganPhotoCarousel";
 import { Button } from "@/components/ui/Button";
 import { Ornamen } from "@/components/ui/Ornamen";
@@ -10,6 +11,7 @@ import { SectionRule } from "@/components/ui/SectionRule";
 import type { DesaSlug } from "@/data/destinasi";
 import type { Hidangan, KategoriHidangan } from "@/data/gastronomi";
 import { hidanganList } from "@/data/gastronomi";
+import { lokasiList } from "@/data/lokasi";
 import { HIDANGAN_PHOTOS } from "@/lib/gastronomiPhotos";
 import { generatePageMetadata } from "@/lib/metadata";
 import { gastronomiItemListSchema } from "@/lib/schema";
@@ -64,6 +66,14 @@ function HidanganCard({
   const { icon: Icon, pillClassName, placeholderGradient } =
     KATEGORI_HIDANGAN_STYLE[hidangan.kategori];
   const ordinal = String(index + 1).padStart(2, "0");
+  const warungLokasi = hidangan.warung
+    ? lokasiList.find(
+        (lokasi) =>
+          lokasi.jenis === "amenities" &&
+          lokasi.desa === hidangan.warung!.desa &&
+          lokasi.nama === hidangan.warung!.nama,
+      )
+    : undefined;
 
   return (
     <RevealOnView variant="fade-up" className={index > 0 ? "mt-24 lg:mt-32" : ""}>
@@ -139,7 +149,21 @@ function HidanganCard({
             {hidangan.warung && (
               <div className="mt-2 flex items-center gap-2 border-t border-cream-200 pt-4 text-sm font-semibold text-dark-800">
                 <MapPin className="size-4 text-gold-600" strokeWidth={2} aria-hidden="true" />
-                Ditemukan di {hidangan.warung.nama}, {DESA_LABEL[hidangan.warung.desa]}
+                {warungLokasi ? (
+                  <>
+                    Ditemukan di{" "}
+                    <Link
+                      href="/peta"
+                      className="underline decoration-gold-400 decoration-2 underline-offset-4"
+                    >
+                      {hidangan.warung.nama}, {DESA_LABEL[hidangan.warung.desa]}
+                    </Link>
+                  </>
+                ) : (
+                  <>
+                    Ditemukan di {hidangan.warung.nama}, {DESA_LABEL[hidangan.warung.desa]}
+                  </>
+                )}
               </div>
             )}
           </div>

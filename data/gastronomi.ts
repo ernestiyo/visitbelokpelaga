@@ -15,10 +15,11 @@ export interface Hidangan {
 
 // Sumber teks: public/images/gastronomi/Artikel Draft.txt — dirapikan
 // redaksionalnya tanpa mengubah substansi. `warung` hanya diisi untuk
-// hidangan yang draft-nya eksplisit menyebut nama warung; hidangan lain
-// hanya disebut "warung tradisional di kawasan Belok/Sidan dan Pelaga"
-// secara umum sehingga tidak diberi lokasi spesifik yang tidak didukung
-// sumber.
+// hidangan yang draft-nya eksplisit menyebut nama warung, atau (Ayam
+// Betutu) yang disebut eksplisit di itinerary 2D1N guidebook — lihat
+// data/lokasi.ts untuk detail lokasinya. Hidangan lain hanya disebut
+// "warung tradisional di kawasan Belok/Sidan dan Pelaga" secara umum
+// sehingga tidak diberi lokasi spesifik yang tidak didukung sumber.
 export const hidanganList: Hidangan[] = [
   {
     id: "gastronomi-01",
@@ -28,6 +29,7 @@ export const hidanganList: Hidangan[] = [
     kategori: "Hidangan Utama",
     deskripsiSingkat:
       "Ayam utuh berbumbu base genep yang dimasak berjam-jam hingga empuk dan meresap, ikon kuliner Bali yang lahir dari upacara adat.",
+    warung: { nama: "Warung Bu Ketut Ani", desa: "pelaga" },
     cerita: [
       "Ayam Betutu merupakan salah satu makanan khas Bali yang terkenal karena cita rasa rempahnya yang kuat. Hidangan ini dibuat menggunakan ayam utuh yang dibumbui dengan base genep, yaitu campuran berbagai rempah khas Bali seperti kunyit, jahe, lengkuas, bawang merah, bawang putih, cabai, dan kemiri. Setelah dibumbui, ayam dibungkus daun pisang lalu dimasak dalam waktu yang lama hingga dagingnya empuk dan bumbu meresap sempurna.",
       "Pada awalnya, Ayam Betutu disajikan dalam berbagai upacara adat dan keagamaan sebagai hidangan istimewa. Seiring berkembangnya pariwisata Bali, makanan ini semakin dikenal luas dan menjadi salah satu kuliner yang wajib dicoba oleh wisatawan. Proses memasaknya yang membutuhkan waktu berjam-jam menghasilkan aroma rempah yang khas dan tekstur daging yang sangat lembut.",
