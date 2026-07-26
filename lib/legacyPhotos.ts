@@ -15,7 +15,7 @@ export const DESTINASI_PHOTOS: Partial<Record<string, LegacyPhoto>> = {
     alt: "Air Terjun Nungnung yang mengalir deras di antara tebing hijau Pelaga",
     objectPosition: "center bottom",
   },
-  "gunung-catur-pura-puncak-mangu": {
+  "pura-puncak-mangu": {
     src: "/images/legacy/foto-objek-wisata/pura-puncak-mangu.jpeg",
     alt: "Pura Puncak Mangu di puncak Gunung Catur diselimuti kabut",
   },

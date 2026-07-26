@@ -33,6 +33,8 @@ const KATEGORI_PLACEHOLDER_GRADIENT: Record<Destinasi["kategori"], string> = {
   Budaya: "from-red-500 to-red-700",
   Agro: "from-gold-500 to-gold-600",
   Petualangan: "from-cream-500 to-dark-800",
+  Religi: "from-dark-800 to-dark-900",
+  Panorama: "from-cream-500 to-gold-600",
 };
 
 function KategoriIcon({

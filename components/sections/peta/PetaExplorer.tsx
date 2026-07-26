@@ -8,10 +8,10 @@ import { useMemo, useState } from "react";
 import { Badge, KATEGORI_STYLES } from "@/components/ui/Badge";
 import { ScrollDrift } from "@/components/ui/ScrollDrift";
 import type { KategoriDestinasi } from "@/data/destinasi";
-import type { JenisLokasi, Lokasi } from "@/data/lokasi";
+import type { JenisFasilitas, JenisLokasi, Lokasi } from "@/data/lokasi";
 import { googleMapsDirectionsUrl } from "@/lib/maps";
 import { cn } from "@/lib/utils";
-import { JENIS_META, lokasiIcon, lokasiLabel } from "./lokasiVisual";
+import { FACILITY_ICON, JENIS_META, lokasiIcon, lokasiLabel } from "./lokasiVisual";
 
 const MapCanvas = dynamic(() => import("./MapCanvas"), {
   ssr: false,
@@ -27,9 +27,11 @@ const JENIS_TABS: Array<JenisLokasi | "semua"> = [
   "attraction",
   "amenities",
   "accommodation",
+  "facility",
 ];
 
 const KATEGORI_LIST = Object.keys(KATEGORI_STYLES) as KategoriDestinasi[];
+const JENIS_FASILITAS_LIST = Object.keys(FACILITY_ICON) as JenisFasilitas[];
 
 export interface PetaExplorerProps {
   lokasiList: Lokasi[];
@@ -46,6 +48,9 @@ export function PetaExplorer({
 }: PetaExplorerProps) {
   const [activeJenis, setActiveJenis] = useState<JenisLokasi | "semua">("semua");
   const [activeKategori, setActiveKategori] = useState<KategoriDestinasi | null>(null);
+  const [activeJenisFasilitas, setActiveJenisFasilitas] = useState<JenisFasilitas | null>(
+    null,
+  );
   const [selectedId, setSelectedId] = useState<string | null>(null);
 
   const filteredList = useMemo(() => {
@@ -54,13 +59,21 @@ export function PetaExplorer({
       if (activeKategori && lokasi.jenis === "attraction" && lokasi.kategori !== activeKategori) {
         return false;
       }
+      if (
+        activeJenisFasilitas &&
+        lokasi.jenis === "facility" &&
+        lokasi.jenisFasilitas !== activeJenisFasilitas
+      ) {
+        return false;
+      }
       return true;
     });
-  }, [lokasiList, activeJenis, activeKategori]);
+  }, [lokasiList, activeJenis, activeKategori, activeJenisFasilitas]);
 
   function handleJenisChange(jenis: JenisLokasi | "semua") {
     setActiveJenis(jenis);
     if (jenis !== "attraction") setActiveKategori(null);
+    if (jenis !== "facility") setActiveJenisFasilitas(null);
   }
 
   return (
@@ -133,6 +146,44 @@ export function PetaExplorer({
               />
             </button>
           ))}
+        </div>
+      )}
+
+      {/* Filter jenis fasilitas — hanya relevan untuk Fasilitas Penunjang */}
+      {activeJenis === "facility" && (
+        <div className="mt-3 flex flex-wrap gap-2">
+          <button
+            type="button"
+            onClick={() => setActiveJenisFasilitas(null)}
+            className={cn(
+              "rounded-full border px-3 py-1 text-caption font-semibold tracking-wide uppercase transition-colors",
+              activeJenisFasilitas === null
+                ? "border-gold-600 bg-gold-50 text-gold-600"
+                : "border-cream-200 text-cream-500 hover:bg-cream-100",
+            )}
+          >
+            Semua Fasilitas
+          </button>
+          {JENIS_FASILITAS_LIST.map((jenisFasilitas) => {
+            const Icon = FACILITY_ICON[jenisFasilitas];
+            const isActive = activeJenisFasilitas === jenisFasilitas;
+            return (
+              <button
+                key={jenisFasilitas}
+                type="button"
+                onClick={() => setActiveJenisFasilitas(jenisFasilitas)}
+                className={cn(
+                  "inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-caption font-semibold tracking-wide uppercase transition-colors",
+                  isActive
+                    ? "border-gold-600 bg-gold-50 text-gold-600"
+                    : "border-cream-200 bg-cream-50 text-dark-700 hover:bg-cream-100",
+                )}
+              >
+                <Icon size={13} strokeWidth={2.5} aria-hidden="true" />
+                {jenisFasilitas}
+              </button>
+            );
+          })}
         </div>
       )}
 
