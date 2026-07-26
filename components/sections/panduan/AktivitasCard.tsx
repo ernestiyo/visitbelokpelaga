@@ -1,0 +1,76 @@
+import { Bike, Church, Mountain, Sprout } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
+import Link from "next/link";
+import type { AktivitasLintasDesa } from "@/data/panduan";
+import { resolveTujuanHref, resolveTujuanLabel } from "@/lib/panduanLinks";
+
+const AKTIVITAS_ICON: Record<string, LucideIcon> = {
+  trekking: Mountain,
+  bersepeda: Bike,
+  agrowisata: Sprout,
+  "wisata-spiritual": Church,
+};
+
+export function AktivitasCard({ aktivitas }: { aktivitas: AktivitasLintasDesa }) {
+  const Icon = AKTIVITAS_ICON[aktivitas.slug] ?? Mountain;
+
+  return (
+    <article className="relative rounded-[4px] border border-cream-200 bg-cream-50 p-6 lg:p-8">
+      <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-dark-900 text-cream-50">
+        <Icon size={18} strokeWidth={2} aria-hidden="true" />
+      </span>
+      <h3 className="mt-4 font-display text-title text-dark-900">{aktivitas.judul}</h3>
+      <p className="mt-2 text-sm leading-relaxed text-cream-500">{aktivitas.ringkasan}</p>
+
+      {aktivitas.poin.length > 0 && (
+        <dl className="mt-6 space-y-4 border-t border-cream-200 pt-6">
+          {aktivitas.poin.map((poin) => (
+            <div key={poin.label}>
+              <dt className="flex flex-wrap items-baseline gap-2 font-semibold text-dark-800">
+                {poin.label}
+                {poin.durasi && (
+                  <span className="text-caption font-semibold tracking-wide text-gold-600 uppercase">
+                    {poin.durasi}
+                  </span>
+                )}
+              </dt>
+              <dd className="mt-1 text-sm leading-relaxed text-cream-500">
+                {poin.deskripsi}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      )}
+
+      {aktivitas.tips.length > 0 && (
+        <ul className="mt-6 space-y-2 border-t border-cream-200 pt-6 text-sm text-dark-700">
+          {aktivitas.tips.map((tip) => (
+            <li key={tip} className="flex gap-2">
+              <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-gold-500" />
+              {tip}
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {aktivitas.tujuanTerkait.length > 0 && (
+        <div className="mt-6 flex flex-wrap gap-2 border-t border-cream-200 pt-6">
+          {aktivitas.tujuanTerkait.map((tujuan) => {
+            const href = resolveTujuanHref(tujuan);
+            const label = resolveTujuanLabel(tujuan);
+            if (!href) return null;
+            return (
+              <Link
+                key={label}
+                href={href}
+                className="rounded-full border border-cream-200 px-3 py-1 text-caption font-semibold tracking-wide text-dark-700 uppercase transition-colors hover:border-gold-500 hover:text-gold-600"
+              >
+                {label}
+              </Link>
+            );
+          })}
+        </div>
+      )}
+    </article>
+  );
+}
