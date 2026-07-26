@@ -153,7 +153,7 @@ function HidanganCard({
                   <>
                     Ditemukan di{" "}
                     <Link
-                      href="/peta"
+                      href={`/peta?lokasi=${warungLokasi.slug}`}
                       className="underline decoration-gold-400 decoration-2 underline-offset-4"
                     >
                       {hidangan.warung.nama}, {DESA_LABEL[hidangan.warung.desa]}

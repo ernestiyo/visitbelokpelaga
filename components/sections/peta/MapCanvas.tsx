@@ -4,7 +4,7 @@ import "leaflet/dist/leaflet.css";
 import L from "leaflet";
 import { Navigation } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { MapContainer, Marker, Popup, TileLayer, useMap } from "react-leaflet";
 import type { Lokasi } from "@/data/lokasi";
@@ -68,6 +68,62 @@ function FlyToSelected({ lokasi }: { lokasi: Lokasi | undefined }) {
   return null;
 }
 
+function LokasiMarker({
+  lokasi,
+  isSelected,
+  onSelect,
+}: {
+  lokasi: Lokasi;
+  isSelected: boolean;
+  onSelect: (id: string) => void;
+}) {
+  const markerRef = useRef<L.Marker>(null);
+
+  useEffect(() => {
+    if (isSelected) markerRef.current?.openPopup();
+  }, [isSelected]);
+
+  return (
+    <Marker
+      ref={markerRef}
+      position={[lokasi.koordinat.lat, lokasi.koordinat.lng]}
+      icon={buildDivIcon(lokasi, isSelected)}
+      eventHandlers={{ click: () => onSelect(lokasi.id) }}
+    >
+      <Popup minWidth={220}>
+        <p className="text-caption font-semibold tracking-wide text-gold-600 uppercase">
+          {JENIS_META[lokasi.jenis].label} · {lokasiLabel(lokasi)}
+        </p>
+        <p className="mt-1 font-display text-base leading-snug text-dark-900">
+          {lokasi.nama}
+        </p>
+        <p className="mt-1 text-sm leading-relaxed text-cream-500">{lokasi.deskripsi}</p>
+        <p className="mt-2 text-xs text-cream-500">{lokasi.jamBuka}</p>
+
+        <div className="mt-3 flex flex-col gap-2">
+          <a
+            href={googleMapsDirectionsUrl(lokasi.koordinat)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-dark-900 underline decoration-gold-400 decoration-2 underline-offset-4"
+          >
+            <Navigation size={14} strokeWidth={2.5} aria-hidden="true" />
+            Rute ke Lokasi
+          </a>
+          {lokasi.jenis === "attraction" && (
+            <Link
+              href={`/destinasi/${lokasi.desa}/${lokasi.slug}`}
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-dark-700"
+            >
+              Lihat Detail →
+            </Link>
+          )}
+        </div>
+      </Popup>
+    </Marker>
+  );
+}
+
 export default function MapCanvas({ lokasiList, selectedId, onSelect }: MapCanvasProps) {
   const bounds = useMemo<[number, number][]>(
     () => lokasiList.map((lokasi) => [lokasi.koordinat.lat, lokasi.koordinat.lng]),
@@ -90,45 +146,12 @@ export default function MapCanvas({ lokasiList, selectedId, onSelect }: MapCanva
         <InvalidateSizeOnMount />
         <FlyToSelected lokasi={selectedLokasi} />
         {lokasiList.map((lokasi) => (
-          <Marker
+          <LokasiMarker
             key={lokasi.id}
-            position={[lokasi.koordinat.lat, lokasi.koordinat.lng]}
-            icon={buildDivIcon(lokasi, lokasi.id === selectedId)}
-            eventHandlers={{ click: () => onSelect(lokasi.id) }}
-          >
-            <Popup minWidth={220}>
-              <p className="text-caption font-semibold tracking-wide text-gold-600 uppercase">
-                {JENIS_META[lokasi.jenis].label} · {lokasiLabel(lokasi)}
-              </p>
-              <p className="mt-1 font-display text-base leading-snug text-dark-900">
-                {lokasi.nama}
-              </p>
-              <p className="mt-1 text-sm leading-relaxed text-cream-500">
-                {lokasi.deskripsi}
-              </p>
-              <p className="mt-2 text-xs text-cream-500">{lokasi.jamBuka}</p>
-
-              <div className="mt-3 flex flex-col gap-2">
-                <a
-                  href={googleMapsDirectionsUrl(lokasi.koordinat)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-dark-900 underline decoration-gold-400 decoration-2 underline-offset-4"
-                >
-                  <Navigation size={14} strokeWidth={2.5} aria-hidden="true" />
-                  Rute ke Lokasi
-                </a>
-                {lokasi.jenis === "attraction" && (
-                  <Link
-                    href={`/destinasi/${lokasi.desa}/${lokasi.slug}`}
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-dark-700"
-                  >
-                    Lihat Detail →
-                  </Link>
-                )}
-              </div>
-            </Popup>
-          </Marker>
+            lokasi={lokasi}
+            isSelected={lokasi.id === selectedId}
+            onSelect={onSelect}
+          />
         ))}
       </MapContainer>
     </div>

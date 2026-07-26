@@ -14,7 +14,16 @@ export const metadata: Metadata = generatePageMetadata({
   path: "/peta",
 });
 
-export default function PetaPage() {
+interface PetaPageProps {
+  searchParams: Promise<{ lokasi?: string }>;
+}
+
+export default async function PetaPage({ searchParams }: PetaPageProps) {
+  const { lokasi: lokasiSlug } = await searchParams;
+  const initialSelectedId = lokasiSlug
+    ? lokasiList.find((lokasi) => lokasi.slug === lokasiSlug)?.id
+    : undefined;
+
   return (
     <section className="relative overflow-hidden bg-cream-50 px-5 py-16 md:px-8 lg:px-16 lg:py-24">
       <div className="pointer-events-none absolute -top-12 right-0 z-0 hidden h-64 w-64 translate-x-1/4 text-gold-500/12 lg:block xl:h-80 xl:w-80">
@@ -50,6 +59,7 @@ export default function PetaPage() {
         <div className="mt-10">
           <PetaExplorer
             lokasiList={lokasiList}
+            initialSelectedId={initialSelectedId}
             mahkotaOrnament={<Ornamen name="mahkota" className="h-full w-full" />}
             dividerOrnament={<Ornamen name="divider-vertical" className="h-full w-full" />}
           />

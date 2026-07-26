@@ -4,7 +4,7 @@ import { Navigation } from "lucide-react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Badge, KATEGORI_STYLES } from "@/components/ui/Badge";
 import { ScrollDrift } from "@/components/ui/ScrollDrift";
 import type { KategoriDestinasi } from "@/data/destinasi";
@@ -35,6 +35,9 @@ const JENIS_FASILITAS_LIST = Object.keys(FACILITY_ICON) as JenisFasilitas[];
 
 export interface PetaExplorerProps {
   lokasiList: Lokasi[];
+  /** Lokasi yang otomatis terpilih & tersorot saat halaman dibuka, mis. dari
+   * link "Ditemukan di ..." di halaman gastronomi (/peta?lokasi=slug). */
+  initialSelectedId?: string;
   /** Ornamen di-render di Server Component induk (Ornamen membaca file SVG
    * lewat fs, tidak bisa diimpor langsung ke komponen client ini) */
   mahkotaOrnament?: ReactNode;
@@ -43,6 +46,7 @@ export interface PetaExplorerProps {
 
 export function PetaExplorer({
   lokasiList,
+  initialSelectedId,
   mahkotaOrnament,
   dividerOrnament,
 }: PetaExplorerProps) {
@@ -51,7 +55,14 @@ export function PetaExplorer({
   const [activeJenisFasilitas, setActiveJenisFasilitas] = useState<JenisFasilitas | null>(
     null,
   );
-  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [selectedId, setSelectedId] = useState<string | null>(initialSelectedId ?? null);
+  const selectedItemRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!initialSelectedId) return;
+    selectedItemRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const filteredList = useMemo(() => {
     return lokasiList.filter((lokasi) => {
@@ -219,6 +230,7 @@ export function PetaExplorer({
             return (
               <div
                 key={lokasi.id}
+                ref={isSelected ? selectedItemRef : undefined}
                 className={cn(
                   "rounded-[4px] border transition-colors",
                   isSelected
