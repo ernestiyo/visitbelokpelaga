@@ -10,7 +10,7 @@ import { generatePageMetadata } from "@/lib/metadata";
 export const metadata: Metadata = generatePageMetadata({
   title: "Peta Kawasan Wisata Pelaga & Belok/Sidan",
   description:
-    "Peta interaktif tempat wisata, resto & cafe, serta akomodasi di Desa Pelaga dan Belok/Sidan, Kecamatan Petang, Badung — klik pin untuk detail dan rute langsung dari Google Maps.",
+    "Peta interaktif tempat wisata, resto & cafe, serta akomodasi di Desa Pelaga dan Belok/Sidan, Kecamatan Petang, Badung. Klik pin untuk detail dan rute langsung dari Google Maps.",
   path: "/peta",
 });
 

@@ -51,14 +51,14 @@ const DESA_NARASI: Record<DesaSlug, { tagline: string; cerita: string[] }> = {
   pelaga: {
     tagline: "Gerbang Dataran Tinggi Petang",
     cerita: [
-      "Pelaga adalah titik masuk pertama begitu jalan mulai menanjak dari Ubud — udara berangsur sejuk, kebun asparagus dan kopi menggantikan sawah, dan kabut pagi menggantung di lembah-lembah kecil sepanjang Jl. Catur.",
+      "Pelaga adalah titik masuk pertama begitu jalan mulai menanjak dari Ubud. Udara berangsur sejuk, kebun asparagus dan kopi menggantikan sawah, dan kabut pagi menggantung di lembah-lembah kecil sepanjang Jl. Catur.",
       "Dari sini pengunjung bisa menuruni ratusan anak tangga menuju Air Terjun Nungnung, mendaki Gunung Catur menuju Pura Puncak Mangu, atau berhenti sejenak di Jembatan Tukad Bangkung sebelum melanjutkan perjalanan ke Belok/Sidan.",
     ],
   },
   "belok-sidan": {
     tagline: "Puncak Ladang Bunga di Utara Pelaga",
     cerita: [
-      "Belok/Sidan berada ratusan meter lebih tinggi dari Pelaga, dicapai lewat Jembatan Tukad Bangkung — udaranya lebih dingin, dan hamparan bunga gumitir jingga jadi penanda paling mudah dikenali begitu memasuki kawasan ini.",
+      "Belok/Sidan berada ratusan meter lebih tinggi dari Pelaga, dicapai lewat Jembatan Tukad Bangkung. Udaranya lebih dingin, dan hamparan bunga gumitir jingga jadi penanda paling mudah dikenali begitu memasuki kawasan ini.",
       "Selain ladang bunga, desa ini juga rumah bagi kebun kopi dan jeruk warga, air terjun yang masih sepi pengunjung, serta jalur trekking hutan dataran tinggi yang belum banyak terjamah.",
     ],
   },
@@ -89,7 +89,7 @@ export async function generateMetadata({ params }: DesaPageProps): Promise<Metad
   const jumlahDestinasi = destinasiList.filter((d) => d.desa === desa.slug).length;
 
   return generatePageMetadata({
-    title: `${desa.nama} — Profil Desa Wisata`,
+    title: `${desa.nama}: Profil Desa Wisata`,
     description: `Profil ${desa.nama}: desa wisata di ketinggian ${formatKetinggian(desa)}, ${desa.jarakDariDenpasarKm} km dari Denpasar, dengan komoditas unggulan ${desa.komoditasUnggulan.slice(0, 2).join(" dan ").toLowerCase()} serta ${jumlahDestinasi} destinasi wisata.`,
     path: `/desa/${desa.slug}`,
   });

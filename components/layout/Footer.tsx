@@ -21,7 +21,7 @@ export function Footer() {
 
       <div className="mx-auto max-w-6xl px-6 py-16">
         <p className="max-w-2xl font-display text-2xl leading-snug text-cream-50 italic sm:text-3xl">
-          Setiap tikungan menuju Petang menyimpan cerita sendiri — inilah
+          Setiap tikungan menuju Petang menyimpan cerita sendiri. Inilah
           sebagian yang bisa Anda temukan di Pelaga dan Belok/Sidan.
         </p>
 

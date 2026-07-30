@@ -22,7 +22,7 @@ import { generatePageMetadata } from "@/lib/metadata";
 export const metadata: Metadata = generatePageMetadata({
   title: "Panduan Berkunjung Pelaga & Belok/Sidan",
   description:
-    "Panduan praktis merencanakan perjalanan ke Desa Pelaga dan Belok/Sidan — aksesibilitas, ragam aktivitas, tips lapangan, contoh itinerary, dan barang bawaan.",
+    "Panduan praktis merencanakan perjalanan ke Desa Pelaga dan Belok/Sidan: aksesibilitas, ragam aktivitas, tips lapangan, contoh itinerary, dan barang bawaan.",
   path: "/panduan",
 });
 
@@ -65,7 +65,7 @@ export default function PanduanPage() {
             </div>
             <p className="relative text-lg leading-relaxed text-cream-500">
               Cara menuju Pelaga dan Belok/Sidan, ragam aktivitas yang bisa
-              dijalani, tips lapangan, hingga contoh itinerary siap pakai —
+              dijalani, tips lapangan, hingga contoh itinerary siap pakai,
               supaya perjalananmu ke dataran tinggi Petang lebih mudah
               direncanakan.
             </p>
@@ -90,7 +90,7 @@ export default function PanduanPage() {
               </h2>
               <p className="mt-4 text-sm leading-relaxed text-cream-500">
                 Desa Pelaga dan Belok/Sidan terhubung lewat jaringan jalan
-                kabupaten dan provinsi — bisa diakses dengan kendaraan
+                kabupaten dan provinsi, bisa diakses dengan kendaraan
                 pribadi maupun kendaraan pariwisata dari tiga titik masuk
                 utama Bali.
               </p>
@@ -138,7 +138,7 @@ export default function PanduanPage() {
           </h2>
           <p className="mt-4 max-w-2xl text-cream-500">
             Empat cara menjelajah yang menyatukan beberapa destinasi
-            sekaligus — pilih sesuai stamina dan minat, atau gabungkan
+            sekaligus. Pilih sesuai stamina dan minat, atau gabungkan
             beberapa dalam satu perjalanan.
           </p>
 
@@ -204,7 +204,7 @@ export default function PanduanPage() {
           </h2>
           <p className="mt-4 max-w-2xl text-cream-500">
             Tiga rute siap pakai dari guidebook NEWA Tourism (Nature,
-            Education, Wellness, Adventure) — tinggal ikuti atau sesuaikan
+            Education, Wellness, Adventure), tinggal ikuti atau sesuaikan
             dengan waktu yang kamu punya.
           </p>
 

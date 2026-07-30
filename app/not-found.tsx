@@ -45,7 +45,7 @@ export default function NotFound() {
             Jalur Ini Belum Ada di Peta Kami
           </h1>
           <p className="mt-6 max-w-md text-lg leading-relaxed text-cream-500">
-            Halaman yang Anda cari tidak ditemukan — mungkin tautannya sudah
+            Halaman yang Anda cari tidak ditemukan. Mungkin tautannya sudah
             berubah, atau alamatnya keliru ketik. Mari kembali ke jalur yang
             benar.
           </p>

@@ -93,7 +93,7 @@ export const destinasiList: Destinasi[] = [
       {
         pertanyaan: "Berapa harga tiket masuk Air Terjun Nungnung?",
         jawaban:
-          "Sekitar Rp30.000 per orang berdasarkan laporan pengunjung — belum ada konfirmasi resmi dari pengelola, sebaiknya siapkan uang tunai secukupnya.",
+          "Sekitar Rp30.000 per orang berdasarkan laporan pengunjung, belum ada konfirmasi resmi dari pengelola, sebaiknya siapkan uang tunai secukupnya.",
       },
     ],
   },
@@ -114,7 +114,7 @@ export const destinasiList: Destinasi[] = [
       "Berada di Banjar Bukian, satu koridor dengan Tikumbar Glamping",
     ],
     tips: [
-      "Harga tiket belum tercantum resmi — konfirmasi ke warga/pengelola setempat sebelum berangkat",
+      "Harga tiket belum tercantum resmi, konfirmasi ke warga/pengelola setempat sebelum berangkat",
     ],
     faq: [],
   },
@@ -176,7 +176,7 @@ export const destinasiList: Destinasi[] = [
     tips: [
       "Mulai pendakian sebelum pukul 09.00 agar cuaca di puncak masih cerah",
       "Gunakan jasa pemandu lokal karena jalur hutan mudah membingungkan tanpa penunjuk arah",
-      "Bawa perbekalan cukup — pendakian pulang-pergi memakan waktu sekitar 4-5 jam",
+      "Bawa perbekalan cukup, pendakian pulang-pergi memakan waktu sekitar 4-5 jam",
     ],
     faq: [
       {
@@ -204,7 +204,7 @@ export const destinasiList: Destinasi[] = [
     ],
     tips: [
       "Jaga ketenangan dan sikap sopan karena ini tempat ibadah aktif",
-      "Belum ada jam operasional resmi — datang di siang hari sesuai praktik umum peziarah",
+      "Belum ada jam operasional resmi, datang di siang hari sesuai praktik umum peziarah",
     ],
     faq: [],
   },
@@ -233,14 +233,14 @@ export const destinasiList: Destinasi[] = [
     desa: "pelaga",
     nama: "Lala Farm",
     deskripsi:
-      "Kebun/peternakan lokal di kawasan Pelaga. Guidebook memasukkannya ke daftar atraksi tanpa deskripsi rinci — informasi lapangan masih perlu dilengkapi.",
+      "Kebun/peternakan lokal di kawasan Pelaga. Guidebook memasukkannya ke daftar atraksi tanpa deskripsi rinci. Informasi lapangan masih perlu dilengkapi.",
     kategori: "Agro",
     koordinat: { lat: -8.3124672, lng: 115.2308395 },
     jamBuka: "Tidak tercantum",
     hargaTiket: null,
     highlight: [],
     tips: [
-      "Belum ada deskripsi resmi dari guidebook maupun Google Maps — disarankan survei lapangan sebelum dipromosikan",
+      "Belum ada deskripsi resmi dari guidebook maupun Google Maps, disarankan survei lapangan sebelum dipromosikan",
     ],
     faq: [],
   },
@@ -397,7 +397,7 @@ export const destinasiList: Destinasi[] = [
       "Hamparan kebun bunga marigold jingga yang jadi ikon lanskap pedesaan Belok/Sidan, terdaftar di Google Maps sebagai 'Marigold (Gumitir Garden)'. Paling cantik saat musim mekar, pagi (07.00-09.00) atau sore (15.00-17.00).",
     kategori: "Agro",
     koordinat: { lat: -8.2810061, lng: 115.2387154 },
-    jamBuka: "24 jam (kebun terbuka; musiman — cek musim mekar dulu)",
+    jamBuka: "24 jam (kebun terbuka; musiman, cek musim mekar dulu)",
     hargaTiket: null,
     highlight: [
       "Hamparan bunga marigold/gumitir jingga ikonik Belok/Sidan",
@@ -406,14 +406,14 @@ export const destinasiList: Destinasi[] = [
     ],
     tips: [
       "Kunjungi pagi (07.00-09.00) atau sore (15.00-17.00) saat cahaya paling bagus untuk foto",
-      "Mekarnya musiman — cek dulu kondisi kebun sebelum datang jauh-jauh",
+      "Mekarnya musiman, cek dulu kondisi kebun sebelum datang jauh-jauh",
       "Hormati area tanam petani, tetap berada di jalur yang disediakan",
     ],
     faq: [
       {
         pertanyaan: "Apakah bunga marigold mekar sepanjang tahun?",
         jawaban:
-          "Tidak, kebun ini musiman — sebaiknya konfirmasi kondisi mekar kebun sebelum berkunjung.",
+          "Tidak, kebun ini musiman. Sebaiknya konfirmasi kondisi mekar kebun sebelum berkunjung.",
       },
     ],
   },
@@ -489,7 +489,7 @@ export const destinasiList: Destinasi[] = [
     jamBuka: "09.00 - 16.00 WITA (Minggu s/d 17.00)",
     hargaTiket: null,
     highlight: [
-      "Konsep crop to cup — lihat langsung proses kebun hingga roasting",
+      "Konsep crop to cup: lihat langsung proses kebun hingga roasting",
       "Paket coffee tasting kopi Arabika Bali organik",
       "Ada cafe terpadu di lokasi yang sama",
     ],

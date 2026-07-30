@@ -21,7 +21,7 @@ export function generatePageMetadata({
   path,
   ogImage = DEFAULT_OG_IMAGE,
 }: GeneratePageMetadataOptions): Metadata {
-  const socialTitle = `${title} — ${SITE_NAME}`;
+  const socialTitle = `${title} | ${SITE_NAME}`;
 
   return {
     title,

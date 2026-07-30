@@ -114,7 +114,7 @@ const amenitiesLokasi: AmenitiesLokasi[] = [
     desa: "belok-sidan",
     nama: "Bali Beans Plantation",
     deskripsi:
-      "Perkebunan dan pusat pengolahan kopi berkonsep crop to cup — sisi cafe-nya menyajikan kopi Arabika Bali organik. Lokasi yang sama juga terdaftar sebagai atraksi tur kebun kopi.",
+      "Perkebunan dan pusat pengolahan kopi berkonsep crop to cup: sisi cafe-nya menyajikan kopi Arabika Bali organik. Lokasi yang sama juga terdaftar sebagai atraksi tur kebun kopi.",
     koordinat: { lat: -8.2564276, lng: 115.2450343 },
     jamBuka: "09.00 - 16.00 WITA (Minggu s/d 17.00)",
     subJenis: "cafe",
@@ -166,7 +166,7 @@ const amenitiesLokasi: AmenitiesLokasi[] = [
     desa: "pelaga",
     nama: "Semanik Kopi",
     deskripsi:
-      "Kedai kopi lokal di kawasan Banjar Semanik. Guidebook memasukkannya ke daftar cafe tanpa deskripsi rinci — informasi lapangan masih perlu dilengkapi.",
+      "Kedai kopi lokal di kawasan Banjar Semanik. Guidebook memasukkannya ke daftar cafe tanpa deskripsi rinci. Informasi lapangan masih perlu dilengkapi.",
     koordinat: { lat: -8.2895683, lng: 115.2185576 },
     jamBuka: "Tidak tercantum",
     subJenis: "cafe",
@@ -322,7 +322,7 @@ const amenitiesLokasi: AmenitiesLokasi[] = [
     desa: "belok-sidan",
     nama: "Warung Jawa Halal",
     deskripsi:
-      "Warung halal di Jl. Catur dengan nasi rames, soto ayam Lamongan, dan lalapan — salah satu dari sedikit pilihan halal di kawasan ini.",
+      "Warung halal di Jl. Catur dengan nasi rames, soto ayam Lamongan, dan lalapan, salah satu dari sedikit pilihan halal di kawasan ini.",
     koordinat: { lat: -8.2860705, lng: 115.2396604 },
     jamBuka: "Tidak tercantum",
     subJenis: "warung",
@@ -556,7 +556,7 @@ const facilityLokasi: FacilityLokasi[] = [
     desa: "pelaga",
     nama: "Apotek Alvaro Farma",
     deskripsi:
-      "Apotek di kawasan Pelaga — menurut review pengunjung, satu-satunya apotek di Pelaga.",
+      "Apotek di kawasan Pelaga, menurut review pengunjung, satu-satunya apotek di Pelaga.",
     koordinat: { lat: -8.2989192, lng: 115.2215388 },
     jamBuka: "07.30 - 21.00 WITA",
     jenisFasilitas: "Apotek",
@@ -613,7 +613,7 @@ const facilityLokasi: FacilityLokasi[] = [
     desa: "pelaga",
     nama: "Tara Merta Jaya",
     deskripsi:
-      "Toko bahan bangunan/swalayan di koridor Jl. Catur, Pelaga — Google Maps mengategorikannya sebagai toko bahan bangunan.",
+      "Toko bahan bangunan/swalayan di koridor Jl. Catur, Pelaga. Google Maps mengategorikannya sebagai toko bahan bangunan.",
     koordinat: { lat: -8.2957436, lng: 115.2314867 },
     jamBuka: "08.00 - 17.00 WITA",
     jenisFasilitas: "Swalayan",
@@ -714,7 +714,7 @@ const facilityLokasi: FacilityLokasi[] = [
     desa: "belok-sidan",
     nama: "Pondok Pak Ria (Sari Rejeki Laundry)",
     deskripsi:
-      "Layanan laundry di kawasan Belok/Sidan — Google Maps mengategorikannya juga sebagai penginapan, kemungkinan properti berfungsi ganda.",
+      "Layanan laundry di kawasan Belok/Sidan. Google Maps mengategorikannya juga sebagai penginapan, kemungkinan properti berfungsi ganda.",
     koordinat: { lat: -8.2574847, lng: 115.228275 },
     jamBuka: "Tidak tercantum",
     jenisFasilitas: "Laundry",

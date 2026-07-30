@@ -120,7 +120,7 @@ export const aktivitasList: AktivitasLintasDesa[] = [
         label: "Jalur pedesaan & perkebunan",
         durasi: "±1-2 jam",
         deskripsi:
-          "Menyusuri jalan desa dan kebun kopi, jeruk, serta asparagus — medan paling ringan dari tiga jalur ini.",
+          "Menyusuri jalan desa dan kebun kopi, jeruk, serta asparagus, medan paling ringan dari tiga jalur ini.",
       },
       {
         label: "Air Terjun Nungnung & Tukad Bangkung",
@@ -129,7 +129,7 @@ export const aktivitasList: AktivitasLintasDesa[] = [
           "Menuruni ratusan anak tangga menuju air terjun, cocok untuk yang punya stamina cukup.",
       },
       {
-        label: "Puncak Gunung Catur — Pura Puncak Mangu",
+        label: "Puncak Gunung Catur & Pura Puncak Mangu",
         durasi: "±4-5 jam pulang-pergi",
         deskripsi:
           "Pendakian melintasi hutan hujan tropis menuju pura tertinggi di Bali (±2.096 mdpl), untuk yang sudah berpengalaman.",
@@ -165,7 +165,7 @@ export const aktivitasList: AktivitasLintasDesa[] = [
       },
     ],
     tips: [
-      "Medan berbukit dengan tanjakan cukup curam di beberapa titik — siapkan stamina yang cukup",
+      "Medan berbukit dengan tanjakan cukup curam di beberapa titik, siapkan stamina yang cukup",
       "Jika ingin bersepeda santai, pilih rute dengan jalur yang landai",
     ],
     tujuanTerkait: [
@@ -188,7 +188,7 @@ export const aktivitasList: AktivitasLintasDesa[] = [
       {
         label: "Ngopi & belajar proses kopi",
         deskripsi:
-          "Tur kebun dan roasting di Bali Beans Plantation dan Kiadan Coffee Farm — dari kebun sampai tersaji di cangkir.",
+          "Tur kebun dan roasting di Bali Beans Plantation dan Kiadan Coffee Farm, dari kebun sampai tersaji di cangkir.",
       },
       {
         label: "Berburu momen marigold",
@@ -243,7 +243,7 @@ export const itineraryList: Itinerary[] = [
     id: "itinerary-2d1n",
     slug: "2-hari-1-malam",
     judul: "2 Hari 1 Malam",
-    subjudul: "NEWA Tourism — Nature, Education, Wellness, Adventure",
+    subjudul: "NEWA Tourism: Nature, Education, Wellness, Adventure",
     durasiLabel: "2 Hari 1 Malam",
     blok: [
       {
@@ -303,7 +303,7 @@ export const itineraryList: Itinerary[] = [
     id: "itinerary-half-day",
     slug: "half-day",
     judul: "Half Day",
-    subjudul: "NEWA Tourism — Nature, Education, Wellness, Adventure",
+    subjudul: "NEWA Tourism: Nature, Education, Wellness, Adventure",
     durasiLabel: "Setengah Hari",
     blok: [
       {
@@ -393,7 +393,7 @@ export const barangBawaanList: BarangBawaanKategori[] = [
   {
     kategori: "Pakaian",
     item: [
-      "Jaket atau sweater hangat — Belok/Sidan berada di ±1.500 mdpl dan cukup dingin pagi/malam hari",
+      "Jaket atau sweater hangat, karena Belok/Sidan berada di ±1.500 mdpl dan cukup dingin pagi/malam hari",
       "Kain atau selendang sopan untuk masuk area pura",
       "Baju ganti jika berencana basah-basahan di kolam air terjun",
     ],
@@ -409,7 +409,7 @@ export const barangBawaanList: BarangBawaanKategori[] = [
   {
     kategori: "Lain-lain",
     item: [
-      "Uang tunai secukupnya — belum semua warung dan kafe menerima QRIS",
+      "Uang tunai secukupnya, karena belum semua warung dan kafe menerima QRIS",
       "Kamera atau ponsel dengan baterai penuh untuk momen di kebun bunga dan air terjun",
     ],
   },

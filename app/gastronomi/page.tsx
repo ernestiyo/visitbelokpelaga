@@ -77,29 +77,43 @@ function HidanganCard({
 
   return (
     <RevealOnView variant="fade-up" className={index > 0 ? "mt-24 lg:mt-32" : ""}>
-      <article className="group relative">
-        <div className="relative aspect-[4/5] overflow-hidden rounded-[4px] lg:mr-auto lg:w-2/3">
-          <HidanganPhotoCarousel
-            photos={fotoList}
-            priority={priority}
-            placeholder={
-              <div
-                className={cn(
-                  "flex h-full w-full items-center justify-center bg-gradient-to-br",
-                  placeholderGradient,
-                )}
-              >
-                <Icon
-                  className="size-14 text-cream-50/70"
-                  strokeWidth={1.5}
-                  aria-hidden="true"
-                />
-              </div>
-            }
-          />
+      <article className="group relative lg:grid lg:grid-cols-[38%_1fr] lg:items-start lg:gap-12">
+        <div className="relative max-w-sm lg:max-w-none">
+          {/* Bingkai aksen di belakang foto, sedikit miring — kesan "polaroid"
+              travelogue, foto jadi elemen kecil di samping cerita, bukan
+              banner lebar seperti sebelumnya. */}
+          <div className="pointer-events-none absolute -top-3 -left-3 z-0 hidden h-full w-full -rotate-2 rounded-[4px] border-2 border-gold-400/40 lg:block" />
+
+          <div className="relative aspect-[4/5] overflow-hidden rounded-[4px] shadow-lg">
+            <HidanganPhotoCarousel
+              photos={fotoList}
+              priority={priority}
+              sizes="(min-width: 1024px) 38vw, (min-width: 640px) 60vw, 100vw"
+              placeholder={
+                <div
+                  className={cn(
+                    "flex h-full w-full items-center justify-center bg-gradient-to-br",
+                    placeholderGradient,
+                  )}
+                >
+                  <Icon
+                    className="size-14 text-cream-50/70"
+                    strokeWidth={1.5}
+                    aria-hidden="true"
+                  />
+                </div>
+              }
+            />
+          </div>
+
+          <div className="pointer-events-none absolute -right-3 -bottom-3 z-10 h-10 w-10 text-gold-500 sm:h-12 sm:w-12">
+            <ScrollDrift rotate={25} className="h-full w-full">
+              <Ornamen name="corner-accent" className="h-full w-full" />
+            </ScrollDrift>
+          </div>
         </div>
 
-        <div className="relative mt-10 max-w-3xl lg:mt-14">
+        <div className="relative mt-10 max-w-3xl lg:mt-0">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -top-8 -left-2 z-0 select-none sm:-top-12 lg:left-0"
@@ -216,7 +230,7 @@ export default function GastronomiPage() {
             </div>
             <p className="relative text-lg leading-relaxed text-cream-500">
               {hidanganList.length} hidangan dan jajanan tradisional dari
-              Pelaga dan Belok/Sidan — dari olahan ayam dan ikan berbumbu base
+              Pelaga dan Belok/Sidan: dari olahan ayam dan ikan berbumbu base
               genep di warung-warung warga, hingga jajanan pasar manis yang
               masih dijual pagi hari.
             </p>
@@ -319,8 +333,8 @@ export default function GastronomiPage() {
             Cari Warung & Kedainya di Peta
           </h2>
           <p className="mt-4 text-lg text-cream-500">
-            Sebagian besar hidangan ini ada di warung dan rumah makan warga —
-            lihat lokasinya langsung di peta kawasan Pelaga dan Belok/Sidan.
+            Sebagian besar hidangan ini ada di warung dan rumah makan warga.
+            Lihat lokasinya langsung di peta kawasan Pelaga dan Belok/Sidan.
           </p>
           <div className="group mt-8 flex items-center justify-center gap-4">
             <span className="hidden h-6 w-6 text-gold-500/60 transition-all duration-500 ease-out group-hover:-translate-x-1 group-hover:text-gold-500 sm:inline-block">

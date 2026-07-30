@@ -20,11 +20,11 @@ const sanggar = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL("https://visitbelokpelaga.com"),
   title: {
-    default: "Visit Belok Pelaga — Desa Wisata Pelaga & Belok/Sidan, Badung, Bali",
+    default: "Visit Belok Pelaga: Desa Wisata Pelaga & Belok/Sidan, Badung, Bali",
     template: "%s | Visit Belok Pelaga",
   },
   description:
-    "Jelajahi Desa Wisata Pelaga dan Belok/Sidan di Kecamatan Petang, Kabupaten Badung, Bali — air terjun, kebun kopi dan jeruk, ladang bunga gumitir, hingga jalur trekking dataran tinggi.",
+    "Jelajahi Desa Wisata Pelaga dan Belok/Sidan di Kecamatan Petang, Kabupaten Badung, Bali: air terjun, kebun kopi dan jeruk, ladang bunga gumitir, hingga jalur trekking dataran tinggi.",
 };
 
 export default function RootLayout({

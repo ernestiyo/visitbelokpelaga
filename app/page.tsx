@@ -118,7 +118,7 @@ export default function Home() {
             Dari kebun {pelaga.komoditasUnggulan.slice(0, 2).join(" dan ").toLowerCase()}{" "}
             {pelaga.nama} di {pelaga.ketinggian.minMdpl} mdpl, menyeberangi
             Jembatan Tukad Bangkung, hingga hamparan gumitir{" "}
-            {belokSidan.nama} di {belokSidan.ketinggian.minMdpl} mdpl — satu
+            {belokSidan.nama} di {belokSidan.ketinggian.minMdpl} mdpl, satu
             koridor dataran tinggi Badung yang masih jarang dijamah.
           </p>
 
@@ -158,7 +158,7 @@ export default function Home() {
             <p className="relative font-display text-3xl leading-snug text-dark-900 sm:text-4xl lg:text-title">
               {pelaga.nama} jadi gerbangnya, {belokSidan.nama} jadi
               puncaknya. Satu jalur berkelok naik dari kebun ke ladang
-              bunga — cukup satu hari untuk menjelajah keduanya.
+              bunga. Cukup satu hari untuk menjelajah keduanya.
             </p>
 
             <div className="relative grid grid-cols-1 gap-10 sm:grid-cols-2 lg:gap-12">
@@ -432,7 +432,7 @@ export default function Home() {
           </h2>
           <p className="mt-4 text-lg text-cream-500">
             Temukan {destinasiList.length} destinasi di {pelaga.nama} dan{" "}
-            {belokSidan.nama} — dari air terjun tersembunyi hingga ladang
+            {belokSidan.nama}: dari air terjun tersembunyi hingga ladang
             bunga di ketinggian {belokSidan.ketinggian.minMdpl} mdpl.
           </p>
           <div className="mt-8 flex justify-center">

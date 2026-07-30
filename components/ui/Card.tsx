@@ -80,34 +80,39 @@ function CardDestinasi({
   return (
     <article
       className={cn(
-        "group relative flex flex-col overflow-hidden rounded-3xl border border-cream-200 bg-cream-50 shadow-sm transition-shadow duration-300 hover:shadow-xl",
+        "group relative flex flex-col rounded-3xl border border-cream-200 bg-cream-50 shadow-sm transition-shadow duration-300 hover:shadow-xl",
         className,
       )}
     >
-      <div className="relative aspect-[4/3] overflow-hidden">
-        {gambar ? (
-          <ImageWithLoader
-            src={gambar.src}
-            alt={gambar.alt}
-            fill
-            sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-            className="object-cover transition-transform duration-500 group-hover:scale-105"
-          />
-        ) : (
-          <div
-            className={cn(
-              "flex h-full w-full items-center justify-center bg-gradient-to-br",
-              KATEGORI_PLACEHOLDER_GRADIENT[destinasi.kategori],
-            )}
-          >
-            <KategoriIcon
-              kategori={destinasi.kategori}
-              className="size-12 text-cream-50/70"
+      {/* Badge sengaja overlap ke bawah tepi foto (bagian dari clipping
+          rounded-t-3xl di div dalam), jadi wrapper luar ini TIDAK boleh
+          overflow-hidden supaya badge tidak ikut terpotong. */}
+      <div className="relative aspect-[4/3]">
+        <div className="absolute inset-0 overflow-hidden rounded-t-3xl">
+          {gambar ? (
+            <ImageWithLoader
+              src={gambar.src}
+              alt={gambar.alt}
+              fill
+              sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+              className="object-cover transition-transform duration-500 group-hover:scale-105"
             />
-          </div>
-        )}
-        <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/50 to-transparent" />
-        <div className="absolute -bottom-4 left-4">
+          ) : (
+            <div
+              className={cn(
+                "flex h-full w-full items-center justify-center bg-gradient-to-br",
+                KATEGORI_PLACEHOLDER_GRADIENT[destinasi.kategori],
+              )}
+            >
+              <KategoriIcon
+                kategori={destinasi.kategori}
+                className="size-12 text-cream-50/70"
+              />
+            </div>
+          )}
+          <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/50 to-transparent" />
+        </div>
+        <div className="absolute -bottom-4 left-4 z-10">
           <Badge
             kategori={destinasi.kategori}
             className="bg-cream-50/95 shadow-md backdrop-blur-sm"
@@ -115,7 +120,7 @@ function CardDestinasi({
         </div>
       </div>
 
-      <div className="flex flex-1 flex-col gap-3 px-5 pt-8 pb-5">
+      <div className="flex flex-1 flex-col gap-3 rounded-b-3xl px-5 pt-8 pb-5">
         <h3 className="font-display text-title leading-snug text-dark-900">
           {destinasi.nama}
         </h3>

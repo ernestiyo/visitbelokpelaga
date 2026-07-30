@@ -106,7 +106,7 @@ export const hidanganList: Hidangan[] = [
     tagline: "Makanan Tradisional Khas Bali yang Manis dan Enak",
     kategori: "Jajanan Tradisional",
     deskripsiSingkat:
-      "Kue beras bundar bertekstur lembut, disiram gula merah cair dan kelapa parut — teman minum kopi khas pasar tradisional.",
+      "Kue beras bundar bertekstur lembut, disiram gula merah cair dan kelapa parut, teman minum kopi khas pasar tradisional.",
     cerita: [
       "Lak-Lak merupakan salah satu jajanan tradisional khas Bali yang telah dikenal sejak lama. Makanan ini memiliki cita rasa manis dan gurih yang berasal dari perpaduan adonan tepung beras, kelapa parut, dan gula merah cair. Hingga saat ini, Lak-Lak masih menjadi salah satu camilan favorit masyarakat Bali dan sering dijumpai di pasar tradisional maupun warung-warung kecil.",
       "Lak-Lak dibuat dari tepung beras yang dicampur dengan air dan sedikit garam. Adonan kemudian dimasak menggunakan cetakan tanah liat berbentuk bulat kecil hingga matang. Beberapa penjual juga menambahkan daun suji atau pandan sehingga menghasilkan warna hijau alami yang menarik serta aroma yang harum.",
@@ -137,7 +137,7 @@ export const hidanganList: Hidangan[] = [
     tagline: "Aneka Buah yang Disulap dengan Gula, Cabai, dan Terasi",
     kategori: "Jajanan Tradisional",
     deskripsiSingkat:
-      "Buah segar hasil kebun dataran tinggi disiram bumbu gula aren, cabai, dan terasi — camilan penyegar setelah menyusuri Tukad Bangkung.",
+      "Buah segar hasil kebun dataran tinggi disiram bumbu gula aren, cabai, dan terasi, camilan penyegar setelah menyusuri Tukad Bangkung.",
     cerita: [
       "Rujak Gula Bali merupakan salah satu kuliner tradisional yang menyajikan aneka buah segar dengan bumbu khas berbahan dasar gula aren Bali. Berbeda dengan rujak pada umumnya, bumbu rujak ini memadukan rasa manis, pedas, gurih, dan sedikit asam sehingga menghasilkan cita rasa yang seimbang. Buah-buahan seperti mangga muda, kedondong, bengkuang, nanas, dan jambu menjadi pilihan utama dalam sajian ini.",
       "Rujak telah lama menjadi bagian dari budaya kuliner masyarakat Bali sebagai camilan yang menyegarkan, terutama pada siang hari. Penggunaan gula aren lokal memberikan aroma khas yang membedakannya dengan rujak dari daerah lain. Selain itu, buah-buahan yang digunakan umumnya berasal dari hasil pertanian masyarakat sekitar sehingga selalu segar dan mengikuti musim panen.",
