@@ -1,8 +1,8 @@
-import { Clock, MapPin, Ticket } from "lucide-react";
+import { Clock, MapPin, Sparkles, Ticket } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Badge, KATEGORI_STYLES } from "@/components/ui/Badge";
+import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { ImageWithLoader } from "@/components/ui/ImageWithLoader";
@@ -21,7 +21,6 @@ import {
 import { googleMapsDirectionsUrl } from "@/lib/maps";
 import { generatePageMetadata } from "@/lib/metadata";
 import { faqPageSchema, touristAttractionSchema } from "@/lib/schema";
-import { cn } from "@/lib/utils";
 
 interface DestinasiPageProps {
   params: Promise<{ desa: string; slug: string }>;
@@ -76,7 +75,6 @@ export default async function DestinasiDetailPage({
   const desaProfil = desaList.find((d) => d.slug === destinasi.desa);
   const foto = DESTINASI_PHOTOS[destinasi.slug];
   const fotoDetail = DESTINASI_PHOTOS_SECONDARY[destinasi.slug];
-  const { icon: KategoriIcon } = KATEGORI_STYLES[destinasi.kategori];
 
   const destinasiLain = destinasiList
     .filter((d) => d.desa === destinasi.desa && d.slug !== destinasi.slug)
@@ -227,7 +225,7 @@ export default async function DestinasiDetailPage({
                 <RevealOnView key={item} variant="fade-up" delayMs={index * 80}>
                   <li className="flex gap-4">
                     <span className="mt-0.5 inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-dark-900 text-gold-400">
-                      <KategoriIcon className="size-4" strokeWidth={2} aria-hidden="true" />
+                      <Sparkles className="size-4" strokeWidth={2} aria-hidden="true" />
                     </span>
                     <p className="text-sm leading-relaxed text-dark-700">{item}</p>
                   </li>
@@ -283,7 +281,7 @@ export default async function DestinasiDetailPage({
                 {destinasi.nama} berada di Desa {DESA_LABEL[destinasi.desa]},
                 Kecamatan Petang, Kabupaten Badung, Bali.
               </p>
-              <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+              <div className="mt-6 flex flex-col gap-3">
                 <Button
                   href={googleMapsDirectionsUrl(destinasi.koordinat)}
                   target="_blank"
@@ -291,10 +289,11 @@ export default async function DestinasiDetailPage({
                   variant="primary"
                   size="md"
                   iconLeft={<MapPin className="size-4" aria-hidden="true" />}
+                  className="w-full"
                 >
                   Buka Rute di Google Maps
                 </Button>
-                <Button href="/peta" variant="secondary" size="md">
+                <Button href="/peta" variant="secondary" size="md" className="w-full">
                   Lihat Peta Kawasan
                 </Button>
               </div>
@@ -382,7 +381,7 @@ export default async function DestinasiDetailPage({
             </p>
           )}
 
-          <div className={cn("mt-16 flex justify-center")}>
+          <div className="mt-16 flex justify-center">
             <Button href={`/destinasi/${destinasi.desa}`} variant="primary" size="lg">
               Lihat Semua Destinasi {DESA_LABEL[destinasi.desa]}
             </Button>
