@@ -23,6 +23,22 @@ export const DESTINASI_PHOTOS: Partial<Record<string, LegacyPhoto>> = {
     src: "/images/legacy/foto-objek-wisata/tukad-bangkung-1.jpeg",
     alt: "Jembatan Tukad Bangkung membentang tinggi di atas lembah hijau",
   },
+  "goa-maria-ratu-surga": {
+    src: "/images/legacy/foto-objek-wisata/gua-maria-1.jpeg",
+    alt: "Paviliun kayu beratap sirap di taman hijau kompleks Goa Maria Ratu Surga, Pelaga",
+  },
+  "badung-agro-techno-park": {
+    src: "/images/legacy/foto-objek-wisata/badung-agro-techno-park.jpg",
+    alt: "Gerbang pandang Badung Agro Techno Park dengan latar perbukitan hijau Petang",
+  },
+  "bali-beans-plantation": {
+    src: "/images/legacy/foto-objek-wisata/balibeans-coffee.jpeg",
+    alt: "Bangunan kafe dan pusat pengolahan kopi Bali Beans Plantation di Belok/Sidan",
+  },
+  "marigold-garden": {
+    src: "/images/legacy/foto_agrikultur/marigold-landscape.jpg",
+    alt: "Hamparan luas kebun bunga marigold jingga dengan latar rumah kaca dan perbukitan Belok/Sidan",
+  },
 };
 
 export const KOMODITAS_PHOTOS: Partial<Record<string, LegacyPhoto>> = {
@@ -54,6 +70,14 @@ export const DESTINASI_PHOTOS_SECONDARY: Partial<Record<string, LegacyPhoto>> = 
   "jembatan-tukad-bangkung": {
     src: "/images/legacy/foto-objek-wisata/tukad-bangkung-2.jpeg",
     alt: "Detail struktur Jembatan Tukad Bangkung dari bawah lembah",
+  },
+  "goa-maria-ratu-surga": {
+    src: "/images/legacy/foto-objek-wisata/gua-maria-2.jpeg",
+    alt: "Sudut lain paviliun kayu di kompleks Goa Maria Ratu Surga, Pelaga, dikelilingi pepohonan rindang",
+  },
+  "marigold-garden": {
+    src: "/images/legacy/foto_agrikultur/marigold-close-up.JPG",
+    alt: "Detail kelopak bunga gumitir oranye Belok/Sidan",
   },
 };
 
