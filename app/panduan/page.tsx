@@ -1,4 +1,17 @@
-import { Bus, Car, CircleCheck, Plane, Wifi } from "lucide-react";
+import {
+  Bus,
+  Camera,
+  Car,
+  Church,
+  CircleCheck,
+  Download,
+  Footprints,
+  MapPin,
+  Plane,
+  Shirt,
+  SunMedium,
+  Wifi,
+} from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import type { Metadata } from "next";
 import { AktivitasCard } from "@/components/sections/panduan/AktivitasCard";
@@ -17,6 +30,7 @@ import {
   konektivitasParagraf,
   tipsPraktisList,
 } from "@/data/panduan";
+import { DESTINASI_PHOTOS } from "@/lib/legacyPhotos";
 import { generatePageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = generatePageMetadata({
@@ -26,10 +40,29 @@ export const metadata: Metadata = generatePageMetadata({
   path: "/panduan",
 });
 
+const GUIDEBOOK_URL =
+  "https://drive.google.com/file/d/1Y1RzWV4-KYSjXfJitr9SMuF3l8eaABRB/view?usp=drive_link";
+
 const AKSES_ICON: Record<IkonAkses, LucideIcon> = {
   pesawat: Plane,
   bus: Bus,
   mobil: Car,
+};
+
+const AKTIVITAS_FOTO_SLUG: Record<string, string> = {
+  trekking: "air-terjun-nungnung",
+  bersepeda: "jembatan-tukad-bangkung",
+  agrowisata: "marigold-garden",
+  "wisata-spiritual": "pura-puncak-mangu",
+};
+
+const TIPS_ICON: Record<string, LucideIcon> = {
+  "tips-pakaian": Shirt,
+  "tips-kendaraan": Car,
+  "tips-izin-foto": Camera,
+  "tips-waktu-kunjungan": SunMedium,
+  "tips-alas-kaki": Footprints,
+  "tips-kawasan-suci": Church,
 };
 
 export default function PanduanPage() {
@@ -37,7 +70,7 @@ export default function PanduanPage() {
 
   return (
     <>
-      {/* A) Opener — kanvas cream */}
+      {/* A) Opener, kanvas cream, diagram rute + teks, kebalikan tata letak hero /destinasi */}
       <section className="relative overflow-hidden bg-cream-50 px-5 py-16 md:px-8 lg:px-16 lg:py-24">
         <div className="pointer-events-none absolute -top-10 right-0 z-0 hidden h-56 w-56 translate-x-1/4 text-gold-500/10 lg:block xl:h-72 xl:w-72">
           <ScrollDrift rotate={-50} y={60} className="h-full w-full">
@@ -52,28 +85,82 @@ export default function PanduanPage() {
           </RevealOnView>
         </div>
 
-        <div className="relative mx-auto max-w-6xl">
-          <SectionRule ornament="divider-horizontal-wide" label="Panduan" />
-          <h1 className="mt-6 max-w-3xl font-display text-display text-dark-900">
-            Rencanakan Perjalananmu
-          </h1>
-          <div className="relative mt-4 max-w-2xl pl-6">
-            <div className="pointer-events-none absolute top-1 left-0 z-0 hidden h-full w-3 text-gold-400/25 lg:block">
-              <ScrollDrift y={20} className="h-full w-full">
-                <Ornamen name="divider-vertical" className="h-full w-full" />
+        <div className="relative mx-auto grid max-w-6xl gap-14 lg:grid-cols-[2fr_3fr] lg:items-center lg:gap-14">
+          {/* Diagram rute, bukan foto, menandai halaman ini soal logistik perjalanan, bukan cerita destinasi */}
+          <RevealOnView
+            variant="fade-up"
+            className="relative order-2 mx-auto w-full max-w-sm lg:order-1 lg:mx-0"
+          >
+            <div className="pointer-events-none absolute -top-6 -left-6 z-0 hidden h-16 w-16 text-gold-400/30 lg:block">
+              <ScrollDrift rotate={20} className="h-full w-full">
+                <Ornamen name="lines-vertical" className="h-full w-full" />
               </ScrollDrift>
             </div>
-            <p className="relative text-lg leading-relaxed text-cream-500">
-              Cara menuju Pelaga dan Belok/Sidan, ragam aktivitas yang bisa
-              dijalani, tips lapangan, hingga contoh itinerary siap pakai,
-              supaya perjalananmu ke dataran tinggi Petang lebih mudah
-              direncanakan.
-            </p>
+            <div className="relative rounded-[4px] border border-cream-200 bg-cream-100/70 p-6 shadow-sm lg:p-8">
+              <p className="text-caption font-semibold tracking-[0.2em] text-gold-600 uppercase">
+                Rute Menuju Kesini
+              </p>
+              <ol className="relative mt-6">
+                <div
+                  aria-hidden="true"
+                  className="absolute top-4 bottom-4 left-4 w-0 border-l-2 border-dashed border-gold-400/50"
+                />
+                <div className="space-y-6">
+                  {aksesibilitasList.map((akses) => {
+                    const Icon = AKSES_ICON[akses.ikon];
+                    return (
+                      <li key={akses.id} className="flex items-start gap-4">
+                        <span className="relative z-10 inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-dark-900 text-gold-400">
+                          <Icon size={14} strokeWidth={2} aria-hidden="true" />
+                        </span>
+                        <div>
+                          <p className="font-display text-lg text-dark-900">{akses.asal}</p>
+                          <p className="text-xs font-semibold tracking-wide text-gold-600 uppercase">
+                            {akses.durasi}
+                          </p>
+                        </div>
+                      </li>
+                    );
+                  })}
+                  <li className="flex items-start gap-4">
+                    <span className="relative z-10 inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-gold-400 text-dark-900">
+                      <MapPin size={14} strokeWidth={2} aria-hidden="true" />
+                    </span>
+                    <div>
+                      <p className="font-display text-lg text-dark-900">Pelaga &amp; Belok/Sidan</p>
+                      <p className="text-xs font-semibold tracking-wide text-gold-600 uppercase">
+                        Sampai Tujuan
+                      </p>
+                    </div>
+                  </li>
+                </div>
+              </ol>
+            </div>
+          </RevealOnView>
+
+          <div className="order-1 lg:order-2">
+            <SectionRule ornament="divider-horizontal-wide" label="Panduan" />
+            <h1 className="mt-6 max-w-xl font-display text-display text-dark-900">
+              Rencanakan Perjalananmu
+            </h1>
+            <div className="relative mt-4 max-w-lg pl-6">
+              <div className="pointer-events-none absolute top-1 left-0 z-0 hidden h-full w-3 text-gold-400/25 lg:block">
+                <ScrollDrift y={20} className="h-full w-full">
+                  <Ornamen name="divider-vertical" className="h-full w-full" />
+                </ScrollDrift>
+              </div>
+              <p className="relative text-lg leading-relaxed text-cream-500">
+                Cara menuju Pelaga dan Belok/Sidan, ragam aktivitas yang bisa
+                dijalani, tips lapangan, hingga contoh itinerary siap pakai,
+                supaya perjalananmu ke dataran tinggi Petang lebih mudah
+                direncanakan.
+              </p>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* B) Aksesibilitas — kanvas cream-100, baris asimetris */}
+      {/* B) Aksesibilitas, kanvas cream-100, baris asimetris */}
       <section className="relative overflow-hidden bg-cream-100 px-5 py-16 md:px-8 lg:px-16 lg:py-24">
         <div className="pointer-events-none absolute top-1/3 right-0 z-0 hidden h-72 w-72 translate-x-1/3 text-dark-900/5 lg:block xl:h-96 xl:w-96">
           <ScrollDrift rotate={-30} y={80} scale={0.1} className="h-full w-full">
@@ -123,11 +210,16 @@ export default function PanduanPage() {
         </div>
       </section>
 
-      {/* C) Ragam Pengalaman — kanvas cream */}
+      {/* C) Ragam Pengalaman, kanvas cream */}
       <section className="relative overflow-hidden bg-cream-50 px-5 py-16 md:px-8 lg:px-16 lg:py-24">
         <div className="pointer-events-none absolute top-10 left-0 z-0 hidden h-32 w-8 -translate-x-2 text-gold-400/20 lg:block">
           <ScrollDrift y={50} className="h-full w-full">
             <Ornamen name="lines-vertical" className="h-full w-full" />
+          </ScrollDrift>
+        </div>
+        <div className="pointer-events-none absolute top-1/2 right-0 z-0 hidden h-72 w-72 translate-x-1/3 -translate-y-1/2 text-gold-500/15 lg:block xl:h-96 xl:w-96">
+          <ScrollDrift rotate={-90} y={80} className="h-full w-full">
+            <Ornamen name="mandala-lotus" className="h-full w-full" />
           </ScrollDrift>
         </div>
 
@@ -145,14 +237,17 @@ export default function PanduanPage() {
           <div className="mt-12 grid gap-6 lg:grid-cols-2">
             {aktivitasList.map((aktivitas, index) => (
               <RevealOnView key={aktivitas.id} variant="fade-up" delayMs={index * 80}>
-                <AktivitasCard aktivitas={aktivitas} />
+                <AktivitasCard
+                  aktivitas={aktivitas}
+                  foto={DESTINASI_PHOTOS[AKTIVITAS_FOTO_SLUG[aktivitas.slug]]}
+                />
               </RevealOnView>
             ))}
           </div>
         </div>
       </section>
 
-      {/* D) Tips & Trik — kanvas cream-100 */}
+      {/* D) Tips & Trik, kanvas cream-100 */}
       <section className="relative overflow-hidden bg-cream-100 px-5 py-16 md:px-8 lg:px-16 lg:py-24">
         <div className="pointer-events-none absolute bottom-0 right-0 z-0 hidden h-72 w-72 translate-x-1/3 translate-y-1/4 text-gold-500/15 lg:block xl:h-96 xl:w-96">
           <ScrollDrift rotate={90} y={80} className="h-full w-full">
@@ -168,12 +263,12 @@ export default function PanduanPage() {
 
           <ol className="mt-12 grid gap-x-12 gap-y-10 sm:grid-cols-2">
             {tipsPraktisList.map((tips, index) => {
-              const ordinal = String(index + 1).padStart(2, "0");
+              const TipIcon = TIPS_ICON[tips.id] ?? CircleCheck;
               return (
                 <RevealOnView key={tips.id} variant="fade-up" delayMs={index * 60}>
                   <li className="flex gap-4">
-                    <span className="shrink-0 font-display text-3xl text-dark-900/15">
-                      {ordinal}
+                    <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-dark-900 text-gold-400">
+                      <TipIcon size={18} strokeWidth={2} aria-hidden="true" />
                     </span>
                     <div>
                       <h3 className="font-semibold text-dark-900">{tips.judul}</h3>
@@ -189,7 +284,7 @@ export default function PanduanPage() {
         </div>
       </section>
 
-      {/* E) Contoh Itinerary — kanvas cream */}
+      {/* E) Contoh Itinerary, kanvas cream */}
       <section className="relative overflow-hidden bg-cream-50 px-5 py-16 md:px-8 lg:px-16 lg:py-24">
         <div className="pointer-events-none absolute top-1/2 left-1/2 z-0 hidden h-[30rem] w-[30rem] -translate-x-1/2 -translate-y-1/2 text-dark-900/4 xl:block">
           <ScrollDrift scale={0.1} rotate={-10} className="h-full w-full">
@@ -225,7 +320,7 @@ export default function PanduanPage() {
         </div>
       </section>
 
-      {/* F) Barang Bawaan + Konektivitas — kanvas cream-100, dua kolom asimetris */}
+      {/* F) Barang Bawaan + Konektivitas, kanvas cream-100, dua kolom asimetris */}
       <section className="relative overflow-hidden bg-cream-100 px-5 py-16 md:px-8 lg:px-16 lg:py-24">
         <div className="pointer-events-none absolute top-4 left-1/2 z-0 hidden h-16 w-6 -translate-x-1/2 text-gold-400/30 lg:block">
           <ScrollDrift y={20} rotate={10} className="h-full w-full">
@@ -281,7 +376,7 @@ export default function PanduanPage() {
         </div>
       </section>
 
-      {/* G) CTA — kanvas cream */}
+      {/* G) CTA, kanvas cream */}
       <section className="relative overflow-hidden bg-cream-50 px-5 py-24 text-center md:px-8 lg:px-16">
         <div className="pointer-events-none absolute top-1/2 left-1/2 z-0 h-[28rem] w-[28rem] -translate-x-1/2 -translate-y-1/2 text-gold-500/10">
           <ScrollDrift rotate={100} scale={0.2} className="h-full w-full">
@@ -310,6 +405,53 @@ export default function PanduanPage() {
               Cari Kuliner
             </Button>
           </div>
+        </div>
+      </section>
+
+      {/* H) Unduh Guidebook, kanvas cream-100, penutup halaman */}
+      <section className="relative overflow-hidden bg-cream-100 px-5 py-16 md:px-8 lg:px-16 lg:py-24">
+        <div className="pointer-events-none absolute top-8 right-8 z-0 hidden h-20 w-20 text-gold-400/25 lg:block">
+          <ScrollDrift rotate={40} className="h-full w-full">
+            <Ornamen name="crown" className="h-full w-full" />
+          </ScrollDrift>
+        </div>
+        <div className="pointer-events-none absolute bottom-0 left-0 z-0 hidden h-64 w-64 -translate-x-1/3 translate-y-1/4 text-dark-900/5 lg:block">
+          <ScrollDrift rotate={20} scale={0.1} className="h-full w-full">
+            <Ornamen name="barong-face" className="h-full w-full" />
+          </ScrollDrift>
+        </div>
+
+        <div className="relative mx-auto max-w-4xl">
+          <SectionRule ornament="divider-horizontal" label="Unduh" />
+
+          <RevealOnView variant="fade-up" delayMs={80}>
+            <div className="mt-10 flex flex-col items-start gap-8 rounded-[4px] border border-cream-200 bg-cream-50 p-8 shadow-sm sm:flex-row sm:items-center lg:p-10">
+              <span className="inline-flex size-14 shrink-0 items-center justify-center rounded-full bg-dark-900 text-gold-400">
+                <Download size={24} strokeWidth={2} aria-hidden="true" />
+              </span>
+              <div className="flex-1">
+                <h2 className="font-display text-title text-dark-900">
+                  Bawa Panduan Lengkapnya
+                </h2>
+                <p className="mt-3 text-sm leading-relaxed text-cream-500 sm:text-base">
+                  Unduh guidebook &ldquo;Jelajah Belok/Sidan &amp; Pelaga&rdquo;
+                  dalam format PDF untuk dibaca kapan saja, termasuk saat
+                  sinyal sedang tidak stabil di perjalanan.
+                </p>
+              </div>
+              <Button
+                href={GUIDEBOOK_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                variant="primary"
+                size="lg"
+                iconLeft={<Download className="size-5" aria-hidden="true" />}
+                className="w-full shrink-0 sm:w-auto"
+              >
+                Unduh Guidebook
+              </Button>
+            </div>
+          </RevealOnView>
         </div>
       </section>
     </>

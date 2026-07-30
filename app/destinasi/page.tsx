@@ -1,15 +1,22 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Badge, KATEGORI_STYLES } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
-import { CountUp } from "@/components/ui/CountUp";
+import { ImageWithLoader } from "@/components/ui/ImageWithLoader";
 import { Ornamen } from "@/components/ui/Ornamen";
 import { RevealOnView } from "@/components/ui/RevealOnView";
 import { ScrollDrift } from "@/components/ui/ScrollDrift";
 import { SectionRule } from "@/components/ui/SectionRule";
 import { desaList } from "@/data/desa";
+import type { KategoriDestinasi } from "@/data/destinasi";
 import { destinasiList } from "@/data/destinasi";
-import { DESTINASI_PHOTOS } from "@/lib/legacyPhotos";
+import {
+  DESTINASI_PHOTOS,
+  DESTINASI_PHOTOS_SECONDARY,
+  GUMITIR_PHOTO,
+  HERO_PHOTO,
+} from "@/lib/legacyPhotos";
 import { generatePageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = generatePageMetadata({
@@ -18,6 +25,15 @@ export const metadata: Metadata = generatePageMetadata({
     "Jelajahi seluruh destinasi wisata Desa Pelaga dan Belok/Sidan, Kecamatan Petang, Bali: air terjun, pura, jalur trekking, hingga kebun kopi dan asparagus.",
   path: "/destinasi",
 });
+
+const KATEGORI_ALL: KategoriDestinasi[] = [
+  "Alam",
+  "Petualangan",
+  "Budaya",
+  "Religi",
+  "Panorama",
+  "Agro",
+];
 
 function sortDestinasi<T extends { slug: string; highlight: string[] }>(list: T[]): T[] {
   return [...list].sort((a, b) => {
@@ -32,7 +48,7 @@ function sortDestinasi<T extends { slug: string; highlight: string[] }>(list: T[
 export default function DestinasiIndexPage() {
   return (
     <>
-      {/* A) Opener — kanvas cream */}
+      {/* A) Opener, kanvas cream, teks + kolase foto asimetris */}
       <section className="relative overflow-hidden bg-cream-50 px-5 py-16 md:px-8 lg:px-16 lg:py-24">
         <div className="pointer-events-none absolute -top-10 right-0 z-0 hidden h-56 w-56 translate-x-1/4 text-gold-500/10 lg:block xl:h-72 xl:w-72">
           <ScrollDrift rotate={60} y={60} className="h-full w-full">
@@ -47,52 +63,78 @@ export default function DestinasiIndexPage() {
           </RevealOnView>
         </div>
 
-        <div className="relative mx-auto max-w-6xl">
-          <SectionRule ornament="divider-horizontal-wide" label="Destinasi" />
-          <h1 className="mt-6 max-w-3xl font-display text-display text-dark-900">
-            Dari Air Terjun Hingga Ladang Bunga
-          </h1>
-          <div className="relative mt-6 max-w-2xl pl-6">
-            <div className="pointer-events-none absolute top-1 left-0 z-0 hidden h-full w-3 text-gold-400/25 lg:block">
-              <ScrollDrift y={20} className="h-full w-full">
-                <Ornamen name="divider-vertical" className="h-full w-full" />
-              </ScrollDrift>
+        <div className="relative mx-auto grid max-w-6xl gap-14 lg:grid-cols-[3fr_2fr] lg:items-center lg:gap-10">
+          <div>
+            <SectionRule ornament="divider-horizontal-wide" label="Destinasi" />
+            <h1 className="mt-6 max-w-xl font-display text-display text-dark-900">
+              Dari Air Terjun Hingga Ladang Bunga
+            </h1>
+            <div className="relative mt-6 max-w-lg pl-6">
+              <div className="pointer-events-none absolute top-1 left-0 z-0 hidden h-full w-3 text-gold-400/25 lg:block">
+                <ScrollDrift y={20} className="h-full w-full">
+                  <Ornamen name="divider-vertical" className="h-full w-full" />
+                </ScrollDrift>
+              </div>
+              <p className="relative text-lg leading-relaxed text-cream-500">
+                Destinasi tersebar di dua desa dataran tinggi Kecamatan
+                Petang, mulai dari air terjun tersembunyi dan pura tertinggi
+                di Bali, hingga kebun kopi dan hamparan bunga gumitir.
+              </p>
             </div>
-            <p className="relative text-lg leading-relaxed text-cream-500">
-              {destinasiList.length} destinasi tersebar di dua desa dataran
-              tinggi Kecamatan Petang — mulai dari air terjun tersembunyi dan
-              pura tertinggi di Bali, hingga kebun kopi dan hamparan bunga
-              gumitir.
-            </p>
+
+            <ul className="mt-10 flex flex-wrap gap-3">
+              {KATEGORI_ALL.map((kategori) => {
+                const { icon: Icon, className } = KATEGORI_STYLES[kategori];
+                return (
+                  <li key={kategori}>
+                    <span
+                      className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm font-medium ${className}`}
+                    >
+                      <Icon className="size-4" strokeWidth={2} aria-hidden="true" />
+                      {kategori}
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
           </div>
 
-          <div className="mt-14 grid grid-cols-2 gap-x-8 gap-y-8 border-t border-cream-200 pt-10 sm:grid-cols-3">
-            {desaList.map((desa, index) => {
-              const jumlah = destinasiList.filter((d) => d.desa === desa.slug).length;
-              return (
-                <RevealOnView key={desa.slug} variant="fade-up" delayMs={index * 80}>
-                  <p className="font-display text-4xl text-dark-900 sm:text-5xl">
-                    <CountUp value={jumlah} className="tabular-nums" />
-                  </p>
-                  <p className="mt-1 text-sm text-cream-500">Destinasi {desa.nama}</p>
-                  <SectionRule ornament="divider-horizontal" className="mt-3" />
-                </RevealOnView>
-              );
-            })}
-            <RevealOnView variant="fade-up" delayMs={160}>
-              <p className="font-display text-4xl text-dark-900 sm:text-5xl">
-                <CountUp value={destinasiList.length} className="tabular-nums" />
-              </p>
-              <p className="mt-1 text-sm text-cream-500">Total Destinasi</p>
-              <SectionRule ornament="divider-horizontal" className="mt-3" />
-            </RevealOnView>
-          </div>
+          {/* Kolase foto asimetris, bukan satu banner lebar */}
+          <RevealOnView variant="fade-up" delayMs={100} className="relative mx-auto w-full max-w-xs lg:max-w-none">
+            <div className="pointer-events-none absolute -top-6 -right-6 z-0 hidden h-16 w-16 text-gold-400/30 sm:block">
+              <ScrollDrift rotate={30} className="h-full w-full">
+                <Ornamen name="floral-vertical" className="h-full w-full" />
+              </ScrollDrift>
+            </div>
+            <div className="relative mx-auto aspect-[4/5] w-52 -rotate-3 overflow-hidden rounded-[4px] border-4 border-cream-50 shadow-xl sm:w-64 lg:mx-0">
+              <ImageWithLoader
+                src={HERO_PHOTO.src}
+                alt={HERO_PHOTO.alt}
+                fill
+                sizes="256px"
+                className="object-cover"
+              />
+            </div>
+            <div className="absolute top-8 -right-2 aspect-[4/5] w-32 rotate-6 overflow-hidden rounded-[4px] border-4 border-cream-50 shadow-xl sm:w-40 lg:right-4">
+              <ImageWithLoader
+                src={GUMITIR_PHOTO.src}
+                alt={GUMITIR_PHOTO.alt}
+                fill
+                sizes="160px"
+                className="object-cover"
+              />
+            </div>
+          </RevealOnView>
         </div>
       </section>
 
-      {/* B) Grid per desa — cream-100/cream berselang */}
+      {/* B) Sorotan + grid per desa, cream-100/cream berselang */}
       {desaList.map((desa, desaIndex) => {
         const desaDestinasi = sortDestinasi(destinasiList.filter((d) => d.desa === desa.slug));
+        const [featured, ...rest] = desaDestinasi;
+        const featuredFoto = featured ? DESTINASI_PHOTOS[featured.slug] : undefined;
+        const featuredFotoDetail = featured ? DESTINASI_PHOTOS_SECONDARY[featured.slug] : undefined;
+        const isReversed = desaIndex % 2 === 1;
 
         return (
           <section
@@ -119,9 +161,9 @@ export default function DestinasiIndexPage() {
             <div className="relative mx-auto max-w-6xl">
               <div className="flex flex-wrap items-end justify-between gap-6">
                 <div>
-                  <SectionRule ornament="divider-horizontal" label={`${desaDestinasi.length} Destinasi`} />
+                  <SectionRule ornament="divider-horizontal" label={desa.nama} />
                   <h2 className="mt-6 font-display text-display text-dark-900">
-                    {desa.nama}
+                    Jelajahi {desa.nama}
                   </h2>
                 </div>
                 <Link
@@ -132,23 +174,86 @@ export default function DestinasiIndexPage() {
                 </Link>
               </div>
 
-              <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                {desaDestinasi.slice(0, 6).map((destinasi, index) => {
-                  const foto = DESTINASI_PHOTOS[destinasi.slug];
-                  return (
-                    <RevealOnView key={destinasi.id} variant="fade-up" delayMs={(index % 3) * 80}>
-                      <Link href={`/destinasi/${destinasi.desa}/${destinasi.slug}`} className="block h-full">
-                        <Card variant="destinasi" destinasi={destinasi} gambar={foto} />
-                      </Link>
-                    </RevealOnView>
-                  );
-                })}
-              </div>
+              {featured && (
+                <RevealOnView variant="fade-up" delayMs={80} className="relative mt-14">
+                  <Link
+                    href={`/destinasi/${featured.desa}/${featured.slug}`}
+                    className={`group relative grid gap-8 lg:items-center ${
+                      isReversed ? "lg:grid-cols-[1fr_2fr]" : "lg:grid-cols-[2fr_1fr]"
+                    }`}
+                  >
+                    <div
+                      className={`relative aspect-[4/3] overflow-hidden rounded-[4px] ${
+                        isReversed ? "lg:order-2" : ""
+                      }`}
+                    >
+                      {featuredFoto && (
+                        <ImageWithLoader
+                          src={featuredFoto.src}
+                          alt={featuredFoto.alt}
+                          fill
+                          sizes="(min-width: 1024px) 60vw, 100vw"
+                          style={
+                            featuredFoto.objectPosition
+                              ? { objectPosition: featuredFoto.objectPosition }
+                              : undefined
+                          }
+                          className="object-cover transition-transform duration-500 group-hover:scale-105"
+                        />
+                      )}
+                      {featuredFotoDetail && (
+                        <div className="absolute -right-6 -bottom-6 hidden h-28 w-36 overflow-hidden rounded-[4px] border-4 border-cream-100 shadow-lg lg:block">
+                          <ImageWithLoader
+                            src={featuredFotoDetail.src}
+                            alt={featuredFotoDetail.alt}
+                            fill
+                            sizes="144px"
+                            className="object-cover"
+                          />
+                        </div>
+                      )}
+                    </div>
 
-              {desaDestinasi.length > 6 && (
+                    <div className={`relative ${isReversed ? "lg:order-1" : ""}`}>
+                      <Badge kategori={featured.kategori} />
+                      <h3 className="mt-4 font-display text-title text-dark-900">
+                        {featured.nama}
+                      </h3>
+                      <p className="mt-3 max-w-md text-sm leading-relaxed text-cream-500">
+                        {featured.deskripsi}
+                      </p>
+                      <span className="mt-6 inline-flex items-center gap-2">
+                        <span className="text-sm font-semibold text-dark-900 underline decoration-gold-400 decoration-2 underline-offset-4">
+                          Baca Selengkapnya →
+                        </span>
+                        <span className="h-4 w-4 text-gold-500 transition-transform duration-500 ease-out group-hover:rotate-90 group-hover:scale-125">
+                          <Ornamen name="corner-accent" className="h-full w-full" />
+                        </span>
+                      </span>
+                    </div>
+                  </Link>
+                </RevealOnView>
+              )}
+
+              {rest.length > 0 && (
+                <div className="mt-20 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                  {rest.slice(0, 5).map((destinasi, index) => {
+                    const foto = DESTINASI_PHOTOS[destinasi.slug];
+                    return (
+                      <RevealOnView key={destinasi.id} variant="fade-up" delayMs={(index % 3) * 80}>
+                        <Link href={`/destinasi/${destinasi.desa}/${destinasi.slug}`} className="block h-full">
+                          <Card variant="destinasi" destinasi={destinasi} gambar={foto} />
+                        </Link>
+                      </RevealOnView>
+                    );
+                  })}
+                </div>
+              )}
+
+              {rest.length > 5 && (
                 <div className="mt-10 flex justify-center">
                   <Button href={`/destinasi/${desa.slug}`} variant="secondary" size="md">
-                    +{desaDestinasi.length - 6} Destinasi Lainnya di {desa.nama}
+                    Lihat Destinasi Lainnya di {desa.nama}
                   </Button>
                 </div>
               )}
@@ -157,11 +262,16 @@ export default function DestinasiIndexPage() {
         );
       })}
 
-      {/* C) CTA — kanvas cream */}
+      {/* C) CTA, kanvas cream */}
       <section className="relative overflow-hidden bg-cream-50 px-5 py-24 text-center md:px-8 lg:px-16">
         <div className="pointer-events-none absolute top-1/2 left-1/2 z-0 h-[28rem] w-[28rem] -translate-x-1/2 -translate-y-1/2 text-gold-500/10">
           <ScrollDrift rotate={100} scale={0.2} className="h-full w-full">
             <Ornamen name="mandala-simple" className="h-full w-full" />
+          </ScrollDrift>
+        </div>
+        <div className="pointer-events-none absolute top-4 left-4 z-0 hidden h-12 w-12 text-dark-900/10 sm:block">
+          <ScrollDrift rotate={-60} y={20} className="h-full w-full">
+            <Ornamen name="ornamen-vertical" className="h-full w-full" />
           </ScrollDrift>
         </div>
 

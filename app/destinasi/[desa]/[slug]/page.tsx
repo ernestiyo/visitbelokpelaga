@@ -2,7 +2,7 @@ import { Clock, MapPin, Ticket } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Badge } from "@/components/ui/Badge";
+import { Badge, KATEGORI_STYLES } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { ImageWithLoader } from "@/components/ui/ImageWithLoader";
@@ -76,6 +76,7 @@ export default async function DestinasiDetailPage({
   const desaProfil = desaList.find((d) => d.slug === destinasi.desa);
   const foto = DESTINASI_PHOTOS[destinasi.slug];
   const fotoDetail = DESTINASI_PHOTOS_SECONDARY[destinasi.slug];
+  const { icon: KategoriIcon } = KATEGORI_STYLES[destinasi.kategori];
 
   const destinasiLain = destinasiList
     .filter((d) => d.desa === destinasi.desa && d.slug !== destinasi.slug)
@@ -105,7 +106,7 @@ export default async function DestinasiDetailPage({
         />
       )}
 
-      {/* A) Opener — kanvas cream, breadcrumb + judul + foto bleed */}
+      {/* A) Opener, kanvas cream, breadcrumb + judul + foto bleed */}
       <section className="relative overflow-hidden bg-cream-50 px-5 py-16 md:px-8 lg:px-16 lg:py-24">
         <div className="pointer-events-none absolute -top-10 right-0 z-0 hidden h-56 w-56 translate-x-1/4 text-gold-500/10 lg:block xl:h-72 xl:w-72">
           <ScrollDrift rotate={50} y={60} className="h-full w-full">
@@ -201,12 +202,17 @@ export default async function DestinasiDetailPage({
         </div>
       </section>
 
-      {/* B) Highlight — kanvas cream-100 */}
+      {/* B) Highlight, kanvas cream-100 */}
       {destinasi.highlight.length > 0 && (
         <section className="relative overflow-hidden bg-cream-100 px-5 py-16 md:px-8 lg:px-16 lg:py-24">
           <div className="pointer-events-none absolute top-1/3 left-0 z-0 hidden h-72 w-72 -translate-x-1/3 text-dark-900/5 lg:block xl:h-96 xl:w-96">
             <ScrollDrift rotate={25} y={80} scale={0.1} className="h-full w-full">
               <Ornamen name="barong-complex" className="h-full w-full" />
+            </ScrollDrift>
+          </div>
+          <div className="pointer-events-none absolute top-8 right-8 z-0 hidden h-16 w-16 text-gold-400/25 lg:block">
+            <ScrollDrift rotate={35} className="h-full w-full">
+              <Ornamen name="floral-vertical" className="h-full w-full" />
             </ScrollDrift>
           </div>
 
@@ -219,9 +225,9 @@ export default async function DestinasiDetailPage({
             <ul className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
               {destinasi.highlight.map((item, index) => (
                 <RevealOnView key={item} variant="fade-up" delayMs={index * 80}>
-                  <li className="relative pl-8">
-                    <span className="absolute top-1 left-0 font-display text-2xl text-gold-500">
-                      {String(index + 1).padStart(2, "0")}
+                  <li className="flex gap-4">
+                    <span className="mt-0.5 inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-dark-900 text-gold-400">
+                      <KategoriIcon className="size-4" strokeWidth={2} aria-hidden="true" />
                     </span>
                     <p className="text-sm leading-relaxed text-dark-700">{item}</p>
                   </li>
@@ -232,7 +238,7 @@ export default async function DestinasiDetailPage({
         </section>
       )}
 
-      {/* C) Tips & Akses — kanvas cream */}
+      {/* C) Tips & Akses, kanvas cream */}
       <section className="relative overflow-hidden bg-cream-50 px-5 py-16 md:px-8 lg:px-16 lg:py-24">
         <div className="pointer-events-none absolute bottom-0 left-0 z-0 h-24 w-24 -translate-x-4 translate-y-4 text-dark-900/8">
           <RevealOnView variant="fade-float" className="h-full w-full">
@@ -297,7 +303,7 @@ export default async function DestinasiDetailPage({
         </div>
       </section>
 
-      {/* D) FAQ — kanvas cream-100 */}
+      {/* D) FAQ, kanvas cream-100 */}
       {destinasi.faq.length > 0 && (
         <section className="relative overflow-hidden bg-cream-100 px-5 py-16 md:px-8 lg:px-16 lg:py-24">
           <div className="pointer-events-none absolute top-10 right-10 z-0 hidden h-16 w-16 text-gold-400/25 lg:block">
@@ -331,7 +337,7 @@ export default async function DestinasiDetailPage({
         </section>
       )}
 
-      {/* E) Destinasi lain + kembali ke desa — kanvas cream */}
+      {/* E) Destinasi lain + kembali ke desa, kanvas cream */}
       <section className="relative overflow-hidden bg-cream-50 px-5 py-16 md:px-8 lg:px-16 lg:py-24">
         <div className="pointer-events-none absolute top-1/2 right-0 z-0 hidden h-72 w-72 translate-x-1/3 -translate-y-1/2 text-gold-500/15 lg:block xl:h-96 xl:w-96">
           <ScrollDrift rotate={-90} y={80} className="h-full w-full">

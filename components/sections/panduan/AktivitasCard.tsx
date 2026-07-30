@@ -1,7 +1,9 @@
 import { Bike, Church, Mountain, Sprout } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import Link from "next/link";
+import { ImageWithLoader } from "@/components/ui/ImageWithLoader";
 import type { AktivitasLintasDesa } from "@/data/panduan";
+import type { LegacyPhoto } from "@/lib/legacyPhotos";
 import { resolveTujuanHref, resolveTujuanLabel } from "@/lib/panduanLinks";
 
 const AKTIVITAS_ICON: Record<string, LucideIcon> = {
@@ -11,11 +13,22 @@ const AKTIVITAS_ICON: Record<string, LucideIcon> = {
   "wisata-spiritual": Church,
 };
 
-export function AktivitasCard({ aktivitas }: { aktivitas: AktivitasLintasDesa }) {
+export function AktivitasCard({
+  aktivitas,
+  foto,
+}: {
+  aktivitas: AktivitasLintasDesa;
+  foto?: LegacyPhoto;
+}) {
   const Icon = AKTIVITAS_ICON[aktivitas.slug] ?? Mountain;
 
   return (
-    <article className="relative rounded-[4px] border border-cream-200 bg-cream-50 p-6 lg:p-8">
+    <article className="group relative rounded-[4px] border border-cream-200 bg-cream-50 p-6 lg:p-8">
+      {foto && (
+        <div className="pointer-events-none absolute -top-4 -right-4 hidden h-20 w-20 rotate-6 overflow-hidden rounded-[4px] border-4 border-cream-50 shadow-lg transition-transform duration-500 group-hover:rotate-0 sm:block lg:h-24 lg:w-24">
+          <ImageWithLoader src={foto.src} alt={foto.alt} fill sizes="96px" className="object-cover" />
+        </div>
+      )}
       <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-dark-900 text-cream-50">
         <Icon size={18} strokeWidth={2} aria-hidden="true" />
       </span>
