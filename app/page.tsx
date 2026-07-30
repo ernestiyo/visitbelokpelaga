@@ -1,8 +1,8 @@
-import Image from "next/image";
 import Link from "next/link";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { CountUp } from "@/components/ui/CountUp";
+import { ImageWithLoader } from "@/components/ui/ImageWithLoader";
 import { Ornamen } from "@/components/ui/Ornamen";
 import { ParallaxImage } from "@/components/ui/ParallaxImage";
 import type { RevealVariant } from "@/components/ui/RevealOnView";
@@ -86,6 +86,7 @@ export default function Home() {
           src={HERO_PHOTO.src}
           alt={HERO_PHOTO.alt}
           intensity={60}
+          tone="dark"
           className="absolute inset-0 z-0"
         />
         <div className="absolute inset-0 z-[1] bg-dark-900/50 mix-blend-multiply" />
@@ -240,7 +241,7 @@ export default function Home() {
                       )}
                     >
                       {foto && (
-                        <Image
+                        <ImageWithLoader
                           src={foto.src}
                           alt={foto.alt}
                           fill
@@ -255,7 +256,7 @@ export default function Home() {
                       )}
                       {fotoDetail && (
                         <div className="absolute -right-6 -bottom-6 hidden h-28 w-36 overflow-hidden rounded-[4px] border-4 border-cream-100 shadow-lg lg:block">
-                          <Image
+                          <ImageWithLoader
                             src={fotoDetail.src}
                             alt={fotoDetail.alt}
                             fill

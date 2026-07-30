@@ -83,6 +83,44 @@ body {
   }
 }
 
+/* Loader gambar — skeleton shimmer selama next/image masih memuat, dipakai
+   oleh ImageWithLoader supaya foto fade-in halus alih-alih pop-in tiba-tiba.
+   Animasi ini otomatis dinonaktifkan oleh blok prefers-reduced-motion di atas. */
+@keyframes img-shimmer {
+  0% {
+    background-position: 150% 0;
+  }
+  100% {
+    background-position: -150% 0;
+  }
+}
+
+.img-skeleton {
+  background-repeat: no-repeat;
+  background-size: 200% 100%;
+  animation: img-shimmer 1.8s ease-in-out infinite;
+}
+
+.img-skeleton-light {
+  background-color: var(--color-cream-200);
+  background-image: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.65),
+    transparent
+  );
+}
+
+.img-skeleton-dark {
+  background-color: var(--color-dark-700);
+  background-image: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.08),
+    transparent
+  );
+}
+
 /* Peta (/peta) — desaturasi tile OSM supaya nyatu ke kanvas cream/dark,
    hanya kena tile-nya sendiri supaya pin custom (dark/gold) tetap penuh warna. */
 .map-tile-muted .leaflet-tile-pane {

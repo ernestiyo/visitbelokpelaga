@@ -1,9 +1,9 @@
 import { Mountain } from "lucide-react";
-import Image from "next/image";
 import type { Desa } from "@/data/desa";
 import type { Destinasi } from "@/data/destinasi";
 import { cn } from "@/lib/utils";
 import { Badge, KATEGORI_STYLES } from "./Badge";
+import { ImageWithLoader } from "./ImageWithLoader";
 
 interface CardImage {
   src: string;
@@ -86,7 +86,7 @@ function CardDestinasi({
     >
       <div className="relative aspect-[4/3] overflow-hidden">
         {gambar ? (
-          <Image
+          <ImageWithLoader
             src={gambar.src}
             alt={gambar.alt}
             fill
@@ -150,7 +150,7 @@ function CardDesa({ desa, gambar, className }: Omit<CardDesaProps, "variant">) {
     >
       <div className="relative aspect-[16/10] overflow-hidden lg:aspect-auto">
         {gambar ? (
-          <Image
+          <ImageWithLoader
             src={gambar.src}
             alt={gambar.alt}
             fill

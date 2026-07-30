@@ -24,6 +24,7 @@ export function HidanganPhotoCarousel({
   placeholder,
 }: HidanganPhotoCarouselProps) {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
     if (photos.length < 2) return;
@@ -41,6 +42,13 @@ export function HidanganPhotoCarousel({
 
   return (
     <>
+      <div
+        aria-hidden="true"
+        className={cn(
+          "img-skeleton img-skeleton-light absolute inset-0 transition-opacity duration-500",
+          ready ? "opacity-0" : "opacity-100",
+        )}
+      />
       {photos.map((foto, index) => (
         <Image
           key={foto.src}
@@ -49,9 +57,10 @@ export function HidanganPhotoCarousel({
           fill
           sizes={sizes}
           priority={priority && index === 0}
+          onLoad={index === 0 ? () => setReady(true) : undefined}
           className={cn(
             "object-cover transition-opacity duration-1000 ease-in-out",
-            index === activeIndex ? "opacity-100" : "opacity-0",
+            ready && index === activeIndex ? "opacity-100" : "opacity-0",
           )}
         />
       ))}

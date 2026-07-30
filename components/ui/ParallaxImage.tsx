@@ -1,8 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useRef } from "react";
 import { cn } from "@/lib/utils";
+import { ImageWithLoader } from "./ImageWithLoader";
 
 export interface ParallaxImageProps {
   src: string;
@@ -14,6 +14,8 @@ export interface ParallaxImageProps {
   /** Jarak translateY maksimum dalam px saat elemen melewati viewport */
   intensity?: number;
   sizes?: string;
+  /** Warna skeleton loader — "dark" untuk section dark-900 (mis. Hero) */
+  tone?: "light" | "dark";
 }
 
 export function ParallaxImage({
@@ -22,6 +24,7 @@ export function ParallaxImage({
   className,
   intensity = 40,
   sizes = "100vw",
+  tone = "light",
 }: ParallaxImageProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const layerRef = useRef<HTMLDivElement>(null);
@@ -71,7 +74,14 @@ export function ParallaxImage({
   return (
     <div ref={containerRef} className={cn("overflow-hidden", className)}>
       <div ref={layerRef} className="absolute inset-0">
-        <Image src={src} alt={alt} fill sizes={sizes} className="object-cover" />
+        <ImageWithLoader
+          src={src}
+          alt={alt}
+          fill
+          sizes={sizes}
+          tone={tone}
+          className="object-cover"
+        />
       </div>
     </div>
   );
