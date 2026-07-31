@@ -1,6 +1,8 @@
 import type { LucideIcon } from "lucide-react";
 import { Camera, Church, Compass, Landmark, Leaf, Sprout } from "lucide-react";
 import type { KategoriDestinasi } from "@/data/destinasi";
+import type { Locale } from "@/lib/i18n";
+import { kategoriDestinasiLabel } from "@/lib/labels";
 import { cn } from "@/lib/utils";
 
 export interface KategoriStyle {
@@ -42,10 +44,11 @@ export const KATEGORI_STYLES: Record<KategoriDestinasi, KategoriStyle> = {
 
 export interface BadgeProps {
   kategori: KategoriDestinasi;
+  locale: Locale;
   className?: string;
 }
 
-export function Badge({ kategori, className }: BadgeProps) {
+export function Badge({ kategori, locale, className }: BadgeProps) {
   const { icon: Icon, className: kategoriClassName } =
     KATEGORI_STYLES[kategori];
 
@@ -58,7 +61,7 @@ export function Badge({ kategori, className }: BadgeProps) {
       )}
     >
       <Icon className="size-3.5" strokeWidth={2.5} aria-hidden="true" />
-      {kategori}
+      {kategoriDestinasiLabel(kategori, locale)}
     </span>
   );
 }

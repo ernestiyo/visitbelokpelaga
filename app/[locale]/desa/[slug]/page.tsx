@@ -12,12 +12,10 @@ import { ParallaxImage } from "@/components/ui/ParallaxImage";
 import { RevealOnView } from "@/components/ui/RevealOnView";
 import { ScrollDrift } from "@/components/ui/ScrollDrift";
 import { SectionRule } from "@/components/ui/SectionRule";
-import type { Desa } from "@/data/desa";
+import { getDictionary } from "@/dictionaries";
 import { desaList } from "@/data/desa";
 import type { DesaSlug, Destinasi } from "@/data/destinasi";
-import { destinasiList } from "@/data/destinasi";
 import type { AccommodationLokasi } from "@/data/lokasi";
-import { lokasiList } from "@/data/lokasi";
 import {
   DESTINASI_PHOTOS,
   DESTINASI_PHOTOS_SECONDARY,
@@ -26,12 +24,18 @@ import {
   KOMODITAS_PHOTOS,
   type LegacyPhoto,
 } from "@/lib/legacyPhotos";
+import { formatCurrencyIDR } from "@/lib/format";
+import type { Locale } from "@/lib/i18n";
+import { localizedPath, toLocale } from "@/lib/i18n";
 import { generatePageMetadata } from "@/lib/metadata";
 import { touristDestinationSchema } from "@/lib/schema";
 import { cn } from "@/lib/utils";
+import { desaNarasiEn, localizedDesaList } from "@/translations/desa.en";
+import { localizedDestinasiList } from "@/translations/destinasi.en";
+import { localizedLokasiList } from "@/translations/lokasi.en";
 
 interface DesaPageProps {
-  params: Promise<{ slug: string }>;
+  params: Promise<{ locale: string; slug: string }>;
 }
 
 // Foto profil & narasi editorial khas tiap desa — bukan data faktual
@@ -47,7 +51,7 @@ const DESA_INSET_PHOTO: Partial<Record<DesaSlug, LegacyPhoto>> = {
   "belok-sidan": KOMODITAS_PHOTOS.Jeruk,
 };
 
-const DESA_NARASI: Record<DesaSlug, { tagline: string; cerita: string[] }> = {
+const DESA_NARASI_ID: Record<DesaSlug, { tagline: string; cerita: string[] }> = {
   pelaga: {
     tagline: "Gerbang Dataran Tinggi Petang",
     cerita: [
@@ -64,17 +68,13 @@ const DESA_NARASI: Record<DesaSlug, { tagline: string; cerita: string[] }> = {
   },
 };
 
-function formatKetinggian(desa: Desa): string {
-  const { minMdpl, maxMdpl } = desa.ketinggian;
-  return minMdpl === maxMdpl ? `${minMdpl} mdpl` : `${minMdpl}-${maxMdpl} mdpl`;
+function getNarasi(slug: DesaSlug, locale: Locale) {
+  return locale === "en" ? desaNarasiEn[slug] : DESA_NARASI_ID[slug];
 }
 
-function formatRupiah(harga: number): string {
-  return new Intl.NumberFormat("id-ID", {
-    style: "currency",
-    currency: "IDR",
-    maximumFractionDigits: 0,
-  }).format(harga);
+function formatKetinggian(desa: { ketinggian: { minMdpl: number; maxMdpl: number } }, suffix: string): string {
+  const { minMdpl, maxMdpl } = desa.ketinggian;
+  return minMdpl === maxMdpl ? `${minMdpl} ${suffix}` : `${minMdpl}-${maxMdpl} ${suffix}`;
 }
 
 export function generateStaticParams() {
@@ -82,30 +82,43 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: DesaPageProps): Promise<Metadata> {
-  const { slug } = await params;
-  const desa = desaList.find((d) => d.slug === slug);
+  const { locale: localeParam, slug } = await params;
+  const locale = toLocale(localeParam);
+  const desa = localizedDesaList(locale).find((d) => d.slug === slug);
   if (!desa) return {};
+  const suffix = locale === "en" ? "masl" : "mdpl";
 
-  const jumlahDestinasi = destinasiList.filter((d) => d.desa === desa.slug).length;
+  const jumlahDestinasi = localizedDestinasiList(locale).filter((d) => d.desa === desa.slug).length;
+  const komoditasJoin = desa.komoditasUnggulan.slice(0, 2).join(locale === "en" ? " and " : " dan ").toLowerCase();
 
   return generatePageMetadata({
-    title: `${desa.nama}: Profil Desa Wisata`,
-    description: `Profil ${desa.nama}: desa wisata di ketinggian ${formatKetinggian(desa)}, ${desa.jarakDariDenpasarKm} km dari Denpasar, dengan komoditas unggulan ${desa.komoditasUnggulan.slice(0, 2).join(" dan ").toLowerCase()} serta ${jumlahDestinasi} destinasi wisata.`,
+    title:
+      locale === "en"
+        ? `${desa.nama}: Tourism Village Profile`
+        : `${desa.nama}: Profil Desa Wisata`,
+    description:
+      locale === "en"
+        ? `Profile of ${desa.nama}: a tourism village at ${formatKetinggian(desa, suffix)}, ${desa.jarakDariDenpasarKm} km from Denpasar, with signature produce of ${komoditasJoin} and ${jumlahDestinasi} tourist destinations.`
+        : `Profil ${desa.nama}: desa wisata di ketinggian ${formatKetinggian(desa, suffix)}, ${desa.jarakDariDenpasarKm} km dari Denpasar, dengan komoditas unggulan ${komoditasJoin} serta ${jumlahDestinasi} destinasi wisata.`,
     path: `/desa/${desa.slug}`,
+    locale,
   });
 }
 
 export default async function DesaPage({ params }: DesaPageProps) {
-  const { slug } = await params;
-  const desa = desaList.find((d) => d.slug === slug);
+  const { locale: localeParam, slug } = await params;
+  const locale = toLocale(localeParam);
+  const dict = getDictionary(locale);
+  const desa = localizedDesaList(locale).find((d) => d.slug === slug);
   if (!desa) notFound();
 
-  const otherDesa = desaList.find((d) => d.slug !== desa.slug);
-  const narasi = DESA_NARASI[desa.slug];
+  const otherDesa = localizedDesaList(locale).find((d) => d.slug !== desa.slug);
+  const narasi = getNarasi(desa.slug, locale);
   const heroPhoto = DESA_HERO_PHOTO[desa.slug];
   const insetPhoto = DESA_INSET_PHOTO[desa.slug];
 
-  const desaDestinasi = destinasiList.filter((d) => d.desa === desa.slug);
+  const destinasiLocalized = localizedDestinasiList(locale);
+  const desaDestinasi = destinasiLocalized.filter((d) => d.desa === desa.slug);
   const sortedDestinasi = [...desaDestinasi].sort((a, b) => {
     const highlightDiff = b.highlight.length - a.highlight.length;
     if (highlightDiff !== 0) return highlightDiff;
@@ -116,33 +129,38 @@ export default async function DesaPage({ params }: DesaPageProps) {
   const highlightedDestinasi = sortedDestinasi.slice(0, 2);
   const restDestinasi = sortedDestinasi.slice(2);
 
-  const kulinerList = lokasiList.filter(
+  const lokasiLocalized = localizedLokasiList(locale);
+  const kulinerList = lokasiLocalized.filter(
     (lokasi) => lokasi.jenis === "amenities" && lokasi.desa === desa.slug,
   );
-  const akomodasiList = lokasiList.filter(
+  const akomodasiList = lokasiLocalized.filter(
     (lokasi): lokasi is AccommodationLokasi =>
       lokasi.jenis === "accommodation" && lokasi.desa === desa.slug,
   );
 
+  // `label` di sini cuma dipakai sebagai bagian React key (tidak pernah
+  // dirender), jadi tidak perlu diterjemahkan — cukup unik antar-item.
   const stats: Array<{ value: number; suffix: string; label: string }> = [
     {
       value: desa.ketinggian.minMdpl,
       suffix:
         desa.ketinggian.minMdpl === desa.ketinggian.maxMdpl
-          ? "mdpl"
-          : `–${desa.ketinggian.maxMdpl} mdpl`,
-      label: "Ketinggian",
+          ? dict.desaProfile.statSuffixMdpl
+          : `–${desa.ketinggian.maxMdpl} ${dict.desaProfile.statSuffixMdpl}`,
+      label: "ketinggian",
     },
-    { value: desa.jarakDariDenpasarKm, suffix: "km dari Denpasar", label: "Jarak Tempuh" },
-    { value: desa.jarakDariUbudKm, suffix: "km dari Ubud", label: "Jarak Tempuh" },
-    { value: desaDestinasi.length, suffix: "Destinasi Wisata", label: desa.nama },
+    { value: desa.jarakDariDenpasarKm, suffix: dict.desaProfile.statSuffixKmDariDenpasar, label: "denpasar" },
+    { value: desa.jarakDariUbudKm, suffix: dict.desaProfile.statSuffixKmDariUbud, label: "ubud" },
+    { value: desaDestinasi.length, suffix: dict.desaProfile.statSuffixDestinasiWisata, label: desa.nama },
   ];
 
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(touristDestinationSchema(desa)) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(touristDestinationSchema(desa, desaDestinasi, locale)),
+        }}
       />
 
       {/* A) Opener — kanvas cream */}
@@ -161,7 +179,7 @@ export default async function DesaPage({ params }: DesaPageProps) {
         </div>
 
         <div className="relative mx-auto max-w-6xl">
-          <SectionRule ornament="divider-horizontal-wide" label="Kecamatan Petang · Badung · Bali" />
+          <SectionRule ornament="divider-horizontal-wide" label={dict.desaProfile.eyebrow} />
           <h1 className="mt-6 max-w-3xl font-display text-display text-dark-900">{desa.nama}</h1>
           <p className="mt-2 text-sm font-semibold tracking-[0.2em] text-gold-600 uppercase">
             {narasi.tagline}
@@ -186,7 +204,7 @@ export default async function DesaPage({ params }: DesaPageProps) {
         </div>
 
         <div className="relative mx-auto max-w-6xl">
-          <SectionRule ornament="divider-horizontal-2" label="Cerita" />
+          <SectionRule ornament="divider-horizontal-2" label={dict.desaProfile.ceritaLabel} />
 
           <div className="mt-10 grid gap-10 lg:grid-cols-[3fr_2fr] lg:items-start lg:gap-16">
             <RevealOnView variant="fade-up" className="relative">
@@ -239,9 +257,9 @@ export default async function DesaPage({ params }: DesaPageProps) {
 
           <div className="mt-16 grid grid-cols-2 gap-x-8 gap-y-10 border-t border-cream-200 pt-12 sm:grid-cols-4">
             {stats.map((stat, index) => (
-              <RevealOnView key={stat.label + index} variant="fade-up" delayMs={index * 80}>
+              <RevealOnView key={stat.suffix + index} variant="fade-up" delayMs={index * 80}>
                 <p className="font-display text-4xl text-dark-900 sm:text-5xl">
-                  <CountUp value={stat.value} className="tabular-nums" />
+                  <CountUp value={stat.value} locale={locale} className="tabular-nums" />
                 </p>
                 <p className="mt-1 text-sm text-cream-500">{stat.suffix}</p>
                 <SectionRule ornament="divider-horizontal" className="mt-3" />
@@ -260,9 +278,9 @@ export default async function DesaPage({ params }: DesaPageProps) {
         </div>
 
         <div className="relative mx-auto max-w-6xl">
-          <SectionRule ornament="divider-horizontal" label="Destinasi Unggulan" />
+          <SectionRule ornament="divider-horizontal" label={dict.desaProfile.destinasiUnggulanLabel} />
           <h2 className="mt-6 font-display text-display text-dark-900">
-            Yang Wajib Disinggahi di {desa.nama}
+            {dict.desaProfile.yangWajibDisinggahi(desa.nama)}
           </h2>
 
           <div className="mt-16">
@@ -280,7 +298,7 @@ export default async function DesaPage({ params }: DesaPageProps) {
                   className={index > 0 ? "mt-20 lg:mt-28" : ""}
                 >
                   <Link
-                    href={`/destinasi/${destinasi.desa}/${destinasi.slug}`}
+                    href={localizedPath(`/destinasi/${destinasi.desa}/${destinasi.slug}`, locale)}
                     className={cn(
                       "group relative grid gap-8 lg:items-center",
                       isReversed ? "lg:grid-cols-[1fr_2fr]" : "lg:grid-cols-[2fr_1fr]",
@@ -328,7 +346,7 @@ export default async function DesaPage({ params }: DesaPageProps) {
                         </span>
                       </div>
                       <div className="relative z-10">
-                        <Badge kategori={destinasi.kategori} />
+                        <Badge kategori={destinasi.kategori} locale={locale} />
                         <h3 className="mt-4 font-display text-title text-dark-900">
                           {destinasi.nama}
                         </h3>
@@ -337,7 +355,7 @@ export default async function DesaPage({ params }: DesaPageProps) {
                         </p>
                         <span className="mt-6 inline-flex items-center gap-2">
                           <span className="text-sm font-semibold text-dark-900 underline decoration-gold-400 decoration-2 underline-offset-4">
-                            Baca Selengkapnya →
+                            {dict.common.bacaSelengkapnya}
                           </span>
                         </span>
                       </div>
@@ -350,9 +368,9 @@ export default async function DesaPage({ params }: DesaPageProps) {
 
           {restDestinasi.length > 0 && (
             <div className="mt-24">
-              <SectionRule ornament="divider-horizontal-2" label="Selengkapnya" />
+              <SectionRule ornament="divider-horizontal-2" label={dict.desaProfile.selengkapnyaLabel} />
               <h3 className="mt-6 font-display text-title text-dark-900">
-                Destinasi Lainnya di {desa.nama}
+                {dict.desaProfile.destinasiLainnya(desa.nama)}
               </h3>
               <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 {restDestinasi.map((destinasi: Destinasi, index) => {
@@ -360,10 +378,10 @@ export default async function DesaPage({ params }: DesaPageProps) {
                   return (
                     <RevealOnView key={destinasi.id} variant="fade-up" delayMs={(index % 3) * 80}>
                       <Link
-                        href={`/destinasi/${destinasi.desa}/${destinasi.slug}`}
+                        href={localizedPath(`/destinasi/${destinasi.desa}/${destinasi.slug}`, locale)}
                         className="block h-full"
                       >
-                        <Card variant="destinasi" destinasi={destinasi} gambar={foto} />
+                        <Card variant="destinasi" destinasi={destinasi} locale={locale} gambar={foto} />
                       </Link>
                     </RevealOnView>
                   );
@@ -383,9 +401,9 @@ export default async function DesaPage({ params }: DesaPageProps) {
         </div>
 
         <div className="relative mx-auto max-w-6xl">
-          <SectionRule ornament="divider-horizontal" label="Kuliner & Menginap" />
+          <SectionRule ornament="divider-horizontal" label={dict.desaProfile.kulinerMenginapLabel} />
           <h2 className="mt-6 font-display text-display text-dark-900">
-            Setelah Menjelajah, Ke Mana?
+            {dict.desaProfile.setelahMenjelajah}
           </h2>
 
           <div className="mt-12 grid gap-12 lg:grid-cols-2">
@@ -394,13 +412,13 @@ export default async function DesaPage({ params }: DesaPageProps) {
                 <Utensils size={18} strokeWidth={2} aria-hidden="true" />
               </span>
               <h3 className="mt-4 font-display text-lg text-dark-900">
-                {kulinerList.length} Resto, Cafe &amp; Warung
+                {dict.desaProfile.restoCafeWarung(kulinerList.length)}
               </h3>
               <ul className="mt-4 flex flex-wrap gap-2">
                 {kulinerList.map((lokasi) => (
                   <li key={lokasi.id}>
                     <Link
-                      href={`/peta?lokasi=${lokasi.slug}`}
+                      href={localizedPath(`/peta?lokasi=${lokasi.slug}`, locale)}
                       className="inline-block rounded-full border border-cream-200 bg-cream-50 px-3 py-1.5 text-sm text-dark-700 transition-colors hover:border-gold-500 hover:text-dark-900"
                     >
                       {lokasi.nama}
@@ -409,10 +427,10 @@ export default async function DesaPage({ params }: DesaPageProps) {
                 ))}
               </ul>
               <Link
-                href="/gastronomi"
+                href={localizedPath("/gastronomi", locale)}
                 className="mt-6 inline-block text-sm font-semibold text-dark-900 underline decoration-gold-400 decoration-2 underline-offset-4"
               >
-                Cari kuliner khas di Gastronomi →
+                {dict.desaProfile.cariKuliner}
               </Link>
             </RevealOnView>
 
@@ -421,18 +439,18 @@ export default async function DesaPage({ params }: DesaPageProps) {
                 <BedDouble size={18} strokeWidth={2} aria-hidden="true" />
               </span>
               <h3 className="mt-4 font-display text-lg text-dark-900">
-                {akomodasiList.length} Tempat Menginap
+                {dict.desaProfile.tempatMenginap(akomodasiList.length)}
               </h3>
               <ul className="mt-4 space-y-3">
                 {akomodasiList.map((lokasi) => (
                   <li key={lokasi.id}>
                     <Link
-                      href={`/peta?lokasi=${lokasi.slug}`}
+                      href={localizedPath(`/peta?lokasi=${lokasi.slug}`, locale)}
                       className="flex items-center justify-between gap-3 rounded-[4px] border border-cream-200 bg-cream-50 px-4 py-3 text-sm transition-colors hover:border-gold-500"
                     >
                       <span className="font-medium text-dark-800">{lokasi.nama}</span>
                       <span className="shrink-0 text-xs font-semibold text-gold-600">
-                        mulai {formatRupiah(lokasi.hargaMulaiPerMalam)}
+                        {dict.desaProfile.mulaiHarga(formatCurrencyIDR(lokasi.hargaMulaiPerMalam, locale))}
                       </span>
                     </Link>
                   </li>
@@ -455,15 +473,15 @@ export default async function DesaPage({ params }: DesaPageProps) {
           <div className="relative mx-auto max-w-2xl">
             <SectionRule ornament="divider-horizontal-wide" className="mx-auto justify-center" />
             <h2 className="mt-8 font-display text-display text-dark-900">
-              Lanjutkan ke {otherDesa.nama}
+              {dict.desaProfile.lanjutkanKe(otherDesa.nama)}
             </h2>
             <p className="mt-4 text-lg text-cream-500">{otherDesa.deskripsi}</p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-              <Button href={`/desa/${otherDesa.slug}`} variant="primary" size="lg">
-                Jelajahi {otherDesa.nama}
+              <Button href={localizedPath(`/desa/${otherDesa.slug}`, locale)} variant="primary" size="lg">
+                {dict.destinasiIndex.jelajahiDesa(otherDesa.nama)}
               </Button>
-              <Button href="/peta" variant="secondary" size="lg">
-                Buka Peta Kawasan
+              <Button href={localizedPath("/peta", locale)} variant="secondary" size="lg">
+                {dict.common.ctaBukaPetaKawasan}
               </Button>
             </div>
           </div>

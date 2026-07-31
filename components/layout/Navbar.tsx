@@ -5,31 +5,32 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Wordmark } from "@/components/ui/Wordmark";
+import { getDictionary } from "@/dictionaries";
+import type { Locale } from "@/lib/i18n";
+import { localizedPath, switchLocalePath } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
-const NAV_ITEMS = [
-  { label: "Destinasi", href: "/destinasi" },
-  { label: "Budaya", href: "/budaya" },
-  { label: "Gastronomi", href: "/gastronomi" },
-  { label: "Panduan", href: "/panduan" },
-  { label: "Peta", href: "/peta" },
-];
-
-const LANGUAGES = ["ID", "EN"] as const;
-type Lang = (typeof LANGUAGES)[number];
+const LOCALES: Locale[] = ["id", "en"];
+const LOCALE_NAME: Record<Locale, string> = { id: "Bahasa Indonesia", en: "English" };
 
 export interface NavbarProps {
-  /** Paksa mode navbar transparan-di-atas-hero-gelap. Default: auto-deteksi dari pathname "/" */
+  /** Paksa mode navbar transparan-di-atas-hero-gelap. Default: auto-deteksi dari pathname beranda */
   heroMode?: boolean;
   /** Markup SVG crown.svg (sudah di-recolor ke currentColor), dibaca di server lewat readOrnamenSvg */
   crownSvg: string;
+  locale: Locale;
 }
 
-export function Navbar({ heroMode, crownSvg }: NavbarProps) {
+// Dictionaries hold interpolation functions (mis. ariaSwitchLocale), yang
+// tidak bisa dikirim sebagai prop dari Server ke Client Component (React
+// hanya bisa serialize data, bukan function). Navbar client component ini
+// jadi resolve dictionary-nya sendiri dari `locale`, bukan menerima objek
+// dict lewat prop dari layout.
+export function Navbar({ heroMode, crownSvg, locale }: NavbarProps) {
+  const dict = getDictionary(locale).nav;
   const pathname = usePathname();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
-  const [lang, setLang] = useState<Lang>("ID");
 
   useEffect(() => {
     function onScroll() {
@@ -40,7 +41,8 @@ export function Navbar({ heroMode, crownSvg }: NavbarProps) {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const isHeroPage = heroMode ?? pathname === "/";
+  const homeHref = localizedPath("/", locale);
+  const isHeroPage = heroMode ?? pathname === homeHref;
   // showLight = navbar solid cream (default). false = transparan di atas hero gelap.
   const showLight = !isHeroPage || isScrolled;
 
@@ -66,28 +68,31 @@ export function Navbar({ heroMode, crownSvg }: NavbarProps) {
       )}
     >
       <div className="mx-auto flex h-18 max-w-6xl items-center justify-between px-5 md:px-8 lg:px-16">
-        <Link href="/" aria-label="Beranda Visit Belok Pelaga">
+        <Link href={homeHref} aria-label={dict.ariaBeranda}>
           <Wordmark variant={showLight ? "dark" : "light"} size="sm" className="md:text-2xl" />
         </Link>
 
         <nav className="hidden items-center gap-8 md:flex">
-          {NAV_ITEMS.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={cn(
-                "relative py-2 text-sm font-medium tracking-wide transition-colors",
-                isActive(item.href)
-                  ? cn(
-                      navTextStrong,
-                      "after:absolute after:-bottom-0.5 after:left-0 after:h-[2px] after:w-full after:rounded-full after:bg-gold-400 after:content-['']",
-                    )
-                  : cn(navTextMuted, navHover),
-              )}
-            >
-              {item.label}
-            </Link>
-          ))}
+          {dict.items.map((item) => {
+            const href = localizedPath(item.href, locale);
+            return (
+              <Link
+                key={item.href}
+                href={href}
+                className={cn(
+                  "relative py-2 text-sm font-medium tracking-wide transition-colors",
+                  isActive(href)
+                    ? cn(
+                        navTextStrong,
+                        "after:absolute after:-bottom-0.5 after:left-0 after:h-[2px] after:w-full after:rounded-full after:bg-gold-400 after:content-['']",
+                      )
+                    : cn(navTextMuted, navHover),
+                )}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
         </nav>
 
         <div className="hidden items-center gap-4 md:flex">
@@ -97,18 +102,19 @@ export function Navbar({ heroMode, crownSvg }: NavbarProps) {
               showLight ? "border-cream-200" : "border-cream-50/30",
             )}
           >
-            {LANGUAGES.map((code) => (
-              <button
+            {LOCALES.map((code) => (
+              <Link
                 key={code}
-                type="button"
-                onClick={() => setLang(code)}
+                href={switchLocalePath(pathname, code)}
+                aria-label={dict.ariaSwitchLocale(LOCALE_NAME[code])}
+                aria-current={code === locale ? "true" : undefined}
                 className={cn(
                   "flex h-7 min-w-7 items-center justify-center rounded-full transition-colors",
-                  lang === code ? "bg-gold-400 text-dark-900" : navTextMuted,
+                  code === locale ? "bg-gold-400 text-dark-900" : navTextMuted,
                 )}
               >
-                {code}
-              </button>
+                {code.toUpperCase()}
+              </Link>
             ))}
           </div>
         </div>
@@ -120,7 +126,7 @@ export function Navbar({ heroMode, crownSvg }: NavbarProps) {
             navTextStrong,
           )}
           onClick={() => setIsMobileOpen(true)}
-          aria-label="Buka menu"
+          aria-label={dict.ariaBukaMenu}
           aria-expanded={isMobileOpen}
         >
           <Menu className="size-6" aria-hidden="true" />
@@ -141,43 +147,48 @@ export function Navbar({ heroMode, crownSvg }: NavbarProps) {
               type="button"
               className="inline-flex h-11 w-11 items-center justify-center rounded-full text-cream-50"
               onClick={closeMobileMenu}
-              aria-label="Tutup menu"
+              aria-label={dict.ariaTutupMenu}
             >
               <X className="size-6" aria-hidden="true" />
             </button>
           </div>
 
           <nav className="relative flex flex-1 flex-col justify-center gap-2 px-5">
-            {NAV_ITEMS.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                onClick={closeMobileMenu}
-                className={cn(
-                  "flex min-h-11 items-center rounded-xl px-3 font-display text-3xl text-cream-100 transition-colors",
-                  isActive(item.href) && "text-gold-400",
-                )}
-              >
-                {item.label}
-              </Link>
-            ))}
+            {dict.items.map((item) => {
+              const href = localizedPath(item.href, locale);
+              return (
+                <Link
+                  key={item.href}
+                  href={href}
+                  onClick={closeMobileMenu}
+                  className={cn(
+                    "flex min-h-11 items-center rounded-xl px-3 font-display text-3xl text-cream-100 transition-colors",
+                    isActive(href) && "text-gold-400",
+                  )}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
           </nav>
 
           <div className="relative flex items-center gap-2 px-5 pb-8">
-            {LANGUAGES.map((code) => (
-              <button
+            {LOCALES.map((code) => (
+              <Link
                 key={code}
-                type="button"
-                onClick={() => setLang(code)}
+                href={switchLocalePath(pathname, code)}
+                onClick={closeMobileMenu}
+                aria-label={dict.ariaSwitchLocale(LOCALE_NAME[code])}
+                aria-current={code === locale ? "true" : undefined}
                 className={cn(
                   "flex h-11 min-w-11 items-center justify-center rounded-full border px-4 text-sm font-semibold transition-colors",
-                  lang === code
+                  code === locale
                     ? "border-gold-400 bg-gold-400 text-dark-900"
                     : "border-cream-50/30 text-cream-100",
                 )}
               >
-                {code}
-              </button>
+                {code.toUpperCase()}
+              </Link>
             ))}
           </div>
         </div>

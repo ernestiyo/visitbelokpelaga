@@ -8,12 +8,17 @@ import { useEffect, useMemo, useRef } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { MapContainer, Marker, Popup, TileLayer, useMap } from "react-leaflet";
 import type { Lokasi } from "@/data/lokasi";
+import type { Dictionary } from "@/dictionaries";
+import type { Locale } from "@/lib/i18n";
+import { localizedPath } from "@/lib/i18n";
 import { googleMapsDirectionsUrl } from "@/lib/maps";
 import { cn } from "@/lib/utils";
-import { JENIS_META, lokasiIcon, lokasiLabel } from "./lokasiVisual";
+import { jenisMetaLabel, lokasiIcon, lokasiLabel } from "./lokasiVisual";
 
 export interface MapCanvasProps {
   lokasiList: Lokasi[];
+  locale: Locale;
+  commonDict: Dictionary["common"];
   selectedId: string | null;
   onSelect: (id: string) => void;
 }
@@ -70,10 +75,14 @@ function FlyToSelected({ lokasi }: { lokasi: Lokasi | undefined }) {
 
 function LokasiMarker({
   lokasi,
+  locale,
+  commonDict,
   isSelected,
   onSelect,
 }: {
   lokasi: Lokasi;
+  locale: Locale;
+  commonDict: Dictionary["common"];
   isSelected: boolean;
   onSelect: (id: string) => void;
 }) {
@@ -92,7 +101,7 @@ function LokasiMarker({
     >
       <Popup minWidth={220}>
         <p className="text-caption font-semibold tracking-wide text-gold-600 uppercase">
-          {JENIS_META[lokasi.jenis].label} · {lokasiLabel(lokasi)}
+          {jenisMetaLabel(lokasi.jenis, locale)} · {lokasiLabel(lokasi, locale)}
         </p>
         <p className="mt-1 font-display text-base leading-snug text-dark-900">
           {lokasi.nama}
@@ -108,14 +117,14 @@ function LokasiMarker({
             className="inline-flex items-center gap-1.5 text-sm font-semibold text-dark-900 underline decoration-gold-400 decoration-2 underline-offset-4"
           >
             <Navigation size={14} strokeWidth={2.5} aria-hidden="true" />
-            Rute ke Lokasi
+            {commonDict.ruteKeLokasi}
           </a>
           {lokasi.jenis === "attraction" && (
             <Link
-              href={`/destinasi/${lokasi.desa}/${lokasi.slug}`}
+              href={localizedPath(`/destinasi/${lokasi.desa}/${lokasi.slug}`, locale)}
               className="inline-flex items-center gap-1.5 text-sm font-semibold text-dark-700"
             >
-              Lihat Detail →
+              {commonDict.lihatDetail}
             </Link>
           )}
         </div>
@@ -124,7 +133,13 @@ function LokasiMarker({
   );
 }
 
-export default function MapCanvas({ lokasiList, selectedId, onSelect }: MapCanvasProps) {
+export default function MapCanvas({
+  lokasiList,
+  locale,
+  commonDict,
+  selectedId,
+  onSelect,
+}: MapCanvasProps) {
   const bounds = useMemo<[number, number][]>(
     () => lokasiList.map((lokasi) => [lokasi.koordinat.lat, lokasi.koordinat.lng]),
     [lokasiList],
@@ -149,6 +164,8 @@ export default function MapCanvas({ lokasiList, selectedId, onSelect }: MapCanva
           <LokasiMarker
             key={lokasi.id}
             lokasi={lokasi}
+            locale={locale}
+            commonDict={commonDict}
             isSelected={lokasi.id === selectedId}
             onSelect={onSelect}
           />

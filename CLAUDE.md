@@ -51,15 +51,23 @@ Secondary user: akademisi, masyarakat umum.
 /tentang → tentang KKN-PPM UGM 2026
 
 ### Placeholder (konten diisi proker lain)
-/peta → placeholder, Proker 2
 /budaya → placeholder, Proker 4
-/gastronomi → placeholder, Proker 4
-/panduan → placeholder, Proker 4
+
+### Bilingual (ID/EN)
+Setiap route di atas (kecuali /budaya) punya dua bahasa: Indonesia tanpa
+prefix (default, mis. `/destinasi`) dan Inggris dengan prefix `/en` (mis.
+`/en/destinasi`). Ditangani lewat `proxy.ts` (pengganti `middleware.ts` di
+versi Next.js ini) yang me-rewrite path tanpa prefix ke `/id/...` secara
+internal. Lihat `lib/i18n.ts` (`localizedPath`, `switchLocalePath`),
+`dictionaries/` (UI chrome), dan `translations/*.en.ts` (konten data yang
+diterjemahkan, digabung ke data ID lewat helper `localizeX()`/`localizedXList()`
+per file).
 
 ---
 
 ## Folder Structure
 /app
+/[locale]    → wrapper locale ("id" | "en"), lihat bagian Bilingual di atas
 /destinasi
 /[desa]
 /[slug]
@@ -70,15 +78,20 @@ page.tsx
 /[slug]
 page.tsx
 /peta/page.tsx
-/budaya/page.tsx
+/budaya/page.tsx    → belum dipindah ke [locale], masih placeholder Proker 4
 /gastronomi/page.tsx
 /panduan/page.tsx
 /tentang/page.tsx
 layout.tsx
 page.tsx
-globals.css
-sitemap.ts
+not-found.tsx
+globals.css        → tetap di root /app, diimpor dari [locale]/layout.tsx
+sitemap.ts          → tetap di root /app, sitemap.xml satu-satunya untuk semua locale
 robots.ts
+manifest.ts
+proxy.ts            → di root proyek (sejajar /app), bukan di dalam /app
+/dictionaries  → UI chrome per bahasa (id.ts, en.ts) + getDictionary()
+/translations  → konten /data yang diterjemahkan ke Inggris (*.en.ts)
 /components
 /ui          → base components (Button, Card, Badge, dll)
 /layout      → Navbar, Footer, Section

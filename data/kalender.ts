@@ -11,20 +11,9 @@ export interface AcaraKalender {
   deskripsi: string;
 }
 
-export const BULAN_LABEL = [
-  "Januari",
-  "Februari",
-  "Maret",
-  "April",
-  "Mei",
-  "Juni",
-  "Juli",
-  "Agustus",
-  "September",
-  "Oktober",
-  "November",
-  "Desember",
-] as const;
+// Semua tanggal acara di bawah ini berada di tahun ini. Dipakai bareng
+// KalenderAcara.tsx dan heading "Hari Suci & Perayaan {tahun}" di /panduan.
+export const TAHUN_KALENDER = 2026;
 
 export const kalenderAcaraList: AcaraKalender[] = [
   {

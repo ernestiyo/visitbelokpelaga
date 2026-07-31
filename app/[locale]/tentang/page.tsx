@@ -7,9 +7,16 @@ import { Ornamen } from "@/components/ui/Ornamen";
 import { RevealOnView } from "@/components/ui/RevealOnView";
 import { ScrollDrift } from "@/components/ui/ScrollDrift";
 import { SectionRule } from "@/components/ui/SectionRule";
+import { getDictionary } from "@/dictionaries";
 import { desaList } from "@/data/desa";
-import { timList } from "@/data/tim";
+import type { AnggotaTim } from "@/data/tim";
+import { localizedPath, toLocale } from "@/lib/i18n";
 import { generatePageMetadata } from "@/lib/metadata";
+import { localizedTimList } from "@/translations/tim.en";
+
+interface TentangPageProps {
+  params: Promise<{ locale: string }>;
+}
 
 const LOGO_UGM = {
   src: "/images/logo/logo-ugm.png",
@@ -32,26 +39,37 @@ const LOGO_BELOK_KE_PELAGA = {
 
 const LOGO_LIST = [LOGO_UGM, LOGO_KKN_PPM_UGM, LOGO_BELOK_KE_PELAGA];
 
-export const metadata: Metadata = generatePageMetadata({
-  title: "Tentang Kami",
-  description:
-    "visitbelokpelaga.com dibuat oleh 30 mahasiswa KKN-PPM UGM Periode II 2026 untuk Desa Wisata Pelaga dan Belok/Sidan, Kecamatan Petang, Kabupaten Badung, Bali.",
-  path: "/tentang",
-});
-
-function isKontributor(anggota: (typeof timList)[number]): boolean {
+function isKontributor(anggota: AnggotaTim): boolean {
   return Boolean(anggota.kontribusiWebsite);
 }
 
-const kontributor = timList
-  .filter(isKontributor)
-  .sort((a, b) => (a.prioritasWebsite ?? 99) - (b.prioritasWebsite ?? 99));
-const pendukung = timList.filter((anggota) => !isKontributor(anggota));
+export async function generateMetadata({ params }: TentangPageProps): Promise<Metadata> {
+  const locale = toLocale((await params).locale);
 
-const jumlahProdi = new Set(timList.map((anggota) => anggota.prodi)).size;
-const jumlahFakultas = new Set(timList.map((anggota) => anggota.fakultas)).size;
+  return generatePageMetadata({
+    title: locale === "en" ? "About Us" : "Tentang Kami",
+    description:
+      locale === "en"
+        ? "visitbelokpelaga.com was built by 30 KKN-PPM UGM Period II 2026 students for the Pelaga and Belok/Sidan tourism villages, Kecamatan Petang, Kabupaten Badung, Bali."
+        : "visitbelokpelaga.com dibuat oleh 30 mahasiswa KKN-PPM UGM Periode II 2026 untuk Desa Wisata Pelaga dan Belok/Sidan, Kecamatan Petang, Kabupaten Badung, Bali.",
+    path: "/tentang",
+    locale,
+  });
+}
 
-export default function TentangPage() {
+export default async function TentangPage({ params }: TentangPageProps) {
+  const locale = toLocale((await params).locale);
+  const dict = getDictionary(locale);
+  const timList = localizedTimList(locale);
+
+  const kontributor = timList
+    .filter(isKontributor)
+    .sort((a, b) => (a.prioritasWebsite ?? 99) - (b.prioritasWebsite ?? 99));
+  const pendukung = timList.filter((anggota) => !isKontributor(anggota));
+
+  const jumlahProdi = new Set(timList.map((anggota) => anggota.prodi)).size;
+  const jumlahFakultas = new Set(timList.map((anggota) => anggota.fakultas)).size;
+
   return (
     <>
       {/* A) Opener — kanvas cream */}
@@ -65,12 +83,12 @@ export default function TentangPage() {
         </div>
 
         <div className="relative mx-auto max-w-6xl">
-          <SectionRule ornament="divider-horizontal-wide" label="Tentang Kami" />
+          <SectionRule ornament="divider-horizontal-wide" label={dict.tentang.eyebrow} />
 
           <div className="mt-6 grid gap-10 lg:grid-cols-[3fr_2fr] lg:items-start lg:gap-16">
             <div>
               <h1 className="max-w-3xl font-display text-display text-dark-900">
-                Dibuat oleh Mahasiswa, untuk Desa
+                {dict.tentang.h1}
               </h1>
               <div className="relative mt-6 max-w-2xl pl-6">
                 <div className="pointer-events-none absolute top-1 left-0 z-0 hidden h-full w-3 text-gold-400/25 lg:block">
@@ -79,13 +97,8 @@ export default function TentangPage() {
                   </ScrollDrift>
                 </div>
                 <p className="relative text-lg leading-relaxed text-cream-500">
-                  visitbelokpelaga.com lahir dari KKN-PPM UGM Periode II
-                  Tahun 2026, program pengabdian masyarakat Universitas
-                  Gadjah Mada yang menempatkan mahasiswa lintas program
-                  studi di Desa Pelaga dan Desa Belok/Sidan, Kecamatan
-                  Petang, Kabupaten Badung, Bali, selama satu periode penuh.
-                  Di lapangan, unit ini dikenal sebagai{" "}
-                  <span className="text-dark-900">Belok ke Pelaga</span>.
+                  {dict.tentang.introBefore}{" "}
+                  <span className="text-dark-900">{dict.tentang.unitHighlight}</span>.
                 </p>
               </div>
             </div>
@@ -113,14 +126,14 @@ export default function TentangPage() {
 
           <div className="mt-14 grid grid-cols-2 gap-x-8 gap-y-10 border-t border-cream-200 pt-10 sm:grid-cols-4">
             {[
-              { value: timList.length, suffix: "Mahasiswa" },
-              { value: jumlahProdi, suffix: "Program Studi" },
-              { value: jumlahFakultas, suffix: "Fakultas" },
-              { value: desaList.length, suffix: "Desa Dampingan" },
+              { value: timList.length, suffix: dict.tentang.statMahasiswa },
+              { value: jumlahProdi, suffix: dict.tentang.statProgramStudi },
+              { value: jumlahFakultas, suffix: dict.tentang.statFakultas },
+              { value: desaList.length, suffix: dict.tentang.statDesaDampingan },
             ].map((stat, index) => (
               <RevealOnView key={stat.suffix} variant="fade-up" delayMs={index * 80}>
                 <p className="font-display text-4xl text-dark-900 sm:text-5xl">
-                  <CountUp value={stat.value} className="tabular-nums" />
+                  <CountUp value={stat.value} locale={locale} className="tabular-nums" />
                 </p>
                 <p className="mt-1 text-sm text-cream-500">{stat.suffix}</p>
               </RevealOnView>
@@ -138,15 +151,12 @@ export default function TentangPage() {
         </div>
 
         <div className="relative mx-auto max-w-6xl">
-          <SectionRule ornament="divider-horizontal" label="Kontributor Website" />
+          <SectionRule ornament="divider-horizontal" label={dict.tentang.kontributorLabel} />
           <h2 className="mt-6 font-display text-display text-dark-900">
-            Yang Membangun Website Ini
+            {dict.tentang.kontributorHeading}
           </h2>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-cream-500">
-            {kontributor.length} dari {timList.length} mahasiswa unit ini
-            punya program kerja atau peran konsultasi yang secara langsung
-            membentuk visitbelokpelaga.com: dari riset konten, desain, hingga
-            pengembangan teknisnya.
+            {dict.tentang.kontributorIntro(kontributor.length, timList.length)}
           </p>
 
           <div className="mt-14 grid grid-cols-1 gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
@@ -187,20 +197,15 @@ export default function TentangPage() {
         </div>
 
         <div className="relative mx-auto max-w-6xl">
-          <SectionRule ornament="divider-horizontal-2" label="Satu Unit, Satu Tujuan" />
+          <SectionRule ornament="divider-horizontal-2" label={dict.tentang.satuUnitLabel} />
 
           <div className="mt-10 grid gap-10 lg:grid-cols-[1fr_2fr] lg:items-start lg:gap-16">
             <RevealOnView variant="fade-up">
               <h2 className="font-display text-title text-dark-900 sm:text-display">
-                Seluruh Tim Belok ke Pelaga KKN-PPM UGM Periode II 2026
+                {dict.tentang.pendukungHeading}
               </h2>
               <p className="mt-5 text-base leading-relaxed text-cream-500">
-                Di luar {kontributor.length} nama di atas, ada{" "}
-                {pendukung.length} mahasiswa lain yang menjalankan puluhan
-                program kerja lintas bidang di Pelaga dan Belok/Sidan: dari
-                Saintek, Medika, Agro, hingga Soshum. Merekalah
-                yang membuat desa-desa ini benar-benar hidup di lapangan,
-                jauh sebelum website ini ada untuk menceritakannya.
+                {dict.tentang.pendukungIntro(kontributor.length, pendukung.length)}
               </p>
             </RevealOnView>
 
@@ -242,17 +247,11 @@ export default function TentangPage() {
             className="mx-auto justify-center"
           />
           <h2 className="mt-6 font-display text-title text-dark-900 sm:text-display">
-            KKN-PPM UGM Periode II 2026
+            {dict.tentang.programHeading}
           </h2>
           <p className="mt-5 text-base leading-relaxed text-cream-500 sm:text-lg">
-            KKN-PPM (Kuliah Kerja Nyata–Pembelajaran Pemberdayaan Masyarakat)
-            adalah program pengabdian masyarakat wajib bagi mahasiswa S1
-            Universitas Gadjah Mada. Pada Periode II Tahun 2026, unit ini
-            ditempatkan di Desa Pelaga dan Desa Belok/Sidan, dua desa yang
-            saling terhubung lewat Jembatan Tukad Bangkung, dan menjadi fokus
-            program selama satu periode KKN penuh. Di lapangan dan di dunia
-            maya, unit ini dikenal sebagai{" "}
-            <span className="text-dark-900">Belok ke Pelaga</span>.
+            {dict.tentang.programParagraphBefore}{" "}
+            <span className="text-dark-900">{dict.tentang.unitHighlight}</span>.
           </p>
 
           <a
@@ -262,15 +261,15 @@ export default function TentangPage() {
             className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-dark-800 underline decoration-gold-500 decoration-2 underline-offset-4 transition-colors hover:text-gold-600"
           >
             <AtSign className="h-4 w-4" aria-hidden="true" />
-            belokkepelaga di Instagram
+            {dict.tentang.instagramLabel}
           </a>
 
           <div className="mt-8 flex flex-col justify-center gap-4 sm:flex-row">
-            <Button href="/desa/pelaga" variant="secondary" size="lg">
-              Jelajahi Pelaga
+            <Button href={localizedPath("/desa/pelaga", locale)} variant="secondary" size="lg">
+              {dict.tentang.jelajahiPelaga}
             </Button>
-            <Button href="/desa/belok-sidan" variant="secondary" size="lg">
-              Jelajahi Belok/Sidan
+            <Button href={localizedPath("/desa/belok-sidan", locale)} variant="secondary" size="lg">
+              {dict.tentang.jelajahiBelokSidan}
             </Button>
           </div>
 

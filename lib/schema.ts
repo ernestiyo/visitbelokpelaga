@@ -1,8 +1,18 @@
+import type { AcaraKalender } from "@/data/kalender";
 import type { Desa } from "@/data/desa";
-import { destinasiList } from "@/data/destinasi";
 import type { Destinasi, FaqItem } from "@/data/destinasi";
 import type { Hidangan } from "@/data/gastronomi";
+import type { Locale } from "./i18n";
+import { localizedPath } from "./i18n";
 import { SITE_NAME, SITE_URL } from "./metadata";
+
+function inLanguageTag(locale: Locale): string {
+  return locale === "en" ? "en-US" : "id-ID";
+}
+
+function absoluteUrl(path: string, locale: Locale): string {
+  return `${SITE_URL}${localizedPath(path, locale)}`;
+}
 
 interface GeoCoordinates {
   "@type": "GeoCoordinates";
@@ -44,6 +54,7 @@ export interface TouristAttractionSchema {
   name: string;
   description: string;
   url: string;
+  inLanguage: string;
   address: PostalAddress;
   geo: GeoCoordinates;
   isAccessibleForFree: boolean;
@@ -53,6 +64,7 @@ export interface TouristAttractionSchema {
 export interface FaqPageSchema {
   "@context": "https://schema.org";
   "@type": "FAQPage";
+  inLanguage: string;
   mainEntity: QuestionSchema[];
 }
 
@@ -62,6 +74,7 @@ export interface TouristDestinationSchema {
   name: string;
   description: string;
   url: string;
+  inLanguage: string;
   address: PostalAddress;
   includesAttraction: AttractionRef[];
 }
@@ -87,7 +100,36 @@ export interface GastronomiItemListSchema {
   "@type": "ItemList";
   name: string;
   description: string;
+  inLanguage: string;
   itemListElement: ListItemSchema[];
+}
+
+export interface BreadcrumbListSchema {
+  "@context": "https://schema.org";
+  "@type": "BreadcrumbList";
+  itemListElement: Array<{
+    "@type": "ListItem";
+    position: number;
+    name: string;
+    item: string;
+  }>;
+}
+
+export interface EventSchema {
+  "@context": "https://schema.org";
+  "@type": "Event";
+  name: string;
+  description: string;
+  startDate: string;
+  endDate: string;
+  eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode";
+  eventStatus: "https://schema.org/EventScheduled";
+  inLanguage: string;
+  location: {
+    "@type": "Place";
+    name: string;
+    address: PostalAddress;
+  };
 }
 
 function desaNamaLabel(desa: Destinasi["desa"]): string {
@@ -96,13 +138,15 @@ function desaNamaLabel(desa: Destinasi["desa"]): string {
 
 export function touristAttractionSchema(
   destinasi: Destinasi,
+  locale: Locale,
 ): TouristAttractionSchema {
   return {
     "@context": "https://schema.org",
     "@type": "TouristAttraction",
     name: destinasi.nama,
     description: destinasi.deskripsi,
-    url: `${SITE_URL}/destinasi/${destinasi.desa}/${destinasi.slug}`,
+    url: absoluteUrl(`/destinasi/${destinasi.desa}/${destinasi.slug}`, locale),
+    inLanguage: inLanguageTag(locale),
     address: {
       "@type": "PostalAddress",
       addressLocality: `Desa ${desaNamaLabel(destinasi.desa)}, Kecamatan Petang`,
@@ -123,10 +167,11 @@ export function touristAttractionSchema(
   };
 }
 
-export function faqPageSchema(faqs: FaqItem[]): FaqPageSchema {
+export function faqPageSchema(faqs: FaqItem[], locale: Locale): FaqPageSchema {
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",
+    inLanguage: inLanguageTag(locale),
     mainEntity: faqs.map((faq) => ({
       "@type": "Question",
       name: faq.pertanyaan,
@@ -140,15 +185,16 @@ export function faqPageSchema(faqs: FaqItem[]): FaqPageSchema {
 
 export function touristDestinationSchema(
   desa: Desa,
+  attractions: Destinasi[],
+  locale: Locale,
 ): TouristDestinationSchema {
-  const attractions = destinasiList.filter((d) => d.desa === desa.slug);
-
   return {
     "@context": "https://schema.org",
     "@type": "TouristDestination",
     name: desa.nama,
     description: desa.deskripsi,
-    url: `${SITE_URL}/desa/${desa.slug}`,
+    url: absoluteUrl(`/desa/${desa.slug}`, locale),
+    inLanguage: inLanguageTag(locale),
     address: {
       "@type": "PostalAddress",
       addressLocality: desa.nama,
@@ -158,20 +204,22 @@ export function touristDestinationSchema(
     includesAttraction: attractions.map((destinasi) => ({
       "@type": "TouristAttraction",
       name: destinasi.nama,
-      url: `${SITE_URL}/destinasi/${destinasi.desa}/${destinasi.slug}`,
+      url: absoluteUrl(`/destinasi/${destinasi.desa}/${destinasi.slug}`, locale),
     })),
   };
 }
 
-export function websiteSchema(): WebSiteSchema {
+export function websiteSchema(locale: Locale): WebSiteSchema {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: SITE_NAME,
-    url: SITE_URL,
+    url: absoluteUrl("/", locale),
     description:
-      "Jelajahi Desa Wisata Pelaga dan Belok/Sidan di Kecamatan Petang, Kabupaten Badung, Bali.",
-    inLanguage: "id-ID",
+      locale === "en"
+        ? "Explore Pelaga and Belok/Sidan tourism villages in Kecamatan Petang, Badung Regency, Bali."
+        : "Jelajahi Desa Wisata Pelaga dan Belok/Sidan di Kecamatan Petang, Kabupaten Badung, Bali.",
+    inLanguage: inLanguageTag(locale),
   };
 }
 
@@ -181,13 +229,20 @@ export function websiteSchema(): WebSiteSchema {
 // didukung datanya.
 export function gastronomiItemListSchema(
   hidanganList: Hidangan[],
+  locale: Locale,
 ): GastronomiItemListSchema {
   return {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: "Gastronomi Pelaga & Belok/Sidan",
+    name:
+      locale === "en"
+        ? "Gastronomy of Pelaga & Belok/Sidan"
+        : "Gastronomi Pelaga & Belok/Sidan",
     description:
-      "Daftar hidangan dan jajanan tradisional khas kawasan Pelaga dan Belok/Sidan, Kecamatan Petang, Bali.",
+      locale === "en"
+        ? "A list of traditional dishes and snacks from the Pelaga and Belok/Sidan area, Kecamatan Petang, Bali."
+        : "Daftar hidangan dan jajanan tradisional khas kawasan Pelaga dan Belok/Sidan, Kecamatan Petang, Bali.",
+    inLanguage: inLanguageTag(locale),
     itemListElement: hidanganList.map((hidangan, index) => ({
       "@type": "ListItem",
       position: index + 1,
@@ -195,4 +250,48 @@ export function gastronomiItemListSchema(
       description: hidangan.deskripsiSingkat,
     })),
   };
+}
+
+export function breadcrumbListSchema(
+  items: Array<{ name: string; path: string }>,
+  locale: Locale,
+): BreadcrumbListSchema {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      item: absoluteUrl(item.path, locale),
+    })),
+  };
+}
+
+export function eventSchema(acara: AcaraKalender, locale: Locale): EventSchema {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Event",
+    name: acara.nama,
+    description: acara.deskripsi,
+    startDate: acara.tanggal,
+    endDate: acara.tanggal,
+    eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+    eventStatus: "https://schema.org/EventScheduled",
+    inLanguage: inLanguageTag(locale),
+    location: {
+      "@type": "Place",
+      name: "Pelaga & Belok/Sidan",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Kecamatan Petang",
+        addressRegion: "Bali",
+        addressCountry: "ID",
+      },
+    },
+  };
+}
+
+export function eventListSchema(acaraList: AcaraKalender[], locale: Locale): EventSchema[] {
+  return acaraList.map((acara) => eventSchema(acara, locale));
 }

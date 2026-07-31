@@ -8,17 +8,25 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Badge, KATEGORI_STYLES } from "@/components/ui/Badge";
 import { ScrollDrift } from "@/components/ui/ScrollDrift";
 import type { KategoriDestinasi } from "@/data/destinasi";
+import { getDictionary } from "@/dictionaries";
 import type { JenisFasilitas, JenisLokasi, Lokasi } from "@/data/lokasi";
+import type { Locale } from "@/lib/i18n";
+import { localizedPath } from "@/lib/i18n";
+import { jenisFasilitasLabel } from "@/lib/labels";
 import { googleMapsDirectionsUrl } from "@/lib/maps";
 import { cn } from "@/lib/utils";
-import { FACILITY_ICON, JENIS_META, lokasiIcon, lokasiLabel } from "./lokasiVisual";
+import { FACILITY_ICON, JENIS_ICON, jenisMetaLabel, lokasiIcon, lokasiLabel } from "./lokasiVisual";
 
+// dynamic() must stay at module scope (react-hooks/static-components) —
+// the loading fallback is a plain skeleton with no text so it doesn't need
+// a locale-aware dictionary closed over it.
 const MapCanvas = dynamic(() => import("./MapCanvas"), {
   ssr: false,
   loading: () => (
-    <div className="flex h-[60vh] w-full items-center justify-center rounded-[4px] border border-cream-200 bg-cream-100 lg:h-[75vh]">
-      <p className="text-sm text-cream-500">Memuat peta…</p>
-    </div>
+    <div
+      aria-hidden="true"
+      className="h-[60vh] w-full animate-pulse rounded-[4px] border border-cream-200 bg-cream-100 lg:h-[75vh]"
+    />
   ),
 });
 
@@ -35,6 +43,7 @@ const JENIS_FASILITAS_LIST = Object.keys(FACILITY_ICON) as JenisFasilitas[];
 
 export interface PetaExplorerProps {
   lokasiList: Lokasi[];
+  locale: Locale;
   /** Lokasi yang otomatis terpilih & tersorot saat halaman dibuka, mis. dari
    * link "Ditemukan di ..." di halaman gastronomi (/peta?lokasi=slug). */
   initialSelectedId?: string;
@@ -44,12 +53,19 @@ export interface PetaExplorerProps {
   dividerOrnament?: ReactNode;
 }
 
+// dict di-resolve di sini (bukan diterima lewat prop) karena namespace
+// petaExplorer punya function interpolasi (menampilkan) yang tidak bisa
+// dikirim dari Server ke Client Component sebagai prop.
 export function PetaExplorer({
   lokasiList,
+  locale,
   initialSelectedId,
   mahkotaOrnament,
   dividerOrnament,
 }: PetaExplorerProps) {
+  const dict = getDictionary(locale).petaExplorer;
+  const commonDict = getDictionary(locale).common;
+
   const [activeJenis, setActiveJenis] = useState<JenisLokasi | "semua">("semua");
   const [activeKategori, setActiveKategori] = useState<KategoriDestinasi | null>(null);
   const [activeJenisFasilitas, setActiveJenisFasilitas] = useState<JenisFasilitas | null>(
@@ -93,8 +109,7 @@ export function PetaExplorer({
       <div className="flex flex-wrap items-center gap-2">
         {JENIS_TABS.map((jenis) => {
           const isActive = activeJenis === jenis;
-          const meta = jenis === "semua" ? null : JENIS_META[jenis];
-          const Icon = meta?.icon;
+          const Icon = jenis === "semua" ? null : JENIS_ICON[jenis];
           return (
             <button
               key={jenis}
@@ -108,7 +123,7 @@ export function PetaExplorer({
               )}
             >
               {Icon && <Icon size={15} strokeWidth={2.5} aria-hidden="true" />}
-              {jenis === "semua" ? "Semua Lokasi" : meta!.label}
+              {jenis === "semua" ? dict.semuaLokasi : jenisMetaLabel(jenis, locale)}
             </button>
           );
         })}
@@ -140,7 +155,7 @@ export function PetaExplorer({
                 : "border-cream-200 text-cream-500 hover:bg-cream-100",
             )}
           >
-            Semua Kategori
+            {dict.semuaKategori}
           </button>
           {KATEGORI_LIST.map((kategori) => (
             <button
@@ -150,6 +165,7 @@ export function PetaExplorer({
             >
               <Badge
                 kategori={kategori}
+                locale={locale}
                 className={cn(
                   activeKategori === kategori &&
                     "ring-2 ring-gold-500 ring-offset-1 ring-offset-cream-50",
@@ -173,7 +189,7 @@ export function PetaExplorer({
                 : "border-cream-200 text-cream-500 hover:bg-cream-100",
             )}
           >
-            Semua Fasilitas
+            {dict.semuaFasilitas}
           </button>
           {JENIS_FASILITAS_LIST.map((jenisFasilitas) => {
             const Icon = FACILITY_ICON[jenisFasilitas];
@@ -191,7 +207,7 @@ export function PetaExplorer({
                 )}
               >
                 <Icon size={13} strokeWidth={2.5} aria-hidden="true" />
-                {jenisFasilitas}
+                {jenisFasilitasLabel(jenisFasilitas, locale)}
               </button>
             );
           })}
@@ -199,7 +215,7 @@ export function PetaExplorer({
       )}
 
       <p className="mt-4 text-caption tracking-wide text-cream-500 uppercase">
-        Menampilkan {filteredList.length} dari {lokasiList.length} lokasi
+        {dict.menampilkan(filteredList.length, lokasiList.length)}
       </p>
 
       <div className="relative mt-4 grid grid-cols-1 gap-8 lg:grid-cols-[3fr_2fr] lg:items-start">
@@ -213,6 +229,8 @@ export function PetaExplorer({
         <div className="lg:sticky lg:top-24">
           <MapCanvas
             lokasiList={filteredList}
+            locale={locale}
+            commonDict={commonDict}
             selectedId={selectedId}
             onSelect={setSelectedId}
           />
@@ -220,9 +238,7 @@ export function PetaExplorer({
 
         <div className="flex max-h-[60vh] flex-col gap-3 overflow-y-auto pr-1 lg:max-h-[75vh]">
           {filteredList.length === 0 && (
-            <p className="text-sm text-cream-500">
-              Tidak ada lokasi untuk filter ini.
-            </p>
+            <p className="text-sm text-cream-500">{dict.tidakAdaLokasi}</p>
           )}
           {filteredList.map((lokasi) => {
             const Icon = lokasiIcon(lokasi);
@@ -253,7 +269,7 @@ export function PetaExplorer({
                   </span>
                   <span className="min-w-0">
                     <span className="block text-caption font-semibold tracking-wide text-cream-500 uppercase">
-                      {JENIS_META[lokasi.jenis].label} · {lokasiLabel(lokasi)}
+                      {jenisMetaLabel(lokasi.jenis, locale)} · {lokasiLabel(lokasi, locale)}
                     </span>
                     <span className="mt-0.5 block font-display text-lg leading-snug text-dark-900">
                       {lokasi.nama}
@@ -273,14 +289,14 @@ export function PetaExplorer({
                       className="inline-flex items-center gap-1.5 text-sm font-semibold text-dark-900 underline decoration-gold-400 decoration-2 underline-offset-4"
                     >
                       <Navigation size={14} strokeWidth={2.5} aria-hidden="true" />
-                      Rute ke Lokasi
+                      {commonDict.ruteKeLokasi}
                     </a>
                     {lokasi.jenis === "attraction" && (
                       <Link
-                        href={`/destinasi/${lokasi.desa}/${lokasi.slug}`}
+                        href={localizedPath(`/destinasi/${lokasi.desa}/${lokasi.slug}`, locale)}
                         className="inline-flex items-center gap-1.5 text-sm font-semibold text-dark-700"
                       >
-                        Lihat Detail →
+                        {commonDict.lihatDetail}
                       </Link>
                     )}
                   </div>

@@ -8,23 +8,23 @@ import { Ornamen } from "@/components/ui/Ornamen";
 import { RevealOnView } from "@/components/ui/RevealOnView";
 import { ScrollDrift } from "@/components/ui/ScrollDrift";
 import { SectionRule } from "@/components/ui/SectionRule";
-import { desaList } from "@/data/desa";
+import { getDictionary } from "@/dictionaries";
 import type { KategoriDestinasi } from "@/data/destinasi";
-import { destinasiList } from "@/data/destinasi";
 import {
   DESTINASI_PHOTOS,
   DESTINASI_PHOTOS_SECONDARY,
   GUMITIR_PHOTO,
   HERO_PHOTO,
 } from "@/lib/legacyPhotos";
+import { localizedPath, toLocale } from "@/lib/i18n";
+import { kategoriDestinasiLabel } from "@/lib/labels";
 import { generatePageMetadata } from "@/lib/metadata";
+import { localizedDesaList } from "@/translations/desa.en";
+import { localizedDestinasiList } from "@/translations/destinasi.en";
 
-export const metadata: Metadata = generatePageMetadata({
-  title: "Destinasi Wisata Pelaga & Belok/Sidan",
-  description:
-    "Jelajahi seluruh destinasi wisata Desa Pelaga dan Belok/Sidan, Kecamatan Petang, Bali: air terjun, pura, jalur trekking, hingga kebun kopi dan asparagus.",
-  path: "/destinasi",
-});
+interface DestinasiIndexPageProps {
+  params: Promise<{ locale: string }>;
+}
 
 const KATEGORI_ALL: KategoriDestinasi[] = [
   "Alam",
@@ -45,7 +45,27 @@ function sortDestinasi<T extends { slug: string; highlight: string[] }>(list: T[
   });
 }
 
-export default function DestinasiIndexPage() {
+export async function generateMetadata({ params }: DestinasiIndexPageProps): Promise<Metadata> {
+  const locale = toLocale((await params).locale);
+  const dict = getDictionary(locale);
+
+  return generatePageMetadata({
+    title: dict.destinasiIndex.h1,
+    description:
+      locale === "en"
+        ? "Explore every tourist destination in Desa Pelaga and Belok/Sidan, Kecamatan Petang, Bali: waterfalls, temples, trekking trails, and coffee and asparagus farms."
+        : "Jelajahi seluruh destinasi wisata Desa Pelaga dan Belok/Sidan, Kecamatan Petang, Bali: air terjun, pura, jalur trekking, hingga kebun kopi dan asparagus.",
+    path: "/destinasi",
+    locale,
+  });
+}
+
+export default async function DestinasiIndexPage({ params }: DestinasiIndexPageProps) {
+  const locale = toLocale((await params).locale);
+  const dict = getDictionary(locale);
+  const desaList = localizedDesaList(locale);
+  const destinasiList = localizedDestinasiList(locale);
+
   return (
     <>
       {/* A) Opener, kanvas cream, teks + kolase foto asimetris */}
@@ -65,9 +85,9 @@ export default function DestinasiIndexPage() {
 
         <div className="relative mx-auto grid max-w-6xl gap-14 lg:grid-cols-[3fr_2fr] lg:items-center lg:gap-10">
           <div>
-            <SectionRule ornament="divider-horizontal-wide" label="Destinasi" />
+            <SectionRule ornament="divider-horizontal-wide" label={dict.destinasiIndex.eyebrow} />
             <h1 className="mt-6 max-w-xl font-display text-display text-dark-900">
-              Dari Air Terjun Hingga Ladang Bunga
+              {dict.destinasiIndex.h1}
             </h1>
             <div className="relative mt-6 max-w-lg pl-6">
               <div className="pointer-events-none absolute top-1 left-0 z-0 hidden h-full w-3 text-gold-400/25 lg:block">
@@ -76,9 +96,7 @@ export default function DestinasiIndexPage() {
                 </ScrollDrift>
               </div>
               <p className="relative text-lg leading-relaxed text-cream-500">
-                Destinasi tersebar di dua desa dataran tinggi Kecamatan
-                Petang, mulai dari air terjun tersembunyi dan pura tertinggi
-                di Bali, hingga kebun kopi dan hamparan bunga gumitir.
+                {dict.destinasiIndex.intro}
               </p>
             </div>
 
@@ -91,7 +109,7 @@ export default function DestinasiIndexPage() {
                       className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm font-medium ${className}`}
                     >
                       <Icon className="size-4" strokeWidth={2} aria-hidden="true" />
-                      {kategori}
+                      {kategoriDestinasiLabel(kategori, locale)}
                     </span>
                   </li>
                 );
@@ -163,21 +181,21 @@ export default function DestinasiIndexPage() {
                 <div>
                   <SectionRule ornament="divider-horizontal" label={desa.nama} />
                   <h2 className="mt-6 font-display text-display text-dark-900">
-                    Jelajahi {desa.nama}
+                    {dict.destinasiIndex.jelajahiDesa(desa.nama)}
                   </h2>
                 </div>
                 <Link
-                  href={`/destinasi/${desa.slug}`}
+                  href={localizedPath(`/destinasi/${desa.slug}`, locale)}
                   className="text-sm font-semibold text-dark-900 underline decoration-gold-400 decoration-2 underline-offset-4"
                 >
-                  Lihat Semua Destinasi {desa.nama} →
+                  {dict.destinasiIndex.lihatSemuaDestinasi(desa.nama)}
                 </Link>
               </div>
 
               {featured && (
                 <RevealOnView variant="fade-up" delayMs={80} className="relative mt-14">
                   <Link
-                    href={`/destinasi/${featured.desa}/${featured.slug}`}
+                    href={localizedPath(`/destinasi/${featured.desa}/${featured.slug}`, locale)}
                     className={`group relative grid gap-8 lg:items-center ${
                       isReversed ? "lg:grid-cols-[1fr_2fr]" : "lg:grid-cols-[2fr_1fr]"
                     }`}
@@ -215,7 +233,7 @@ export default function DestinasiIndexPage() {
                     </div>
 
                     <div className={`relative ${isReversed ? "lg:order-1" : ""}`}>
-                      <Badge kategori={featured.kategori} />
+                      <Badge kategori={featured.kategori} locale={locale} />
                       <h3 className="mt-4 font-display text-title text-dark-900">
                         {featured.nama}
                       </h3>
@@ -224,7 +242,7 @@ export default function DestinasiIndexPage() {
                       </p>
                       <span className="mt-6 inline-flex items-center gap-2">
                         <span className="text-sm font-semibold text-dark-900 underline decoration-gold-400 decoration-2 underline-offset-4">
-                          Baca Selengkapnya →
+                          {dict.common.bacaSelengkapnya}
                         </span>
                         <span className="h-4 w-4 text-gold-500 transition-transform duration-500 ease-out group-hover:rotate-90 group-hover:scale-125">
                           <Ornamen name="corner-accent" className="h-full w-full" />
@@ -241,8 +259,11 @@ export default function DestinasiIndexPage() {
                     const foto = DESTINASI_PHOTOS[destinasi.slug];
                     return (
                       <RevealOnView key={destinasi.id} variant="fade-up" delayMs={(index % 3) * 80}>
-                        <Link href={`/destinasi/${destinasi.desa}/${destinasi.slug}`} className="block h-full">
-                          <Card variant="destinasi" destinasi={destinasi} gambar={foto} />
+                        <Link
+                          href={localizedPath(`/destinasi/${destinasi.desa}/${destinasi.slug}`, locale)}
+                          className="block h-full"
+                        >
+                          <Card variant="destinasi" destinasi={destinasi} locale={locale} gambar={foto} />
                         </Link>
                       </RevealOnView>
                     );
@@ -252,8 +273,8 @@ export default function DestinasiIndexPage() {
 
               {rest.length > 5 && (
                 <div className="mt-10 flex justify-center">
-                  <Button href={`/destinasi/${desa.slug}`} variant="secondary" size="md">
-                    Lihat Destinasi Lainnya di {desa.nama}
+                  <Button href={localizedPath(`/destinasi/${desa.slug}`, locale)} variant="secondary" size="md">
+                    {dict.destinasiIndex.lihatDestinasiLainnya(desa.nama)}
                   </Button>
                 </div>
               )}
@@ -278,15 +299,12 @@ export default function DestinasiIndexPage() {
         <div className="relative mx-auto max-w-2xl">
           <SectionRule ornament="divider-horizontal-wide" className="mx-auto justify-center" />
           <h2 className="mt-8 font-display text-display text-dark-900">
-            Susun Rute Kunjunganmu di Peta
+            {dict.destinasiIndex.ctaHeading}
           </h2>
-          <p className="mt-4 text-lg text-cream-500">
-            Lihat sebaran seluruh destinasi, kuliner, dan tempat menginap
-            dalam satu peta kawasan Pelaga dan Belok/Sidan.
-          </p>
+          <p className="mt-4 text-lg text-cream-500">{dict.destinasiIndex.ctaParagraph}</p>
           <div className="mt-8 flex justify-center">
-            <Button href="/peta" variant="primary" size="lg">
-              Buka Peta Kawasan
+            <Button href={localizedPath("/peta", locale)} variant="primary" size="lg">
+              {dict.common.ctaBukaPetaKawasan}
             </Button>
           </div>
         </div>

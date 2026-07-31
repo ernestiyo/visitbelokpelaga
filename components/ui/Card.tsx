@@ -1,6 +1,8 @@
 import { Mountain } from "lucide-react";
 import type { Desa } from "@/data/desa";
 import type { Destinasi } from "@/data/destinasi";
+import { formatCurrencyIDR } from "@/lib/format";
+import type { Locale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { Badge, KATEGORI_STYLES } from "./Badge";
 import { ImageWithLoader } from "./ImageWithLoader";
@@ -13,6 +15,7 @@ interface CardImage {
 interface CardDestinasiProps {
   variant: "destinasi";
   destinasi: Destinasi;
+  locale: Locale;
   /** Belum ada foto → tampilkan placeholder bertema kategori */
   gambar?: CardImage;
   className?: string;
@@ -21,6 +24,7 @@ interface CardDestinasiProps {
 interface CardDesaProps {
   variant: "desa";
   desa: Desa;
+  locale: Locale;
   /** Belum ada foto → tampilkan placeholder bertema desa */
   gambar?: CardImage;
   className?: string;
@@ -37,6 +41,32 @@ const KATEGORI_PLACEHOLDER_GRADIENT: Record<Destinasi["kategori"], string> = {
   Panorama: "from-cream-500 to-gold-600",
 };
 
+const CARD_LABELS: Record<Locale, {
+  tiketMasuk: string;
+  desaWisata: string;
+  ketinggian: string;
+  dariDenpasar: string;
+  dariUbud: string;
+  komoditas: string;
+}> = {
+  id: {
+    tiketMasuk: "Tiket Masuk",
+    desaWisata: "Desa Wisata",
+    ketinggian: "Ketinggian",
+    dariDenpasar: "Dari Denpasar",
+    dariUbud: "Dari Ubud",
+    komoditas: "Komoditas",
+  },
+  en: {
+    tiketMasuk: "Entry Fee",
+    desaWisata: "Tourism Village",
+    ketinggian: "Elevation",
+    dariDenpasar: "From Denpasar",
+    dariUbud: "From Ubud",
+    komoditas: "Produce",
+  },
+};
+
 function KategoriIcon({
   kategori,
   className,
@@ -48,24 +78,21 @@ function KategoriIcon({
   return <Icon className={className} strokeWidth={1.5} aria-hidden="true" />;
 }
 
-function formatHarga(harga: number | null): string {
-  if (harga === null) return "Gratis";
-  return new Intl.NumberFormat("id-ID", {
-    style: "currency",
-    currency: "IDR",
-    maximumFractionDigits: 0,
-  }).format(harga);
-}
-
 export function Card(props: CardProps) {
   if (props.variant === "desa") {
     return (
-      <CardDesa desa={props.desa} gambar={props.gambar} className={props.className} />
+      <CardDesa
+        desa={props.desa}
+        locale={props.locale}
+        gambar={props.gambar}
+        className={props.className}
+      />
     );
   }
   return (
     <CardDestinasi
       destinasi={props.destinasi}
+      locale={props.locale}
       gambar={props.gambar}
       className={props.className}
     />
@@ -74,9 +101,11 @@ export function Card(props: CardProps) {
 
 function CardDestinasi({
   destinasi,
+  locale,
   gambar,
   className,
 }: Omit<CardDestinasiProps, "variant">) {
+  const labels = CARD_LABELS[locale];
   return (
     <article
       className={cn(
@@ -115,6 +144,7 @@ function CardDestinasi({
         <div className="absolute -bottom-4 left-4 z-10">
           <Badge
             kategori={destinasi.kategori}
+            locale={locale}
             className="bg-cream-50/95 shadow-md backdrop-blur-sm"
           />
         </div>
@@ -129,10 +159,10 @@ function CardDestinasi({
         </p>
         <div className="mt-auto flex items-center justify-between border-t border-cream-200 pt-3">
           <span className="text-caption tracking-wide text-cream-500 uppercase">
-            Tiket Masuk
+            {labels.tiketMasuk}
           </span>
           <span className="text-sm font-semibold text-gold-600">
-            {formatHarga(destinasi.hargaTiket)}
+            {formatCurrencyIDR(destinasi.hargaTiket, locale)}
           </span>
         </div>
       </div>
@@ -140,11 +170,12 @@ function CardDestinasi({
   );
 }
 
-function CardDesa({ desa, gambar, className }: Omit<CardDesaProps, "variant">) {
+function CardDesa({ desa, locale, gambar, className }: Omit<CardDesaProps, "variant">) {
+  const labels = CARD_LABELS[locale];
   const ketinggianLabel =
     desa.ketinggian.minMdpl === desa.ketinggian.maxMdpl
-      ? `${desa.ketinggian.minMdpl} mdpl`
-      : `${desa.ketinggian.minMdpl}-${desa.ketinggian.maxMdpl} mdpl`;
+      ? `${desa.ketinggian.minMdpl} ${locale === "en" ? "masl" : "mdpl"}`
+      : `${desa.ketinggian.minMdpl}-${desa.ketinggian.maxMdpl} ${locale === "en" ? "masl" : "mdpl"}`;
 
   return (
     <article
@@ -174,7 +205,7 @@ function CardDesa({ desa, gambar, className }: Omit<CardDesaProps, "variant">) {
 
       <div className="flex flex-col gap-5 p-8 lg:p-10">
         <span className="text-caption font-semibold tracking-[0.2em] text-gold-600 uppercase">
-          Desa Wisata
+          {labels.desaWisata}
         </span>
         <h3 className="font-display text-display leading-[1.05] text-dark-900">
           {desa.nama}
@@ -186,7 +217,7 @@ function CardDesa({ desa, gambar, className }: Omit<CardDesaProps, "variant">) {
         <dl className="mt-2 grid grid-cols-2 gap-4 border-t border-cream-200 pt-5">
           <div>
             <dt className="text-caption tracking-wide text-cream-500 uppercase">
-              Ketinggian
+              {labels.ketinggian}
             </dt>
             <dd className="font-display text-lg text-dark-800">
               {ketinggianLabel}
@@ -194,7 +225,7 @@ function CardDesa({ desa, gambar, className }: Omit<CardDesaProps, "variant">) {
           </div>
           <div>
             <dt className="text-caption tracking-wide text-cream-500 uppercase">
-              Dari Denpasar
+              {labels.dariDenpasar}
             </dt>
             <dd className="font-display text-lg text-dark-800">
               {desa.jarakDariDenpasarKm} km
@@ -202,7 +233,7 @@ function CardDesa({ desa, gambar, className }: Omit<CardDesaProps, "variant">) {
           </div>
           <div>
             <dt className="text-caption tracking-wide text-cream-500 uppercase">
-              Dari Ubud
+              {labels.dariUbud}
             </dt>
             <dd className="font-display text-lg text-dark-800">
               {desa.jarakDariUbudKm} km
@@ -210,7 +241,7 @@ function CardDesa({ desa, gambar, className }: Omit<CardDesaProps, "variant">) {
           </div>
           <div>
             <dt className="text-caption tracking-wide text-cream-500 uppercase">
-              Komoditas
+              {labels.komoditas}
             </dt>
             <dd className="text-sm text-dark-700">
               {desa.komoditasUnggulan.join(", ")}

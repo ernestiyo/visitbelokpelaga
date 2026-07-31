@@ -8,26 +8,21 @@ import { Ornamen } from "@/components/ui/Ornamen";
 import { RevealOnView } from "@/components/ui/RevealOnView";
 import { ScrollDrift } from "@/components/ui/ScrollDrift";
 import { SectionRule } from "@/components/ui/SectionRule";
-import type { DesaSlug } from "@/data/destinasi";
+import { getDictionary } from "@/dictionaries";
 import type { Hidangan, KategoriHidangan } from "@/data/gastronomi";
-import { hidanganList } from "@/data/gastronomi";
-import { lokasiList } from "@/data/lokasi";
 import { HIDANGAN_PHOTOS } from "@/lib/gastronomiPhotos";
+import type { Locale } from "@/lib/i18n";
+import { localizedPath, toLocale } from "@/lib/i18n";
+import { kategoriHidanganLabel } from "@/lib/labels";
 import { generatePageMetadata } from "@/lib/metadata";
 import { gastronomiItemListSchema } from "@/lib/schema";
 import { cn } from "@/lib/utils";
+import { localizedHidanganList } from "@/translations/gastronomi.en";
+import { localizedLokasiList } from "@/translations/lokasi.en";
 
-export const metadata: Metadata = generatePageMetadata({
-  title: "Gastronomi Pelaga & Belok/Sidan",
-  description:
-    "Kenali hidangan dan jajanan tradisional khas Pelaga dan Belok/Sidan, dari Ayam Betutu dan Mujair Nyat-Nyat hingga jajanan pasar seperti Lak-Lak dan Lukis.",
-  path: "/gastronomi",
-});
-
-const DESA_LABEL: Record<DesaSlug, string> = {
-  pelaga: "Pelaga",
-  "belok-sidan": "Belok/Sidan",
-};
+interface GastronomiPageProps {
+  params: Promise<{ locale: string }>;
+}
 
 interface KategoriStyle {
   icon: LucideIcon;
@@ -48,6 +43,21 @@ const KATEGORI_HIDANGAN_STYLE: Record<KategoriHidangan, KategoriStyle> = {
   },
 };
 
+export async function generateMetadata({ params }: GastronomiPageProps): Promise<Metadata> {
+  const locale = toLocale((await params).locale);
+  const dict = getDictionary(locale);
+
+  return generatePageMetadata({
+    title: dict.gastronomi.h1,
+    description:
+      locale === "en"
+        ? "Discover traditional dishes and snacks from Pelaga and Belok/Sidan, from Ayam Betutu and Mujair Nyat-Nyat to market snacks like Lak-Lak and Lukis."
+        : "Kenali hidangan dan jajanan tradisional khas Pelaga dan Belok/Sidan, dari Ayam Betutu dan Mujair Nyat-Nyat hingga jajanan pasar seperti Lak-Lak dan Lukis.",
+    path: "/gastronomi",
+    locale,
+  });
+}
+
 // Kartu hidangan gaya "artikel majalah" — foto banner lebar dengan rasio
 // tetap (independen dari panjang teks), lalu isi cerita mengalir di bawahnya
 // dalam kolom ganda di layar besar. Ini menggantikan layout dua-kolom
@@ -57,17 +67,26 @@ function HidanganCard({
   hidangan,
   index,
   priority = false,
+  locale,
+  desaLabel,
+  ditemukanDi,
 }: {
   hidangan: Hidangan;
   index: number;
   priority?: boolean;
+  locale: Locale;
+  desaLabel: Record<string, string>;
+  ditemukanDi: string;
 }) {
   const fotoList = HIDANGAN_PHOTOS[hidangan.slug] ?? [];
   const { icon: Icon, pillClassName, placeholderGradient } =
     KATEGORI_HIDANGAN_STYLE[hidangan.kategori];
   const ordinal = String(index + 1).padStart(2, "0");
+  // `nama` warung tidak diterjemahkan (nama usaha tetap sama di kedua
+  // bahasa), jadi pencarian by-name aman dilakukan langsung di list yang
+  // sudah dilokalkan.
   const warungLokasi = hidangan.warung
-    ? lokasiList.find(
+    ? localizedLokasiList(locale).find(
         (lokasi) =>
           lokasi.jenis === "amenities" &&
           lokasi.desa === hidangan.warung!.desa &&
@@ -132,7 +151,7 @@ function HidanganCard({
                 )}
               >
                 <Icon className="size-3.5" strokeWidth={2.5} aria-hidden="true" />
-                {hidangan.kategori}
+                {kategoriHidanganLabel(hidangan.kategori, locale)}
               </span>
               <span className="h-4 w-4 -translate-x-1 text-gold-500 opacity-0 transition-all duration-500 ease-out group-hover:translate-x-0 group-hover:rotate-12 group-hover:opacity-100">
                 <Ornamen name="crown" className="h-full w-full" />
@@ -165,17 +184,17 @@ function HidanganCard({
                 <MapPin className="size-4 text-gold-600" strokeWidth={2} aria-hidden="true" />
                 {warungLokasi ? (
                   <>
-                    Ditemukan di{" "}
+                    {ditemukanDi}{" "}
                     <Link
-                      href={`/peta?lokasi=${warungLokasi.slug}`}
+                      href={localizedPath(`/peta?lokasi=${warungLokasi.slug}`, locale)}
                       className="underline decoration-gold-400 decoration-2 underline-offset-4"
                     >
-                      {hidangan.warung.nama}, {DESA_LABEL[hidangan.warung.desa]}
+                      {warungLokasi.nama}, {desaLabel[hidangan.warung.desa]}
                     </Link>
                   </>
                 ) : (
                   <>
-                    Ditemukan di {hidangan.warung.nama}, {DESA_LABEL[hidangan.warung.desa]}
+                    {ditemukanDi} {hidangan.warung.nama}, {desaLabel[hidangan.warung.desa]}
                   </>
                 )}
               </div>
@@ -187,7 +206,10 @@ function HidanganCard({
   );
 }
 
-export default function GastronomiPage() {
+export default async function GastronomiPage({ params }: GastronomiPageProps) {
+  const locale = toLocale((await params).locale);
+  const dict = getDictionary(locale);
+  const hidanganList = localizedHidanganList(locale);
   const hidanganUtama = hidanganList.filter((h) => h.kategori === "Hidangan Utama");
   const jajananTradisional = hidanganList.filter(
     (h) => h.kategori === "Jajanan Tradisional",
@@ -198,7 +220,7 @@ export default function GastronomiPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(gastronomiItemListSchema(hidanganList)),
+          __html: JSON.stringify(gastronomiItemListSchema(hidanganList, locale)),
         }}
       />
 
@@ -218,9 +240,9 @@ export default function GastronomiPage() {
         </div>
 
         <div className="relative mx-auto max-w-6xl">
-          <SectionRule ornament="divider-horizontal-wide" label="Gastronomi" />
+          <SectionRule ornament="divider-horizontal-wide" label={dict.gastronomi.eyebrow} />
           <h1 className="mt-6 max-w-3xl font-display text-display text-dark-900">
-            Rasa dari Dapur Dataran Tinggi
+            {dict.gastronomi.h1}
           </h1>
           <div className="relative mt-4 max-w-2xl pl-6">
             <div className="pointer-events-none absolute top-1 left-0 z-0 hidden h-full w-3 text-gold-400/25 lg:block">
@@ -229,10 +251,7 @@ export default function GastronomiPage() {
               </ScrollDrift>
             </div>
             <p className="relative text-lg leading-relaxed text-cream-500">
-              {hidanganList.length} hidangan dan jajanan tradisional dari
-              Pelaga dan Belok/Sidan: dari olahan ayam dan ikan berbumbu base
-              genep di warung-warung warga, hingga jajanan pasar manis yang
-              masih dijual pagi hari.
+              {dict.gastronomi.intro(hidanganList.length)}
             </p>
           </div>
         </div>
@@ -252,9 +271,9 @@ export default function GastronomiPage() {
         </div>
 
         <div className="relative mx-auto max-w-6xl">
-          <SectionRule ornament="divider-horizontal-2" label="Hidangan Utama" />
+          <SectionRule ornament="divider-horizontal-2" label={dict.gastronomi.hidanganUtamaLabel} />
           <h2 className="mt-6 font-display text-display text-dark-900">
-            Menu Utama Khas Petang
+            {dict.gastronomi.hidanganUtamaHeading}
           </h2>
 
           <div className="mt-16">
@@ -264,6 +283,9 @@ export default function GastronomiPage() {
                 hidangan={hidangan}
                 index={index}
                 priority={index === 0}
+                locale={locale}
+                desaLabel={dict.common.desaLabel}
+                ditemukanDi={dict.gastronomi.ditemukanDi}
               />
             ))}
           </div>
@@ -301,14 +323,21 @@ export default function GastronomiPage() {
         </div>
 
         <div className="relative mx-auto max-w-6xl">
-          <SectionRule ornament="divider-horizontal" label="Jajanan Tradisional" />
+          <SectionRule ornament="divider-horizontal" label={dict.gastronomi.jajananLabel} />
           <h2 className="mt-6 font-display text-display text-dark-900">
-            Camilan Manis Pasar Pagi
+            {dict.gastronomi.jajananHeading}
           </h2>
 
           <div className="mt-16">
             {jajananTradisional.map((hidangan, index) => (
-              <HidanganCard key={hidangan.id} hidangan={hidangan} index={index} />
+              <HidanganCard
+                key={hidangan.id}
+                hidangan={hidangan}
+                index={index}
+                locale={locale}
+                desaLabel={dict.common.desaLabel}
+                ditemukanDi={dict.gastronomi.ditemukanDi}
+              />
             ))}
           </div>
         </div>
@@ -330,18 +359,15 @@ export default function GastronomiPage() {
         <div className="relative mx-auto max-w-2xl">
           <SectionRule ornament="divider-horizontal-wide" className="mx-auto justify-center" />
           <h2 className="mt-8 font-display text-display text-dark-900">
-            Cari Warung & Kedainya di Peta
+            {dict.gastronomi.ctaHeading}
           </h2>
-          <p className="mt-4 text-lg text-cream-500">
-            Sebagian besar hidangan ini ada di warung dan rumah makan warga.
-            Lihat lokasinya langsung di peta kawasan Pelaga dan Belok/Sidan.
-          </p>
+          <p className="mt-4 text-lg text-cream-500">{dict.gastronomi.ctaParagraph}</p>
           <div className="group mt-8 flex items-center justify-center gap-4">
             <span className="hidden h-6 w-6 text-gold-500/60 transition-all duration-500 ease-out group-hover:-translate-x-1 group-hover:text-gold-500 sm:inline-block">
               <Ornamen name="corner-accent" className="h-full w-full -scale-x-100" />
             </span>
-            <Button href="/peta" variant="primary" size="lg">
-              Buka Peta Kawasan
+            <Button href={localizedPath("/peta", locale)} variant="primary" size="lg">
+              {dict.common.ctaBukaPetaKawasan}
             </Button>
             <span className="hidden h-6 w-6 rotate-180 text-gold-500/60 transition-all duration-500 ease-out group-hover:translate-x-1 group-hover:text-gold-500 sm:inline-block">
               <Ornamen name="corner-accent" className="h-full w-full" />

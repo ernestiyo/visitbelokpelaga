@@ -22,25 +22,26 @@ import { Ornamen } from "@/components/ui/Ornamen";
 import { RevealOnView } from "@/components/ui/RevealOnView";
 import { ScrollDrift } from "@/components/ui/ScrollDrift";
 import { SectionRule } from "@/components/ui/SectionRule";
-import { kalenderAcaraList } from "@/data/kalender";
+import { getDictionary } from "@/dictionaries";
+import { TAHUN_KALENDER } from "@/data/kalender";
 import type { IkonAkses } from "@/data/panduan";
-import {
-  aksesibilitasList,
-  aktivitasList,
-  barangBawaanList,
-  itineraryList,
-  konektivitasParagraf,
-  tipsPraktisList,
-} from "@/data/panduan";
 import { DESTINASI_PHOTOS } from "@/lib/legacyPhotos";
+import { localizedPath, toLocale } from "@/lib/i18n";
 import { generatePageMetadata } from "@/lib/metadata";
+import { eventListSchema } from "@/lib/schema";
+import {
+  localizedAksesibilitasList,
+  localizedAktivitasList,
+  localizedBarangBawaanList,
+  localizedItineraryList,
+  localizedKonektivitasParagraf,
+  localizedTipsPraktisList,
+} from "@/translations/panduan.en";
+import { localizedKalenderAcaraList } from "@/translations/kalender.en";
 
-export const metadata: Metadata = generatePageMetadata({
-  title: "Panduan Berkunjung Pelaga & Belok/Sidan",
-  description:
-    "Panduan praktis merencanakan perjalanan ke Desa Pelaga dan Belok/Sidan: aksesibilitas, ragam aktivitas, tips lapangan, contoh itinerary, dan barang bawaan.",
-  path: "/panduan",
-});
+interface PanduanPageProps {
+  params: Promise<{ locale: string }>;
+}
 
 const GUIDEBOOK_URL =
   "https://drive.google.com/file/d/1Y1RzWV4-KYSjXfJitr9SMuF3l8eaABRB/view?usp=drive_link";
@@ -67,11 +68,42 @@ const TIPS_ICON: Record<string, LucideIcon> = {
   "tips-kawasan-suci": Church,
 };
 
-export default function PanduanPage() {
+export async function generateMetadata({ params }: PanduanPageProps): Promise<Metadata> {
+  const locale = toLocale((await params).locale);
+  const dict = getDictionary(locale);
+
+  return generatePageMetadata({
+    title: dict.panduan.h1,
+    description:
+      locale === "en"
+        ? "A practical guide to planning your trip to Desa Pelaga and Belok/Sidan: getting there, activities, field tips, sample itineraries, and what to pack."
+        : "Panduan praktis merencanakan perjalanan ke Desa Pelaga dan Belok/Sidan: aksesibilitas, ragam aktivitas, tips lapangan, contoh itinerary, dan barang bawaan.",
+    path: "/panduan",
+    locale,
+  });
+}
+
+export default async function PanduanPage({ params }: PanduanPageProps) {
+  const locale = toLocale((await params).locale);
+  const dict = getDictionary(locale);
+  const aksesibilitasList = localizedAksesibilitasList(locale);
+  const tipsPraktisList = localizedTipsPraktisList(locale);
+  const aktivitasList = localizedAktivitasList(locale);
+  const itineraryList = localizedItineraryList(locale);
+  const barangBawaanList = localizedBarangBawaanList(locale);
+  const konektivitasParagraf = localizedKonektivitasParagraf(locale);
+  const kalenderAcaraList = localizedKalenderAcaraList(locale);
   const [itinerary2d1n, itineraryHalfDay, itinerarySepeda] = itineraryList;
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(eventListSchema(kalenderAcaraList, locale)),
+        }}
+      />
+
       {/* A) Opener, kanvas cream, diagram rute + teks, kebalikan tata letak hero /destinasi */}
       <section className="relative overflow-hidden bg-cream-50 px-5 py-16 md:px-8 lg:px-16 lg:py-24">
         <div className="pointer-events-none absolute -top-10 right-0 z-0 hidden h-56 w-56 translate-x-1/4 text-gold-500/10 lg:block xl:h-72 xl:w-72">
@@ -100,7 +132,7 @@ export default function PanduanPage() {
             </div>
             <div className="relative rounded-[4px] border border-cream-200 bg-cream-100/70 p-6 shadow-sm lg:p-8">
               <p className="text-caption font-semibold tracking-[0.2em] text-gold-600 uppercase">
-                Rute Menuju Kesini
+                {dict.panduan.ruteMenujuKesini}
               </p>
               <ol className="relative mt-6">
                 <div
@@ -129,9 +161,9 @@ export default function PanduanPage() {
                       <MapPin size={14} strokeWidth={2} aria-hidden="true" />
                     </span>
                     <div>
-                      <p className="font-display text-lg text-dark-900">Pelaga &amp; Belok/Sidan</p>
+                      <p className="font-display text-lg text-dark-900">{dict.panduan.sampaiTujuanNama}</p>
                       <p className="text-xs font-semibold tracking-wide text-gold-600 uppercase">
-                        Sampai Tujuan
+                        {dict.panduan.sampaiTujuanLabel}
                       </p>
                     </div>
                   </li>
@@ -141,9 +173,9 @@ export default function PanduanPage() {
           </RevealOnView>
 
           <div className="order-1 lg:order-2">
-            <SectionRule ornament="divider-horizontal-wide" label="Panduan" />
+            <SectionRule ornament="divider-horizontal-wide" label={dict.panduan.eyebrow} />
             <h1 className="mt-6 max-w-xl font-display text-display text-dark-900">
-              Rencanakan Perjalananmu
+              {dict.panduan.h1}
             </h1>
             <div className="relative mt-4 max-w-lg pl-6">
               <div className="pointer-events-none absolute top-1 left-0 z-0 hidden h-full w-3 text-gold-400/25 lg:block">
@@ -152,10 +184,7 @@ export default function PanduanPage() {
                 </ScrollDrift>
               </div>
               <p className="relative text-lg leading-relaxed text-cream-500">
-                Cara menuju Pelaga dan Belok/Sidan, ragam aktivitas yang bisa
-                dijalani, tips lapangan, hingga contoh itinerary siap pakai,
-                supaya perjalananmu ke dataran tinggi Petang lebih mudah
-                direncanakan.
+                {dict.panduan.intro}
               </p>
             </div>
           </div>
@@ -173,15 +202,12 @@ export default function PanduanPage() {
         <div className="relative mx-auto max-w-6xl">
           <div className="grid gap-8 lg:grid-cols-[1fr_2fr] lg:items-start">
             <div>
-              <SectionRule ornament="divider-horizontal-2" label="Aksesibilitas" />
+              <SectionRule ornament="divider-horizontal-2" label={dict.panduan.aksesibilitasLabel} />
               <h2 className="mt-6 font-display text-display text-dark-900">
-                Cara Menuju Kesini
+                {dict.panduan.aksesibilitasHeading}
               </h2>
               <p className="mt-4 text-sm leading-relaxed text-cream-500">
-                Desa Pelaga dan Belok/Sidan terhubung lewat jaringan jalan
-                kabupaten dan provinsi, bisa diakses dengan kendaraan
-                pribadi maupun kendaraan pariwisata dari tiga titik masuk
-                utama Bali.
+                {dict.panduan.aksesibilitasIntro}
               </p>
             </div>
 
@@ -226,14 +252,12 @@ export default function PanduanPage() {
         </div>
 
         <div className="relative mx-auto max-w-6xl">
-          <SectionRule ornament="divider-horizontal" label="Ragam Pengalaman" />
+          <SectionRule ornament="divider-horizontal" label={dict.panduan.ragamPengalamanLabel} />
           <h2 className="mt-6 font-display text-display text-dark-900">
-            Aktivitas Lintas Desa
+            {dict.panduan.aktivitasHeading}
           </h2>
           <p className="mt-4 max-w-2xl text-cream-500">
-            Empat cara menjelajah yang menyatukan beberapa destinasi
-            sekaligus. Pilih sesuai stamina dan minat, atau gabungkan
-            beberapa dalam satu perjalanan.
+            {dict.panduan.aktivitasIntro}
           </p>
 
           <div className="mt-12 grid gap-6 lg:grid-cols-2">
@@ -242,6 +266,7 @@ export default function PanduanPage() {
                 <AktivitasCard
                   aktivitas={aktivitas}
                   foto={DESTINASI_PHOTOS[AKTIVITAS_FOTO_SLUG[aktivitas.slug]]}
+                  locale={locale}
                 />
               </RevealOnView>
             ))}
@@ -258,9 +283,9 @@ export default function PanduanPage() {
         </div>
 
         <div className="relative mx-auto max-w-6xl">
-          <SectionRule ornament="divider-horizontal-2" label="Tips & Trik" />
+          <SectionRule ornament="divider-horizontal-2" label={dict.panduan.tipsTrikLabel} />
           <h2 className="mt-6 font-display text-display text-dark-900">
-            Sebelum Berangkat
+            {dict.panduan.tipsTrikHeading}
           </h2>
 
           <ol className="mt-12 grid gap-x-12 gap-y-10 sm:grid-cols-2">
@@ -303,19 +328,18 @@ export default function PanduanPage() {
         </div>
 
         <div className="relative mx-auto max-w-6xl">
-          <SectionRule ornament="divider-horizontal-2" label="Kalender Acara" />
+          <SectionRule ornament="divider-horizontal-2" label={dict.panduan.kalenderLabel} />
           <h2 className="mt-6 font-display text-display text-dark-900">
-            Hari Suci &amp; Perayaan 2026
+            {dict.panduan.kalenderHeading(TAHUN_KALENDER)}
           </h2>
           <p className="mt-4 max-w-2xl text-cream-500">
-            Kalender upacara dan hari raya umat Hindu Bali sepanjang tahun,
-            supaya kunjunganmu ke Pelaga dan Belok/Sidan bisa disesuaikan
-            dengan ritme kehidupan masyarakat setempat.
+            {dict.panduan.kalenderIntro}
           </p>
 
           <div className="mt-12">
             <KalenderAcara
               acaraList={kalenderAcaraList}
+              locale={locale}
               terdekatOrnament={
                 <Ornamen name="divider-vertical" className="h-full w-full" />
               }
@@ -333,28 +357,26 @@ export default function PanduanPage() {
         </div>
 
         <div className="relative mx-auto max-w-6xl">
-          <SectionRule ornament="divider-horizontal-wide" label="Pola Perjalanan" />
+          <SectionRule ornament="divider-horizontal-wide" label={dict.panduan.polaPerjalananLabel} />
           <h2 className="mt-6 font-display text-display text-dark-900">
-            Contoh Itinerary
+            {dict.panduan.itineraryHeading}
           </h2>
           <p className="mt-4 max-w-2xl text-cream-500">
-            Tiga rute siap pakai dari guidebook NEWA Tourism (Nature,
-            Education, Wellness, Adventure), tinggal ikuti atau sesuaikan
-            dengan waktu yang kamu punya.
+            {dict.panduan.itineraryIntro}
           </p>
 
           <div className="mt-14 grid gap-16 lg:grid-cols-2 lg:gap-12">
             <RevealOnView variant="fade-up">
-              <ItineraryTimeline itinerary={itinerary2d1n} />
+              <ItineraryTimeline itinerary={itinerary2d1n} locale={locale} />
             </RevealOnView>
             <RevealOnView variant="fade-up" delayMs={100}>
-              <ItineraryTimeline itinerary={itineraryHalfDay} />
+              <ItineraryTimeline itinerary={itineraryHalfDay} locale={locale} />
             </RevealOnView>
           </div>
 
           <div className="mt-16 max-w-xl border-t border-cream-200 pt-14">
             <RevealOnView variant="fade-up">
-              <ItineraryTimeline itinerary={itinerarySepeda} />
+              <ItineraryTimeline itinerary={itinerarySepeda} locale={locale} />
             </RevealOnView>
           </div>
         </div>
@@ -369,9 +391,9 @@ export default function PanduanPage() {
         </div>
 
         <div className="relative mx-auto max-w-6xl">
-          <SectionRule ornament="divider-horizontal" label="Persiapan" />
+          <SectionRule ornament="divider-horizontal" label={dict.panduan.persiapanLabel} />
           <h2 className="mt-6 font-display text-display text-dark-900">
-            Barang Bawaan & Konektivitas
+            {dict.panduan.barangBawaanHeading}
           </h2>
 
           <div className="mt-12 grid gap-16 lg:grid-cols-[2fr_1fr]">
@@ -402,7 +424,7 @@ export default function PanduanPage() {
                 <Wifi size={18} strokeWidth={2} aria-hidden="true" />
               </span>
               <h3 className="mt-4 font-display text-lg text-dark-900">
-                Sinyal & Wi-Fi
+                {dict.panduan.sinyalWifiHeading}
               </h3>
               <div className="mt-3 space-y-3">
                 {konektivitasParagraf.map((paragraf, index) => (
@@ -427,22 +449,20 @@ export default function PanduanPage() {
         <div className="relative mx-auto max-w-2xl">
           <SectionRule ornament="divider-horizontal-wide" className="mx-auto justify-center" />
           <h2 className="mt-8 font-display text-display text-dark-900">
-            Siap Menyusun Rencanamu Sendiri?
+            {dict.panduan.ctaHeading}
           </h2>
           <p className="mt-4 text-lg text-cream-500">
-            Lihat semua titik di peta kawasan, jelajahi detail tiap
-            destinasi, atau cari kuliner khas yang wajib dicoba di
-            perjalananmu.
+            {dict.panduan.ctaParagraph}
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-            <Button href="/peta" variant="primary" size="lg">
-              Buka Peta Kawasan
+            <Button href={localizedPath("/peta", locale)} variant="primary" size="lg">
+              {dict.common.ctaBukaPetaKawasan}
             </Button>
-            <Button href="/destinasi" variant="secondary" size="lg">
-              Jelajahi Destinasi
+            <Button href={localizedPath("/destinasi", locale)} variant="secondary" size="lg">
+              {dict.common.ctaJelajahiDestinasi}
             </Button>
-            <Button href="/gastronomi" variant="ghost" size="lg">
-              Cari Kuliner
+            <Button href={localizedPath("/gastronomi", locale)} variant="ghost" size="lg">
+              {dict.panduan.ctaCariKuliner}
             </Button>
           </div>
         </div>
@@ -462,7 +482,7 @@ export default function PanduanPage() {
         </div>
 
         <div className="relative mx-auto max-w-4xl">
-          <SectionRule ornament="divider-horizontal" label="Unduh" />
+          <SectionRule ornament="divider-horizontal" label={dict.panduan.unduhLabel} />
 
           <RevealOnView variant="fade-up" delayMs={80}>
             <div className="mt-10 flex flex-col items-start gap-8 rounded-[4px] border border-cream-200 bg-cream-50 p-8 shadow-sm sm:flex-row sm:items-center lg:p-10">
@@ -471,12 +491,10 @@ export default function PanduanPage() {
               </span>
               <div className="flex-1">
                 <h2 className="font-display text-title text-dark-900">
-                  Bawa Panduan Lengkapnya
+                  {dict.panduan.unduhHeading}
                 </h2>
                 <p className="mt-3 text-sm leading-relaxed text-cream-500 sm:text-base">
-                  Unduh guidebook &ldquo;Jelajah Belok/Sidan &amp; Pelaga&rdquo;
-                  dalam format PDF untuk dibaca kapan saja, termasuk saat
-                  sinyal sedang tidak stabil di perjalanan.
+                  {dict.panduan.unduhParagraph}
                 </p>
               </div>
               <Button
@@ -488,7 +506,7 @@ export default function PanduanPage() {
                 iconLeft={<Download className="size-5" aria-hidden="true" />}
                 className="w-full shrink-0 sm:w-auto"
               >
-                Unduh Guidebook
+                {dict.panduan.unduhButton}
               </Button>
             </div>
           </RevealOnView>

@@ -11,33 +11,23 @@ import { ParallaxImage } from "@/components/ui/ParallaxImage";
 import { RevealOnView } from "@/components/ui/RevealOnView";
 import { ScrollDrift } from "@/components/ui/ScrollDrift";
 import { SectionRule } from "@/components/ui/SectionRule";
-import { desaList } from "@/data/desa";
-import type { DesaSlug } from "@/data/destinasi";
+import { getDictionary } from "@/dictionaries";
 import { destinasiList } from "@/data/destinasi";
 import {
   DESTINASI_PHOTOS,
   DESTINASI_PHOTOS_SECONDARY,
 } from "@/lib/legacyPhotos";
+import { formatCurrencyIDR, localizeJamBuka } from "@/lib/format";
+import { localizedPath, toLocale } from "@/lib/i18n";
+import { kategoriDestinasiLabel } from "@/lib/labels";
 import { googleMapsDirectionsUrl } from "@/lib/maps";
 import { generatePageMetadata } from "@/lib/metadata";
-import { faqPageSchema, touristAttractionSchema } from "@/lib/schema";
+import { breadcrumbListSchema, faqPageSchema, touristAttractionSchema } from "@/lib/schema";
+import { localizedDesaList } from "@/translations/desa.en";
+import { localizedDestinasiList } from "@/translations/destinasi.en";
 
 interface DestinasiPageProps {
-  params: Promise<{ desa: string; slug: string }>;
-}
-
-const DESA_LABEL: Record<DesaSlug, string> = {
-  pelaga: "Pelaga",
-  "belok-sidan": "Belok/Sidan",
-};
-
-function formatHarga(harga: number | null): string {
-  if (harga === null) return "Gratis";
-  return new Intl.NumberFormat("id-ID", {
-    style: "currency",
-    currency: "IDR",
-    maximumFractionDigits: 0,
-  }).format(harga);
+  params: Promise<{ locale: string; desa: string; slug: string }>;
 }
 
 export function generateStaticParams() {
@@ -50,33 +40,46 @@ export function generateStaticParams() {
 export async function generateMetadata({
   params,
 }: DestinasiPageProps): Promise<Metadata> {
-  const { desa, slug } = await params;
-  const destinasi = destinasiList.find(
+  const { locale: localeParam, desa, slug } = await params;
+  const locale = toLocale(localeParam);
+  const dict = getDictionary(locale);
+  const destinasi = localizedDestinasiList(locale).find(
     (d) => d.desa === desa && d.slug === slug,
   );
   if (!destinasi) return {};
+  const desaLabel = dict.common.desaLabel[destinasi.desa];
+  const kategoriLabel = kategoriDestinasiLabel(destinasi.kategori, locale);
 
   return generatePageMetadata({
-    title: `${destinasi.nama}: ${destinasi.kategori} di ${DESA_LABEL[destinasi.desa]}`,
+    title:
+      locale === "en"
+        ? `${destinasi.nama}: ${kategoriLabel} in ${desaLabel}`
+        : `${destinasi.nama}: ${kategoriLabel} di ${desaLabel}`,
     description: destinasi.deskripsi,
     path: `/destinasi/${destinasi.desa}/${destinasi.slug}`,
+    locale,
   });
 }
 
 export default async function DestinasiDetailPage({
   params,
 }: DestinasiPageProps) {
-  const { desa, slug } = await params;
-  const destinasi = destinasiList.find(
+  const { locale: localeParam, desa, slug } = await params;
+  const locale = toLocale(localeParam);
+  const dict = getDictionary(locale);
+  const destinasiLocalized = localizedDestinasiList(locale);
+  const desaLocalized = localizedDesaList(locale);
+  const destinasi = destinasiLocalized.find(
     (d) => d.desa === desa && d.slug === slug,
   );
   if (!destinasi) notFound();
 
-  const desaProfil = desaList.find((d) => d.slug === destinasi.desa);
+  const desaLabel = dict.common.desaLabel[destinasi.desa];
+  const desaProfil = desaLocalized.find((d) => d.slug === destinasi.desa);
   const foto = DESTINASI_PHOTOS[destinasi.slug];
   const fotoDetail = DESTINASI_PHOTOS_SECONDARY[destinasi.slug];
 
-  const destinasiLain = destinasiList
+  const destinasiLain = destinasiLocalized
     .filter((d) => d.desa === destinasi.desa && d.slug !== destinasi.slug)
     .sort((a, b) => {
       const highlightDiff = b.highlight.length - a.highlight.length;
@@ -87,19 +90,31 @@ export default async function DestinasiDetailPage({
     })
     .slice(0, 3);
 
+  const breadcrumbItems = [
+    { name: dict.common.breadcrumbDestinasi, path: "/destinasi" },
+    { name: desaLabel, path: `/destinasi/${destinasi.desa}` },
+    { name: destinasi.nama, path: `/destinasi/${destinasi.desa}/${destinasi.slug}` },
+  ];
+
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(touristAttractionSchema(destinasi)),
+          __html: JSON.stringify(touristAttractionSchema(destinasi, locale)),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(breadcrumbListSchema(breadcrumbItems, locale)),
         }}
       />
       {destinasi.faq.length > 0 && (
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(faqPageSchema(destinasi.faq)),
+            __html: JSON.stringify(faqPageSchema(destinasi.faq, locale)),
           }}
         />
       )}
@@ -114,22 +129,22 @@ export default async function DestinasiDetailPage({
 
         <div className="relative mx-auto max-w-6xl">
           <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-sm text-cream-500">
-            <Link href="/destinasi" className="transition-colors hover:text-dark-800">
-              Destinasi
+            <Link href={localizedPath("/destinasi", locale)} className="transition-colors hover:text-dark-800">
+              {dict.common.breadcrumbDestinasi}
             </Link>
             <span aria-hidden="true">/</span>
             <Link
-              href={`/destinasi/${destinasi.desa}`}
+              href={localizedPath(`/destinasi/${destinasi.desa}`, locale)}
               className="transition-colors hover:text-dark-800"
             >
-              {DESA_LABEL[destinasi.desa]}
+              {desaLabel}
             </Link>
             <span aria-hidden="true">/</span>
             <span className="text-dark-800">{destinasi.nama}</span>
           </nav>
 
           <div className="mt-6">
-            <Badge kategori={destinasi.kategori} />
+            <Badge kategori={destinasi.kategori} locale={locale} />
           </div>
           <h1 className="mt-4 max-w-3xl font-display text-display text-dark-900 sm:text-hero">
             {destinasi.nama}
@@ -149,25 +164,25 @@ export default async function DestinasiDetailPage({
             <div className="flex items-start gap-3">
               <Clock className="mt-0.5 size-5 shrink-0 text-gold-600" strokeWidth={2} aria-hidden="true" />
               <div>
-                <p className="text-caption tracking-wide text-cream-500 uppercase">Jam Buka</p>
-                <p className="mt-1 text-sm font-medium text-dark-800">{destinasi.jamBuka}</p>
+                <p className="text-caption tracking-wide text-cream-500 uppercase">{dict.destinasiDetail.labelJamBuka}</p>
+                <p className="mt-1 text-sm font-medium text-dark-800">{localizeJamBuka(destinasi.jamBuka, locale)}</p>
               </div>
             </div>
             <div className="flex items-start gap-3">
               <Ticket className="mt-0.5 size-5 shrink-0 text-gold-600" strokeWidth={2} aria-hidden="true" />
               <div>
-                <p className="text-caption tracking-wide text-cream-500 uppercase">Tiket Masuk</p>
+                <p className="text-caption tracking-wide text-cream-500 uppercase">{dict.destinasiDetail.labelTiketMasuk}</p>
                 <p className="mt-1 text-sm font-medium text-dark-800">
-                  {formatHarga(destinasi.hargaTiket)}
+                  {formatCurrencyIDR(destinasi.hargaTiket, locale)}
                 </p>
               </div>
             </div>
             <div className="flex items-start gap-3">
               <MapPin className="mt-0.5 size-5 shrink-0 text-gold-600" strokeWidth={2} aria-hidden="true" />
               <div>
-                <p className="text-caption tracking-wide text-cream-500 uppercase">Desa</p>
+                <p className="text-caption tracking-wide text-cream-500 uppercase">{dict.destinasiDetail.labelDesa}</p>
                 <p className="mt-1 text-sm font-medium text-dark-800">
-                  {DESA_LABEL[destinasi.desa]}
+                  {desaLabel}
                 </p>
               </div>
             </div>
@@ -215,9 +230,9 @@ export default async function DestinasiDetailPage({
           </div>
 
           <div className="relative mx-auto max-w-6xl">
-            <SectionRule ornament="divider-horizontal-2" label="Kenapa Kesini" />
+            <SectionRule ornament="divider-horizontal-2" label={dict.destinasiDetail.kenapaKesiniLabel} />
             <h2 className="mt-6 font-display text-display text-dark-900">
-              Yang Bikin {destinasi.nama} Layak Disinggahi
+              {dict.destinasiDetail.headingHighlight(destinasi.nama)}
             </h2>
 
             <ul className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
@@ -249,7 +264,7 @@ export default async function DestinasiDetailPage({
         <div className="relative mx-auto max-w-6xl">
           <div className="grid gap-12 lg:grid-cols-[3fr_2fr] lg:items-start">
             <div>
-              <SectionRule ornament="divider-horizontal" label="Tips Berkunjung" />
+              <SectionRule ornament="divider-horizontal" label={dict.destinasiDetail.tipsBerkunjungLabel} />
               {destinasi.tips.length > 0 ? (
                 <ul className="mt-8 space-y-5">
                   {destinasi.tips.map((tip, index) => (
@@ -263,8 +278,7 @@ export default async function DestinasiDetailPage({
                 </ul>
               ) : (
                 <p className="mt-8 text-sm leading-relaxed text-cream-500">
-                  Belum ada tips khusus untuk destinasi ini. Konfirmasi kondisi
-                  terkini ke warga atau pengelola setempat sebelum berangkat.
+                  {dict.destinasiDetail.tipsKosong}
                 </p>
               )}
             </div>
@@ -275,11 +289,10 @@ export default async function DestinasiDetailPage({
               className="rounded-[4px] border border-cream-200 bg-cream-100 p-8"
             >
               <p className="text-caption tracking-[0.2em] text-cream-500 uppercase">
-                Lokasi
+                {dict.destinasiDetail.lokasiLabel}
               </p>
               <p className="mt-3 text-sm leading-relaxed text-dark-700">
-                {destinasi.nama} berada di Desa {DESA_LABEL[destinasi.desa]},
-                Kecamatan Petang, Kabupaten Badung, Bali.
+                {dict.destinasiDetail.lokasiDeskripsi(destinasi.nama, desaLabel)}
               </p>
               <div className="mt-6 flex flex-col gap-3">
                 <Button
@@ -291,10 +304,10 @@ export default async function DestinasiDetailPage({
                   iconLeft={<MapPin className="size-4" aria-hidden="true" />}
                   className="w-full"
                 >
-                  Buka Rute di Google Maps
+                  {dict.destinasiDetail.ruteButton}
                 </Button>
-                <Button href="/peta" variant="secondary" size="md" className="w-full">
-                  Lihat Peta Kawasan
+                <Button href={localizedPath("/peta", locale)} variant="secondary" size="md" className="w-full">
+                  {dict.destinasiDetail.petaButton}
                 </Button>
               </div>
             </RevealOnView>
@@ -312,9 +325,9 @@ export default async function DestinasiDetailPage({
           </div>
 
           <div className="relative mx-auto max-w-4xl">
-            <SectionRule ornament="divider-horizontal" label="Tanya Jawab" />
+            <SectionRule ornament="divider-horizontal" label={dict.destinasiDetail.tanyaJawabLabel} />
             <h2 className="mt-6 font-display text-display text-dark-900">
-              Pertanyaan yang Sering Muncul
+              {dict.destinasiDetail.pertanyaanUmum}
             </h2>
 
             <div className="mt-10 divide-y divide-cream-200 border-t border-cream-200">
@@ -347,17 +360,17 @@ export default async function DestinasiDetailPage({
         <div className="relative mx-auto max-w-6xl">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div>
-              <SectionRule ornament="divider-horizontal" label="Selengkapnya" />
+              <SectionRule ornament="divider-horizontal" label={dict.destinasiDetail.selengkapnyaLabel} />
               <h2 className="mt-6 font-display text-display text-dark-900">
-                Destinasi Lain di {DESA_LABEL[destinasi.desa]}
+                {dict.destinasiDetail.destinasiLainDi(desaLabel)}
               </h2>
             </div>
             {desaProfil && (
               <Link
-                href={`/desa/${desaProfil.slug}`}
+                href={localizedPath(`/desa/${desaProfil.slug}`, locale)}
                 className="text-sm font-semibold text-dark-900 underline decoration-gold-400 decoration-2 underline-offset-4"
               >
-                Profil Desa {DESA_LABEL[destinasi.desa]} →
+                {dict.destinasiDetail.profilDesaLink(desaLabel)}
               </Link>
             )}
           </div>
@@ -368,8 +381,8 @@ export default async function DestinasiDetailPage({
                 const itemFoto = DESTINASI_PHOTOS[item.slug];
                 return (
                   <RevealOnView key={item.id} variant="fade-up" delayMs={index * 80}>
-                    <Link href={`/destinasi/${item.desa}/${item.slug}`} className="block h-full">
-                      <Card variant="destinasi" destinasi={item} gambar={itemFoto} />
+                    <Link href={localizedPath(`/destinasi/${item.desa}/${item.slug}`, locale)} className="block h-full">
+                      <Card variant="destinasi" destinasi={item} locale={locale} gambar={itemFoto} />
                     </Link>
                   </RevealOnView>
                 );
@@ -377,13 +390,13 @@ export default async function DestinasiDetailPage({
             </div>
           ) : (
             <p className="mt-12 text-sm text-cream-500">
-              Ini satu-satunya destinasi yang tercatat untuk desa ini saat ini.
+              {dict.destinasiDetail.satuSatunya}
             </p>
           )}
 
           <div className="mt-16 flex justify-center">
-            <Button href={`/destinasi/${destinasi.desa}`} variant="primary" size="lg">
-              Lihat Semua Destinasi {DESA_LABEL[destinasi.desa]}
+            <Button href={localizedPath(`/destinasi/${destinasi.desa}`, locale)} variant="primary" size="lg">
+              {dict.destinasiDetail.lihatSemuaDestinasi(desaLabel)}
             </Button>
           </div>
         </div>

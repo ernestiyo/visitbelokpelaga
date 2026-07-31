@@ -3,6 +3,7 @@ import type { LucideIcon } from "lucide-react";
 import Link from "next/link";
 import { ImageWithLoader } from "@/components/ui/ImageWithLoader";
 import type { AktivitasLintasDesa } from "@/data/panduan";
+import type { Locale } from "@/lib/i18n";
 import type { LegacyPhoto } from "@/lib/legacyPhotos";
 import { resolveTujuanHref, resolveTujuanLabel } from "@/lib/panduanLinks";
 
@@ -16,9 +17,11 @@ const AKTIVITAS_ICON: Record<string, LucideIcon> = {
 export function AktivitasCard({
   aktivitas,
   foto,
+  locale,
 }: {
   aktivitas: AktivitasLintasDesa;
   foto?: LegacyPhoto;
+  locale: Locale;
 }) {
   const Icon = AKTIVITAS_ICON[aktivitas.slug] ?? Mountain;
 
@@ -69,8 +72,8 @@ export function AktivitasCard({
       {aktivitas.tujuanTerkait.length > 0 && (
         <div className="mt-6 flex flex-wrap gap-2 border-t border-cream-200 pt-6">
           {aktivitas.tujuanTerkait.map((tujuan) => {
-            const href = resolveTujuanHref(tujuan);
-            const label = resolveTujuanLabel(tujuan);
+            const href = resolveTujuanHref(tujuan, locale);
+            const label = resolveTujuanLabel(tujuan, locale);
             if (!href) return null;
             return (
               <Link

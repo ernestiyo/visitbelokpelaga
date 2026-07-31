@@ -1,77 +1,58 @@
 import type { MetadataRoute } from "next";
 import { desaList } from "@/data/desa";
 import { destinasiList } from "@/data/destinasi";
+import { localizedPath } from "@/lib/i18n";
 import { SITE_URL } from "@/lib/metadata";
+
+function entry(
+  path: string,
+  lastModified: Date,
+  changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"],
+  priority: number,
+): MetadataRoute.Sitemap[number] {
+  return {
+    url: `${SITE_URL}${localizedPath(path, "id")}`,
+    lastModified,
+    changeFrequency,
+    priority,
+    alternates: {
+      languages: {
+        id: `${SITE_URL}${localizedPath(path, "id")}`,
+        en: `${SITE_URL}${localizedPath(path, "en")}`,
+        "x-default": `${SITE_URL}${localizedPath(path, "id")}`,
+      },
+    },
+  };
+}
 
 // Halaman placeholder (/budaya) sengaja tidak dimasukkan sampai kontennya
 // diisi oleh proker lain. /peta, /gastronomi, dan /panduan sudah punya
-// konten sendiri jadi dimasukkan seperti halaman lain.
+// konten sendiri jadi dimasukkan seperti halaman lain. Setiap entri
+// mencakup kedua bahasa lewat alternates.languages (id tanpa prefix, en
+// dengan prefix /en) — lihat lib/i18n.ts.
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
 
   const staticPages: MetadataRoute.Sitemap = [
-    {
-      url: SITE_URL,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 1,
-    },
-    {
-      url: `${SITE_URL}/destinasi`,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-    {
-      url: `${SITE_URL}/gastronomi`,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.7,
-    },
-    {
-      url: `${SITE_URL}/peta`,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.6,
-    },
-    {
-      url: `${SITE_URL}/panduan`,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.6,
-    },
-    {
-      url: `${SITE_URL}/tentang`,
-      lastModified: now,
-      changeFrequency: "yearly",
-      priority: 0.3,
-    },
+    entry("/", now, "monthly", 1),
+    entry("/destinasi", now, "weekly", 0.9),
+    entry("/gastronomi", now, "monthly", 0.7),
+    entry("/peta", now, "monthly", 0.6),
+    entry("/panduan", now, "monthly", 0.6),
+    entry("/tentang", now, "yearly", 0.3),
   ];
 
-  const desaIndexPages: MetadataRoute.Sitemap = desaList.map((desa) => ({
-    url: `${SITE_URL}/desa/${desa.slug}`,
-    lastModified: now,
-    changeFrequency: "monthly",
-    priority: 0.8,
-  }));
-
-  const desaSlugs = Array.from(new Set(destinasiList.map((d) => d.desa)));
-  const destinasiIndexPages: MetadataRoute.Sitemap = desaSlugs.map(
-    (desaSlug) => ({
-      url: `${SITE_URL}/destinasi/${desaSlug}`,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 0.8,
-    }),
+  const desaIndexPages: MetadataRoute.Sitemap = desaList.map((desa) =>
+    entry(`/desa/${desa.slug}`, now, "monthly", 0.8),
   );
 
-  const destinasiDetailPages: MetadataRoute.Sitemap = destinasiList.map(
-    (destinasi) => ({
-      url: `${SITE_URL}/destinasi/${destinasi.desa}/${destinasi.slug}`,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.7,
-    }),
+  const desaSlugs = Array.from(new Set(destinasiList.map((d) => d.desa)));
+  const destinasiIndexPages: MetadataRoute.Sitemap = desaSlugs.map((desaSlug) =>
+    entry(`/destinasi/${desaSlug}`, now, "weekly", 0.8),
+  );
+
+  const destinasiDetailPages: MetadataRoute.Sitemap = destinasiList.map((destinasi) =>
+    entry(`/destinasi/${destinasi.desa}/${destinasi.slug}`, now, "monthly", 0.7),
   );
 
   return [

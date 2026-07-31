@@ -4,22 +4,36 @@ import { Ornamen } from "@/components/ui/Ornamen";
 import { RevealOnView } from "@/components/ui/RevealOnView";
 import { ScrollDrift } from "@/components/ui/ScrollDrift";
 import { SectionRule } from "@/components/ui/SectionRule";
-import { lokasiList } from "@/data/lokasi";
+import { getDictionary } from "@/dictionaries";
+import { toLocale } from "@/lib/i18n";
 import { generatePageMetadata } from "@/lib/metadata";
-
-export const metadata: Metadata = generatePageMetadata({
-  title: "Peta Kawasan Wisata Pelaga & Belok/Sidan",
-  description:
-    "Peta interaktif tempat wisata, resto & cafe, serta akomodasi di Desa Pelaga dan Belok/Sidan, Kecamatan Petang, Badung. Klik pin untuk detail dan rute langsung dari Google Maps.",
-  path: "/peta",
-});
+import { localizedLokasiList } from "@/translations/lokasi.en";
 
 interface PetaPageProps {
+  params: Promise<{ locale: string }>;
   searchParams: Promise<{ lokasi?: string }>;
 }
 
-export default async function PetaPage({ searchParams }: PetaPageProps) {
+export async function generateMetadata({ params }: PetaPageProps): Promise<Metadata> {
+  const locale = toLocale((await params).locale);
+  const dict = getDictionary(locale);
+
+  return generatePageMetadata({
+    title: dict.peta.h1,
+    description:
+      locale === "en"
+        ? "Interactive map of attractions, restaurants & cafés, and places to stay in Desa Pelaga and Belok/Sidan, Kecamatan Petang, Badung. Click a pin for details and directions straight from Google Maps."
+        : "Peta interaktif tempat wisata, resto & cafe, serta akomodasi di Desa Pelaga dan Belok/Sidan, Kecamatan Petang, Badung. Klik pin untuk detail dan rute langsung dari Google Maps.",
+    path: "/peta",
+    locale,
+  });
+}
+
+export default async function PetaPage({ params, searchParams }: PetaPageProps) {
+  const locale = toLocale((await params).locale);
   const { lokasi: lokasiSlug } = await searchParams;
+  const dict = getDictionary(locale);
+  const lokasiList = localizedLokasiList(locale);
   const initialSelectedId = lokasiSlug
     ? lokasiList.find((lokasi) => lokasi.slug === lokasiSlug)?.id
     : undefined;
@@ -45,20 +59,17 @@ export default async function PetaPage({ searchParams }: PetaPageProps) {
       </div>
 
       <div className="relative mx-auto max-w-6xl">
-        <SectionRule ornament="divider-horizontal" label="Peta Kawasan" />
+        <SectionRule ornament="divider-horizontal" label={dict.peta.label} />
 
-        <h1 className="mt-6 font-display text-display text-dark-900">
-          Satu Peta, Dua Desa
-        </h1>
+        <h1 className="mt-6 font-display text-display text-dark-900">{dict.peta.h1}</h1>
         <p className="mt-4 max-w-2xl text-lg leading-relaxed text-cream-500">
-          Semua tempat wisata, resto &amp; cafe, dan tempat menginap di Desa
-          Pelaga dan Belok/Sidan dalam satu peta. Klik pin atau daftar di
-          samping untuk detail lokasi, lalu buka rute langsung ke Google Maps.
+          {dict.peta.intro}
         </p>
 
         <div className="mt-10">
           <PetaExplorer
             lokasiList={lokasiList}
+            locale={locale}
             initialSelectedId={initialSelectedId}
             mahkotaOrnament={<Ornamen name="mahkota" className="h-full w-full" />}
             dividerOrnament={<Ornamen name="divider-vertical" className="h-full w-full" />}

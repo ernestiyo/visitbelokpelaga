@@ -20,19 +20,26 @@ import {
 } from "lucide-react";
 import { KATEGORI_STYLES } from "@/components/ui/Badge";
 import type { JenisFasilitas, JenisLokasi, Lokasi } from "@/data/lokasi";
+import type { Locale } from "@/lib/i18n";
+import {
+  jenisFasilitasLabel,
+  jenisLokasiLabel,
+  kategoriDestinasiLabel,
+  subJenisLabel,
+} from "@/lib/labels";
 
-export interface JenisMeta {
-  label: string;
-  icon: LucideIcon;
-}
-
-// Ikon & label filter tingkat-atas (jenis lokasi) — dipakai di tab filter.
-export const JENIS_META: Record<JenisLokasi, JenisMeta> = {
-  attraction: { label: "Tempat Wisata", icon: Mountain },
-  amenities: { label: "Resto & Cafe", icon: UtensilsCrossed },
-  accommodation: { label: "Akomodasi", icon: BedDouble },
-  facility: { label: "Fasilitas Penunjang", icon: Building2 },
+// Ikon filter tingkat-atas (jenis lokasi) — dipakai di tab filter. Label
+// terjemahannya lewat jenisLokasiLabel() di lib/labels.ts, bukan di sini.
+export const JENIS_ICON: Record<JenisLokasi, LucideIcon> = {
+  attraction: Mountain,
+  amenities: UtensilsCrossed,
+  accommodation: BedDouble,
+  facility: Building2,
 };
+
+export function jenisMetaLabel(jenis: JenisLokasi, locale: Locale): string {
+  return jenisLokasiLabel(jenis, locale);
+}
 
 export const FACILITY_ICON: Record<JenisFasilitas, LucideIcon> = {
   SPBU: Fuel,
@@ -67,22 +74,10 @@ export function lokasiIcon(lokasi: Lokasi): LucideIcon {
   }
 }
 
-const SUB_JENIS_LABEL: Record<string, string> = {
-  resto: "Resto",
-  cafe: "Cafe",
-  warung: "Warung",
-  hotel: "Hotel",
-  homestay: "Homestay",
-  villa: "Villa",
-  resort: "Resort",
-  glamping: "Glamping",
-  "eco-lodge": "Eco-lodge",
-};
-
 // Label pendek untuk badge/list — attraction pakai nama kategori, facility
 // pakai jenis fasilitasnya, yang lain pakai nama sub-jenisnya.
-export function lokasiLabel(lokasi: Lokasi): string {
-  if (lokasi.jenis === "attraction") return lokasi.kategori;
-  if (lokasi.jenis === "facility") return lokasi.jenisFasilitas;
-  return SUB_JENIS_LABEL[lokasi.subJenis] ?? JENIS_META[lokasi.jenis].label;
+export function lokasiLabel(lokasi: Lokasi, locale: Locale): string {
+  if (lokasi.jenis === "attraction") return kategoriDestinasiLabel(lokasi.kategori, locale);
+  if (lokasi.jenis === "facility") return jenisFasilitasLabel(lokasi.jenisFasilitas, locale);
+  return subJenisLabel(lokasi.subJenis, locale);
 }

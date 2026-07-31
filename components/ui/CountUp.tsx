@@ -1,14 +1,16 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import type { Locale } from "@/lib/i18n";
 
 export interface CountUpProps {
   value: number;
   durationMs?: number;
   className?: string;
+  locale?: Locale;
 }
 
-export function CountUp({ value, durationMs = 1400, className }: CountUpProps) {
+export function CountUp({ value, durationMs = 1400, className, locale = "id" }: CountUpProps) {
   const ref = useRef<HTMLSpanElement>(null);
   const [display, setDisplay] = useState(0);
 
@@ -57,7 +59,7 @@ export function CountUp({ value, durationMs = 1400, className }: CountUpProps) {
 
   return (
     <span ref={ref} className={className}>
-      {display.toLocaleString("id-ID")}
+      {display.toLocaleString(locale === "en" ? "en-US" : "id-ID")}
     </span>
   );
 }

@@ -4,25 +4,28 @@ import { CalendarDays, ChevronLeft, ChevronRight, Sparkles, X } from "lucide-rea
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { RevealOnView } from "@/components/ui/RevealOnView";
 import { ScrollDrift } from "@/components/ui/ScrollDrift";
-import { BULAN_LABEL, type AcaraKalender } from "@/data/kalender";
+import { TAHUN_KALENDER, type AcaraKalender } from "@/data/kalender";
+import { getDictionary } from "@/dictionaries";
+import { formatDateLong, monthLabelsLong, weekdayLabelsMondayFirst } from "@/lib/format";
+import type { Locale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
-
-const HARI_LABEL = ["Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min"];
-const TAHUN = 2026;
 
 export interface KalenderAcaraProps {
   acaraList: AcaraKalender[];
+  locale: Locale;
   /** Ornamen di-render di Server Component induk (Ornamen membaca file SVG
    * lewat fs, tidak bisa diimpor langsung ke komponen client ini) */
   terdekatOrnament?: ReactNode;
 }
 
-function formatTanggalPanjang(tanggal: string): string {
-  const [, m, d] = tanggal.split("-").map(Number);
-  return `${d} ${BULAN_LABEL[m - 1]} ${TAHUN}`;
-}
+// dict di-resolve di sini (bukan diterima lewat prop) karena namespace
+// kalenderAcara punya function interpolasi (ariaDialogAcara) yang tidak
+// bisa dikirim dari Server ke Client Component sebagai prop.
+export function KalenderAcara({ acaraList, locale, terdekatOrnament }: KalenderAcaraProps) {
+  const dict = getDictionary(locale).kalenderAcara;
+  const bulanLabel = useMemo(() => monthLabelsLong(locale), [locale]);
+  const hariLabel = useMemo(() => weekdayLabelsMondayFirst(locale), [locale]);
 
-export function KalenderAcara({ acaraList, terdekatOrnament }: KalenderAcaraProps) {
   const acaraByTanggal = useMemo(() => {
     const map = new Map<string, AcaraKalender[]>();
     for (const acara of acaraList) {
@@ -44,7 +47,7 @@ export function KalenderAcara({ acaraList, terdekatOrnament }: KalenderAcaraProp
   const acaraTerdekat = useMemo(() => {
     const today = new Date();
     const todayKey =
-      today.getFullYear() === TAHUN
+      today.getFullYear() === TAHUN_KALENDER
         ? `${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`
         : "01-01";
     return acaraList
@@ -60,8 +63,8 @@ export function KalenderAcara({ acaraList, terdekatOrnament }: KalenderAcaraProp
   const [activeMonth, setActiveMonth] = useState(defaultMonth);
   const [selectedTanggal, setSelectedTanggal] = useState<string | null>(null);
 
-  const daysInMonth = new Date(TAHUN, activeMonth + 1, 0).getDate();
-  const firstWeekday = (new Date(TAHUN, activeMonth, 1).getDay() + 6) % 7;
+  const daysInMonth = new Date(TAHUN_KALENDER, activeMonth + 1, 0).getDate();
+  const firstWeekday = (new Date(TAHUN_KALENDER, activeMonth, 1).getDay() + 6) % 7;
   const cells: Array<number | null> = [
     ...Array.from({ length: firstWeekday }, () => null),
     ...Array.from({ length: daysInMonth }, (_, i) => i + 1),
@@ -99,7 +102,7 @@ export function KalenderAcara({ acaraList, terdekatOrnament }: KalenderAcaraProp
               </div>
             )}
             <p className="relative text-caption font-semibold tracking-[0.2em] text-gold-600 uppercase">
-              Acara Terdekat
+              {dict.acaraTerdekat}
             </p>
             <ul className="relative mt-4 space-y-1">
               {acaraTerdekat.map((acara) => (
@@ -114,7 +117,7 @@ export function KalenderAcara({ acaraList, terdekatOrnament }: KalenderAcaraProp
                     </span>
                     <span className="min-w-0">
                       <span className="block text-xs font-semibold tracking-wide text-gold-600 uppercase">
-                        {formatTanggalPanjang(acara.tanggal)}
+                        {formatDateLong(acara.tanggal, locale)}
                       </span>
                       <span className="block font-display text-base leading-snug text-dark-900 group-hover:underline group-hover:decoration-gold-400 group-hover:decoration-2 group-hover:underline-offset-4">
                         {acara.nama}
@@ -134,18 +137,18 @@ export function KalenderAcara({ acaraList, terdekatOrnament }: KalenderAcaraProp
           <button
             type="button"
             onClick={() => setActiveMonth((m) => (m + 11) % 12)}
-            aria-label="Bulan sebelumnya"
+            aria-label={dict.ariaBulanSebelumnya}
             className="inline-flex size-9 items-center justify-center rounded-full border border-cream-200 text-dark-800 transition-colors hover:bg-cream-100"
           >
             <ChevronLeft size={16} strokeWidth={2.5} aria-hidden="true" />
           </button>
           <p className="font-display text-title text-dark-900">
-            {BULAN_LABEL[activeMonth]} <span className="text-cream-500">{TAHUN}</span>
+            {bulanLabel[activeMonth]} <span className="text-cream-500">{TAHUN_KALENDER}</span>
           </p>
           <button
             type="button"
             onClick={() => setActiveMonth((m) => (m + 1) % 12)}
-            aria-label="Bulan berikutnya"
+            aria-label={dict.ariaBulanBerikutnya}
             className="inline-flex size-9 items-center justify-center rounded-full border border-cream-200 text-dark-800 transition-colors hover:bg-cream-100"
           >
             <ChevronRight size={16} strokeWidth={2.5} aria-hidden="true" />
@@ -154,7 +157,7 @@ export function KalenderAcara({ acaraList, terdekatOrnament }: KalenderAcaraProp
 
         {/* Pilih bulan cepat */}
         <div className="mt-5 flex flex-wrap gap-1.5">
-          {BULAN_LABEL.map((label, index) => {
+          {bulanLabel.map((label, index) => {
             const isActive = index === activeMonth;
             const hasAcara = bulanDenganAcara.has(index);
             return (
@@ -186,7 +189,7 @@ export function KalenderAcara({ acaraList, terdekatOrnament }: KalenderAcaraProp
 
         {/* Grid hari */}
         <div className="mt-6 grid grid-cols-7 gap-y-2 text-center">
-          {HARI_LABEL.map((hari) => (
+          {hariLabel.map((hari) => (
             <span
               key={hari}
               className="text-xs font-semibold tracking-wide text-cream-500 uppercase"
@@ -198,7 +201,7 @@ export function KalenderAcara({ acaraList, terdekatOrnament }: KalenderAcaraProp
           {cells.map((day, index) => {
             if (day === null) return <span key={`blank-${index}`} aria-hidden="true" />;
 
-            const tanggal = `${TAHUN}-${String(activeMonth + 1).padStart(2, "0")}-${String(
+            const tanggal = `${TAHUN_KALENDER}-${String(activeMonth + 1).padStart(2, "0")}-${String(
               day,
             ).padStart(2, "0")}`;
             const acaraHariIni = acaraByTanggal.get(tanggal);
@@ -236,7 +239,7 @@ export function KalenderAcara({ acaraList, terdekatOrnament }: KalenderAcaraProp
 
         <p className="mt-6 flex items-center gap-2 text-xs text-cream-500">
           <span aria-hidden="true" className="inline-flex size-3 shrink-0 rounded-full bg-gold-400" />
-          Tanggal bertanda emas menandakan hari suci atau perayaan — klik untuk detail
+          {dict.legenda}
         </p>
       </div>
 
@@ -245,7 +248,7 @@ export function KalenderAcara({ acaraList, terdekatOrnament }: KalenderAcaraProp
         <div
           role="dialog"
           aria-modal="true"
-          aria-label={`Acara pada ${formatTanggalPanjang(selectedTanggal)}`}
+          aria-label={dict.ariaDialogAcara(formatDateLong(selectedTanggal, locale))}
           className="fixed inset-0 z-50 flex items-center justify-center bg-dark-900/60 p-4 backdrop-blur-sm"
           onClick={() => setSelectedTanggal(null)}
         >
@@ -261,7 +264,7 @@ export function KalenderAcara({ acaraList, terdekatOrnament }: KalenderAcaraProp
               <button
                 type="button"
                 onClick={() => setSelectedTanggal(null)}
-                aria-label="Tutup"
+                aria-label={dict.ariaTutup}
                 className="absolute top-5 right-5 inline-flex size-8 items-center justify-center rounded-full text-dark-800 transition-colors hover:bg-cream-100"
               >
                 <X size={18} strokeWidth={2} aria-hidden="true" />
@@ -271,7 +274,7 @@ export function KalenderAcara({ acaraList, terdekatOrnament }: KalenderAcaraProp
                 <Sparkles size={18} strokeWidth={2} aria-hidden="true" />
               </span>
               <p className="mt-4 text-caption font-semibold tracking-[0.2em] text-gold-600 uppercase">
-                {formatTanggalPanjang(selectedTanggal)}
+                {formatDateLong(selectedTanggal, locale)}
               </p>
 
               <div className="mt-2 divide-y divide-cream-200">

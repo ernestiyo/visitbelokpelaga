@@ -1,9 +1,16 @@
 import Link from "next/link";
 import type { Itinerary } from "@/data/panduan";
+import type { Locale } from "@/lib/i18n";
 import { resolveTujuanHref } from "@/lib/panduanLinks";
 import { cn } from "@/lib/utils";
 
-export function ItineraryTimeline({ itinerary }: { itinerary: Itinerary }) {
+export function ItineraryTimeline({
+  itinerary,
+  locale,
+}: {
+  itinerary: Itinerary;
+  locale: Locale;
+}) {
   return (
     <div>
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
@@ -24,7 +31,7 @@ export function ItineraryTimeline({ itinerary }: { itinerary: Itinerary }) {
             )}
             <ol className="border-l border-cream-200 pl-6">
               {blok.stops.map((stop, index) => {
-                const href = resolveTujuanHref(stop.tujuan);
+                const href = resolveTujuanHref(stop.tujuan, locale);
                 return (
                   <li
                     key={`${blok.label}-${stop.waktu}-${index}`}

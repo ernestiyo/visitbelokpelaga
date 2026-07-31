@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
@@ -9,9 +10,8 @@ import type { RevealVariant } from "@/components/ui/RevealOnView";
 import { RevealOnView } from "@/components/ui/RevealOnView";
 import { ScrollDrift } from "@/components/ui/ScrollDrift";
 import { SectionRule } from "@/components/ui/SectionRule";
+import { getDictionary } from "@/dictionaries";
 import type { Desa } from "@/data/desa";
-import { desaList } from "@/data/desa";
-import { destinasiList } from "@/data/destinasi";
 import {
   DESTINASI_PHOTOS,
   DESTINASI_PHOTOS_SECONDARY,
@@ -19,7 +19,12 @@ import {
   HERO_PHOTO,
   KOMODITAS_PHOTOS,
 } from "@/lib/legacyPhotos";
+import { localizedPath, toLocale } from "@/lib/i18n";
+import { generatePageMetadata } from "@/lib/metadata";
+import { websiteSchema } from "@/lib/schema";
 import { cn } from "@/lib/utils";
+import { localizedDesaList } from "@/translations/desa.en";
+import { localizedDestinasiList } from "@/translations/destinasi.en";
 
 type StatPart = { type: "number"; value: number } | { type: "text"; value: string };
 
@@ -31,13 +36,38 @@ interface Stat {
 
 const STAT_VARIANTS: RevealVariant[] = ["fade-up", "slide-left", "scale-in", "slide-right"];
 
-function formatKetinggian(desa: Desa): string {
+function formatKetinggian(desa: Desa, suffix: string): string {
   const { minMdpl, maxMdpl } = desa.ketinggian;
-  return minMdpl === maxMdpl ? `${minMdpl} mdpl` : `${minMdpl}-${maxMdpl} mdpl`;
+  return minMdpl === maxMdpl ? `${minMdpl} ${suffix}` : `${minMdpl}-${maxMdpl} ${suffix}`;
 }
 
-export default function Home() {
+interface HomeProps {
+  params: Promise<{ locale: string }>;
+}
+
+export async function generateMetadata({ params }: HomeProps): Promise<Metadata> {
+  const locale = toLocale((await params).locale);
+  const dict = getDictionary(locale);
+
+  return generatePageMetadata({
+    title: dict.home.h1Line1 + " " + dict.home.h1Line2 + " " + dict.home.h1Line3,
+    description:
+      locale === "en"
+        ? "Explore Pelaga and Belok/Sidan tourism villages in Kecamatan Petang, Badung Regency, Bali: waterfalls, coffee and citrus farms, marigold fields, and highland trekking trails."
+        : "Jelajahi Desa Wisata Pelaga dan Belok/Sidan di Kecamatan Petang, Kabupaten Badung, Bali: air terjun, kebun kopi dan jeruk, ladang bunga gumitir, hingga jalur trekking dataran tinggi.",
+    path: "/",
+    locale,
+  });
+}
+
+export default async function Home({ params }: HomeProps) {
+  const locale = toLocale((await params).locale);
+  const dict = getDictionary(locale);
+  const desaList = localizedDesaList(locale);
+  const destinasiList = localizedDestinasiList(locale);
   const [pelaga, belokSidan] = desaList;
+  const joinWord = locale === "en" ? " and " : " dan ";
+  const pelagaKomoditas = pelaga.komoditasUnggulan.slice(0, 2).join(joinWord).toLowerCase();
 
   const stats: Stat[] = [
     {
@@ -46,23 +76,23 @@ export default function Home() {
         { type: "text", value: "–" },
         { type: "number", value: pelaga.ketinggian.maxMdpl },
       ],
-      suffix: "mdpl",
-      label: `Ketinggian ${pelaga.nama}`,
+      suffix: dict.home.statSuffixMdpl,
+      label: dict.home.statLabelKetinggian(pelaga.nama),
     },
     {
       parts: [{ type: "number", value: pelaga.jarakDariDenpasarKm }],
-      suffix: "km dari Denpasar",
+      suffix: dict.home.statSuffixKmDariDenpasar,
       label: pelaga.nama,
     },
     {
       parts: [{ type: "number", value: belokSidan.ketinggian.minMdpl }],
-      suffix: "mdpl",
+      suffix: dict.home.statSuffixMdpl,
       label: belokSidan.nama,
     },
     {
       parts: [{ type: "number", value: desaList.length }],
-      suffix: "Desa Wisata",
-      label: "Kecamatan Petang",
+      suffix: dict.home.statSuffixDesaWisata,
+      label: dict.home.statLabelKecamatanPetang,
     },
   ];
 
@@ -80,6 +110,11 @@ export default function Home() {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema(locale)) }}
+      />
+
       {/* A) Hero — satu-satunya momen dark full-bleed yang disengaja */}
       <section className="relative -mt-18 flex min-h-screen flex-col justify-center overflow-hidden bg-dark-900 px-5 py-20 md:px-8 lg:px-16">
         <ParallaxImage
@@ -105,34 +140,36 @@ export default function Home() {
 
         <div className="relative z-10 max-w-2xl">
           <p className="text-caption font-semibold tracking-[0.3em] text-gold-400 uppercase">
-            Kecamatan Petang · Badung · Bali
+            {dict.home.eyebrow}
           </p>
           <h1 className="mt-6 font-display leading-[0.95] font-bold text-cream-50">
-            <span className="block text-5xl sm:text-6xl lg:text-7xl">Dua Desa,</span>
-            <span className="block text-5xl sm:text-6xl lg:text-7xl">Satu Perjalanan,</span>
+            <span className="block text-5xl sm:text-6xl lg:text-7xl">{dict.home.h1Line1}</span>
+            <span className="block text-5xl sm:text-6xl lg:text-7xl">{dict.home.h1Line2}</span>
             <span className="block text-6xl sm:text-7xl lg:text-colossal">
-              Dataran Tinggi
+              {dict.home.h1Line3}
             </span>
           </h1>
           <p className="mt-6 max-w-md text-lg leading-relaxed text-cream-200">
-            Dari kebun {pelaga.komoditasUnggulan.slice(0, 2).join(" dan ").toLowerCase()}{" "}
-            {pelaga.nama} di {pelaga.ketinggian.minMdpl} mdpl, menyeberangi
-            Jembatan Tukad Bangkung, hingga hamparan gumitir{" "}
-            {belokSidan.nama} di {belokSidan.ketinggian.minMdpl} mdpl, satu
-            koridor dataran tinggi Badung yang masih jarang dijamah.
+            {dict.home.paragraph(
+              pelaga.nama,
+              pelagaKomoditas,
+              pelaga.ketinggian.minMdpl,
+              belokSidan.nama,
+              belokSidan.ketinggian.minMdpl,
+            )}
           </p>
 
           <div className="mt-8 flex flex-col gap-4 sm:flex-row">
-            <Button href="/destinasi" variant="primary" size="lg">
-              Jelajahi Destinasi
+            <Button href={localizedPath("/destinasi", locale)} variant="primary" size="lg">
+              {dict.home.ctaJelajahi}
             </Button>
             <Button
-              href="/peta"
+              href={localizedPath("/peta", locale)}
               variant="ghost"
               size="lg"
               className="!border !border-cream-50 !text-cream-50 hover:!bg-cream-50/10"
             >
-              Lihat Peta
+              {dict.home.ctaPeta}
             </Button>
           </div>
         </div>
@@ -147,7 +184,7 @@ export default function Home() {
         </div>
 
         <div className="relative mx-auto max-w-6xl">
-          <SectionRule ornament="divider-horizontal" label="Koridor Dataran Tinggi" />
+          <SectionRule ornament="divider-horizontal" label={dict.home.statsCorridorLabel} />
 
           <div className="relative mt-8 grid gap-x-12 gap-y-16 lg:grid-cols-[1fr_2fr] lg:items-start">
             <div className="pointer-events-none absolute inset-y-0 left-1/3 z-0 hidden w-4 -translate-x-1/2 text-gold-400/25 lg:block">
@@ -156,9 +193,7 @@ export default function Home() {
               </ScrollDrift>
             </div>
             <p className="relative font-display text-3xl leading-snug text-dark-900 sm:text-4xl lg:text-title">
-              {pelaga.nama} jadi gerbangnya, {belokSidan.nama} jadi
-              puncaknya. Satu jalur berkelok naik dari kebun ke ladang
-              bunga. Cukup satu hari untuk menjelajah keduanya.
+              {dict.home.statsHeadline(pelaga.nama, belokSidan.nama)}
             </p>
 
             <div className="relative grid grid-cols-1 gap-10 sm:grid-cols-2 lg:gap-12">
@@ -174,6 +209,7 @@ export default function Home() {
                         <CountUp
                           key={partIndex}
                           value={part.value}
+                          locale={locale}
                           className="tabular-nums"
                         />
                       ) : (
@@ -210,7 +246,7 @@ export default function Home() {
 
         <div className="relative mx-auto max-w-6xl">
           <h2 className="font-display text-display text-dark-900">
-            Yang Paling Layak Disinggahi
+            {dict.home.featuredHeading}
           </h2>
 
           <div className="mt-16">
@@ -228,7 +264,7 @@ export default function Home() {
                   className={index > 0 ? "mt-20 lg:mt-32" : ""}
                 >
                   <Link
-                    href={`/destinasi/${destinasi.desa}/${destinasi.slug}`}
+                    href={localizedPath(`/destinasi/${destinasi.desa}/${destinasi.slug}`, locale)}
                     className={cn(
                       "group relative grid gap-8 lg:items-center",
                       isReversed ? "lg:grid-cols-[1fr_2fr]" : "lg:grid-cols-[2fr_1fr]",
@@ -280,7 +316,7 @@ export default function Home() {
                         </span>
                       </div>
                       <div className="relative z-10">
-                        <Badge kategori={destinasi.kategori} />
+                        <Badge kategori={destinasi.kategori} locale={locale} />
                         <h3 className="mt-4 font-display text-title text-dark-900">
                           {destinasi.nama}
                         </h3>
@@ -289,7 +325,7 @@ export default function Home() {
                         </p>
                         <span className="mt-6 inline-flex items-center gap-2">
                           <span className="text-sm font-semibold text-dark-900 underline decoration-gold-400 decoration-2 underline-offset-4">
-                            Baca Selengkapnya →
+                            {dict.common.bacaSelengkapnya}
                           </span>
                           <span className="h-4 w-4 text-gold-500 transition-transform duration-500 ease-out group-hover:rotate-90 group-hover:scale-125">
                             <Ornamen name="corner-accent" className="h-full w-full" />
@@ -329,7 +365,7 @@ export default function Home() {
 
         <div className="relative mx-auto max-w-6xl">
           <h2 className="text-center font-display text-display text-dark-900">
-            Dua Wajah Dataran Tinggi
+            {dict.home.duaWajahHeading}
           </h2>
 
           <div className="relative mt-16 grid grid-cols-1 gap-16 lg:grid-cols-2 lg:gap-12">
@@ -365,15 +401,15 @@ export default function Home() {
                   <div className="mt-6 flex gap-8">
                     <div>
                       <p className="text-caption text-cream-500 uppercase tracking-wide">
-                        Ketinggian
+                        {dict.home.ketinggianLabel}
                       </p>
                       <p className="mt-1 font-display text-lg text-dark-800">
-                        {formatKetinggian(desa)}
+                        {formatKetinggian(desa, dict.home.statSuffixMdpl)}
                       </p>
                     </div>
                     <div>
                       <p className="text-caption text-cream-500 uppercase tracking-wide">
-                        Dari Ubud
+                        {dict.home.dariUbudLabel}
                       </p>
                       <p className="mt-1 font-display text-lg text-dark-800">
                         {desa.jarakDariUbudKm} km
@@ -393,10 +429,10 @@ export default function Home() {
                   </div>
 
                   <Link
-                    href={`/desa/${desa.slug}`}
+                    href={localizedPath(`/desa/${desa.slug}`, locale)}
                     className="mt-8 inline-block text-sm font-semibold text-dark-900 underline decoration-gold-400 decoration-2 underline-offset-4 transition-colors hover:text-gold-600"
                   >
-                    Jelajahi {desa.nama} →
+                    {dict.home.jelajahiDesa(desa.nama)}
                   </Link>
                 </RevealOnView>
               );
@@ -428,16 +464,19 @@ export default function Home() {
             <SectionRule ornament="divider-horizontal" className="mx-auto justify-center" />
           </ScrollDrift>
           <h2 className="mt-8 font-display text-display text-dark-900">
-            Koridor Ini Menunggu Dijelajahi
+            {dict.home.ctaHeading}
           </h2>
           <p className="mt-4 text-lg text-cream-500">
-            Temukan {destinasiList.length} destinasi di {pelaga.nama} dan{" "}
-            {belokSidan.nama}: dari air terjun tersembunyi hingga ladang
-            bunga di ketinggian {belokSidan.ketinggian.minMdpl} mdpl.
+            {dict.home.ctaParagraph(
+              destinasiList.length,
+              pelaga.nama,
+              belokSidan.nama,
+              belokSidan.ketinggian.minMdpl,
+            )}
           </p>
           <div className="mt-8 flex justify-center">
-            <Button href="/destinasi" variant="primary" size="lg">
-              Jelajahi Semua Destinasi
+            <Button href={localizedPath("/destinasi", locale)} variant="primary" size="lg">
+              {dict.home.ctaButton}
             </Button>
           </div>
           <ScrollDrift x={70} className="mx-auto mt-10 w-fit">
