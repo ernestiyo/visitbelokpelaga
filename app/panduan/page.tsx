@@ -16,11 +16,13 @@ import type { LucideIcon } from "lucide-react";
 import type { Metadata } from "next";
 import { AktivitasCard } from "@/components/sections/panduan/AktivitasCard";
 import { ItineraryTimeline } from "@/components/sections/panduan/ItineraryTimeline";
+import { KalenderAcara } from "@/components/sections/panduan/KalenderAcara";
 import { Button } from "@/components/ui/Button";
 import { Ornamen } from "@/components/ui/Ornamen";
 import { RevealOnView } from "@/components/ui/RevealOnView";
 import { ScrollDrift } from "@/components/ui/ScrollDrift";
 import { SectionRule } from "@/components/ui/SectionRule";
+import { kalenderAcaraList } from "@/data/kalender";
 import type { IkonAkses } from "@/data/panduan";
 import {
   aksesibilitasList,
@@ -284,8 +286,46 @@ export default function PanduanPage() {
         </div>
       </section>
 
-      {/* E) Contoh Itinerary, kanvas cream */}
+      {/* E) Kalender Acara, kanvas cream — pakai mahkota & ornamen-vertical,
+      motif ceremonial yang belum dipakai section lain di halaman ini */}
       <section className="relative overflow-hidden bg-cream-50 px-5 py-16 md:px-8 lg:px-16 lg:py-24">
+        <div className="pointer-events-none absolute -top-6 right-0 z-0 hidden h-72 w-56 translate-x-1/5 text-gold-500/10 lg:block xl:h-96 xl:w-72">
+          <ScrollDrift rotate={12} y={70} className="h-full w-full">
+            <Ornamen name="mahkota" className="h-full w-full" />
+          </ScrollDrift>
+        </div>
+        <div className="pointer-events-none absolute bottom-0 left-4 z-0 hidden h-40 w-16 translate-y-1/4 text-dark-900/8 lg:block">
+          <RevealOnView variant="fade-float" className="h-full w-full">
+            <ScrollDrift rotate={-8} y={30} className="h-full w-full">
+              <Ornamen name="ornamen-vertical" className="h-full w-full" />
+            </ScrollDrift>
+          </RevealOnView>
+        </div>
+
+        <div className="relative mx-auto max-w-6xl">
+          <SectionRule ornament="divider-horizontal-2" label="Kalender Acara" />
+          <h2 className="mt-6 font-display text-display text-dark-900">
+            Hari Suci &amp; Perayaan 2026
+          </h2>
+          <p className="mt-4 max-w-2xl text-cream-500">
+            Kalender upacara dan hari raya umat Hindu Bali sepanjang tahun,
+            supaya kunjunganmu ke Pelaga dan Belok/Sidan bisa disesuaikan
+            dengan ritme kehidupan masyarakat setempat.
+          </p>
+
+          <div className="mt-12">
+            <KalenderAcara
+              acaraList={kalenderAcaraList}
+              terdekatOrnament={
+                <Ornamen name="divider-vertical" className="h-full w-full" />
+              }
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* F) Contoh Itinerary, kanvas cream-100 */}
+      <section className="relative overflow-hidden bg-cream-100 px-5 py-16 md:px-8 lg:px-16 lg:py-24">
         <div className="pointer-events-none absolute top-1/2 left-1/2 z-0 hidden h-[30rem] w-[30rem] -translate-x-1/2 -translate-y-1/2 text-dark-900/4 xl:block">
           <ScrollDrift scale={0.1} rotate={-10} className="h-full w-full">
             <Ornamen name="barong-complex" className="h-full w-full" />
@@ -320,8 +360,8 @@ export default function PanduanPage() {
         </div>
       </section>
 
-      {/* F) Barang Bawaan + Konektivitas, kanvas cream-100, dua kolom asimetris */}
-      <section className="relative overflow-hidden bg-cream-100 px-5 py-16 md:px-8 lg:px-16 lg:py-24">
+      {/* G) Barang Bawaan + Konektivitas, kanvas cream, dua kolom asimetris */}
+      <section className="relative overflow-hidden bg-cream-50 px-5 py-16 md:px-8 lg:px-16 lg:py-24">
         <div className="pointer-events-none absolute top-4 left-1/2 z-0 hidden h-16 w-6 -translate-x-1/2 text-gold-400/30 lg:block">
           <ScrollDrift y={20} rotate={10} className="h-full w-full">
             <Ornamen name="floral-vertical" className="h-full w-full" />
@@ -376,8 +416,8 @@ export default function PanduanPage() {
         </div>
       </section>
 
-      {/* G) CTA, kanvas cream */}
-      <section className="relative overflow-hidden bg-cream-50 px-5 py-24 text-center md:px-8 lg:px-16">
+      {/* H) CTA, kanvas cream-100 */}
+      <section className="relative overflow-hidden bg-cream-100 px-5 py-24 text-center md:px-8 lg:px-16">
         <div className="pointer-events-none absolute top-1/2 left-1/2 z-0 h-[28rem] w-[28rem] -translate-x-1/2 -translate-y-1/2 text-gold-500/10">
           <ScrollDrift rotate={100} scale={0.2} className="h-full w-full">
             <Ornamen name="mandala-simple" className="h-full w-full" />
@@ -408,8 +448,8 @@ export default function PanduanPage() {
         </div>
       </section>
 
-      {/* H) Unduh Guidebook, kanvas cream-100, penutup halaman */}
-      <section className="relative overflow-hidden bg-cream-100 px-5 py-16 md:px-8 lg:px-16 lg:py-24">
+      {/* I) Unduh Guidebook, kanvas cream, penutup halaman */}
+      <section className="relative overflow-hidden bg-cream-50 px-5 py-16 md:px-8 lg:px-16 lg:py-24">
         <div className="pointer-events-none absolute top-8 right-8 z-0 hidden h-20 w-20 text-gold-400/25 lg:block">
           <ScrollDrift rotate={40} className="h-full w-full">
             <Ornamen name="crown" className="h-full w-full" />
