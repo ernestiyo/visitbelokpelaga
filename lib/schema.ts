@@ -295,3 +295,33 @@ export function eventSchema(acara: AcaraKalender, locale: Locale): EventSchema {
 export function eventListSchema(acaraList: AcaraKalender[], locale: Locale): EventSchema[] {
   return acaraList.map((acara) => eventSchema(acara, locale));
 }
+
+export interface VideoObjectSchema {
+  "@context": "https://schema.org";
+  "@type": "VideoObject";
+  name: string;
+  description: string;
+  thumbnailUrl: string;
+  embedUrl: string;
+  contentUrl: string;
+  inLanguage: string;
+}
+
+// uploadDate/duration sengaja tidak diisi — datanya tidak diketahui dan
+// menebaknya berisiko salah lebih dari sekadar dianggap tidak eligible untuk
+// rich result video di Google Search.
+export function videoObjectSchema(
+  video: { youtubeId: string; judul: string; paragraf: string[] },
+  locale: Locale,
+): VideoObjectSchema {
+  return {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    name: video.judul,
+    description: video.paragraf[0] ?? video.judul,
+    thumbnailUrl: `https://i.ytimg.com/vi/${video.youtubeId}/hqdefault.jpg`,
+    embedUrl: `https://www.youtube.com/embed/${video.youtubeId}`,
+    contentUrl: `https://www.youtube.com/watch?v=${video.youtubeId}`,
+    inLanguage: inLanguageTag(locale),
+  };
+}

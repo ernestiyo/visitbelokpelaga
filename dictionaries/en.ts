@@ -154,6 +154,7 @@ export const en = {
 
   panduan: {
     ruteMenujuKesini: "Route to Get Here",
+    ruteMenujuKesiniCaption: "Three routes, one destination — full details below.",
     sampaiTujuanNama: "Pelaga & Belok/Sidan",
     sampaiTujuanLabel: "You've Arrived",
     eyebrow: "Guide",
@@ -223,6 +224,36 @@ export const en = {
     h1: "One Map, Two Villages",
     intro:
       "Every attraction, restaurant & café, and place to stay in Desa Pelaga and Belok/Sidan on one map. Click a pin or the list alongside it for location details, then open directions straight to Google Maps.",
+  },
+
+  budaya: {
+    eyebrow: "Culture",
+    h1: "Passed Down Through Generations",
+    intro:
+      "Culture in Pelaga and Belok/Sidan lives in two places at once: in the temples, through ceremonies repeated every full and new moon, and in the orchards, through farmers' knowledge handed down generation to generation, never written in a book.",
+    heroCta: "Start Exploring",
+    jejakSuciLabel: "Sacred Trails",
+    jejakSuciHeading: "Tracing the Sacred Trails of Pelaga",
+    unduhDokumenLabel: "Download Full Document",
+    videoLabel: "Ethnographic Video",
+    kearifanLabel: "Local Knowledge",
+    kearifanHeading: "Stories from Pelaga's Citrus Orchards",
+    kearifanIntroText:
+      "Not a farming manual from a government extension program, but oral knowledge observed and passed down by farmers themselves, orchard to orchard, season to season — one of the most rarely written forms of cultural heritage.",
+    narasumberLabel: "Sources",
+    kalenderLabel: "Seasonal Calendar",
+    kalenderHeading: "Fruit Fly Risk Indicator",
+    kalenderIntro:
+      "Read the way farmers read it — not from weather data, but from the patterns of flowering, young fruit, and harvest they've observed themselves, year after year.",
+    kalenderCatatanLabel: "A Note on Method",
+    segeraHadirLabel: "Coming Soon",
+    segeraHadirHeading: "Culture Programs in the Works",
+    segeraHadirBadge: "Coming Soon",
+    segeraHadirPenanggungJawabLabel: "Led by",
+    ctaHeading: "Experience It in Pelaga and Belok/Sidan",
+    ctaParagraph:
+      "See the year-round calendar of holy days and celebrations in the Guide, or explore this area's cultural destinations.",
+    ctaLihatKalenderAcara: "View Events Calendar",
   },
 
   notFound: {

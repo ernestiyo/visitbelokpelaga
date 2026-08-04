@@ -1,3 +1,4 @@
+import type { StatusMusimJeruk } from "@/data/budaya";
 import type { KategoriDestinasi } from "@/data/destinasi";
 import type { KategoriHidangan } from "@/data/gastronomi";
 import type {
@@ -130,6 +131,23 @@ export const SUB_JENIS_ACCOMMODATION_LABEL: Record<
     "eco-lodge": "Eco-lodge",
   },
 };
+
+export const STATUS_MUSIM_JERUK_LABEL: Record<Locale, Record<StatusMusimJeruk, string>> = {
+  id: {
+    "siaga-tinggi": "Siaga Tinggi",
+    waspada: "Waspada",
+    "musim-panen": "Musim Panen",
+  },
+  en: {
+    "siaga-tinggi": "High Alert",
+    waspada: "Caution",
+    "musim-panen": "Harvest Season",
+  },
+};
+
+export function statusMusimJerukLabel(status: StatusMusimJeruk, locale: Locale): string {
+  return STATUS_MUSIM_JERUK_LABEL[locale][status];
+}
 
 export function subJenisLabel(
   subJenis: SubJenisAmenities | SubJenisAccommodation,

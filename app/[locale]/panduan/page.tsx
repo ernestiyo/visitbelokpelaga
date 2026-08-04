@@ -134,41 +134,30 @@ export default async function PanduanPage({ params }: PanduanPageProps) {
               <p className="text-caption font-semibold tracking-[0.2em] text-gold-600 uppercase">
                 {dict.panduan.ruteMenujuKesini}
               </p>
-              <ol className="relative mt-6">
-                <div
-                  aria-hidden="true"
-                  className="absolute top-4 bottom-4 left-4 w-0 border-l-2 border-dashed border-gold-400/50"
-                />
-                <div className="space-y-6">
-                  {aksesibilitasList.map((akses) => {
-                    const Icon = AKSES_ICON[akses.ikon];
-                    return (
-                      <li key={akses.id} className="flex items-start gap-4">
-                        <span className="relative z-10 inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-dark-900 text-gold-400">
-                          <Icon size={14} strokeWidth={2} aria-hidden="true" />
-                        </span>
-                        <div>
-                          <p className="font-display text-lg text-dark-900">{akses.asal}</p>
-                          <p className="text-xs font-semibold tracking-wide text-gold-600 uppercase">
-                            {akses.durasi}
-                          </p>
-                        </div>
-                      </li>
-                    );
-                  })}
-                  <li className="flex items-start gap-4">
-                    <span className="relative z-10 inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-gold-400 text-dark-900">
-                      <MapPin size={14} strokeWidth={2} aria-hidden="true" />
-                    </span>
-                    <div>
-                      <p className="font-display text-lg text-dark-900">{dict.panduan.sampaiTujuanNama}</p>
-                      <p className="text-xs font-semibold tracking-wide text-gold-600 uppercase">
-                        {dict.panduan.sampaiTujuanLabel}
-                      </p>
-                    </div>
-                  </li>
+              <p className="mt-2 max-w-[16rem] text-sm leading-relaxed text-cream-500">
+                {dict.panduan.ruteMenujuKesiniCaption}
+              </p>
+
+              {/* Ornamen sebagai emblem, bukan diagram data — detail rute
+                  lengkapnya ada di kartu Aksesibilitas tepat di bawah section
+                  ini, jadi kartu ini tidak perlu mengulang nama/durasi. */}
+              <div className="mx-auto mt-8 h-32 w-32 text-gold-500/70">
+                <ScrollDrift rotate={12} y={10} className="h-full w-full">
+                  <Ornamen name="mandala-lotus" className="h-full w-full" />
+                </ScrollDrift>
+              </div>
+
+              <div className="mt-8 flex items-start gap-4 border-t border-cream-200 pt-6">
+                <span className="relative z-10 inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-gold-400 text-dark-900">
+                  <MapPin size={14} strokeWidth={2} aria-hidden="true" />
+                </span>
+                <div>
+                  <p className="font-display text-lg text-dark-900">{dict.panduan.sampaiTujuanNama}</p>
+                  <p className="text-xs font-semibold tracking-wide text-gold-600 uppercase">
+                    {dict.panduan.sampaiTujuanLabel}
+                  </p>
                 </div>
-              </ol>
+              </div>
             </div>
           </RevealOnView>
 

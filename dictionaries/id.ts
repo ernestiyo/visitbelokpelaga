@@ -154,6 +154,7 @@ export const id = {
 
   panduan: {
     ruteMenujuKesini: "Rute Menuju Kesini",
+    ruteMenujuKesiniCaption: "Tiga jalur, satu tujuan — detail lengkapnya ada di bawah.",
     sampaiTujuanNama: "Pelaga & Belok/Sidan",
     sampaiTujuanLabel: "Sampai Tujuan",
     eyebrow: "Panduan",
@@ -223,6 +224,36 @@ export const id = {
     h1: "Satu Peta, Dua Desa",
     intro:
       "Semua tempat wisata, resto & cafe, dan tempat menginap di Desa Pelaga dan Belok/Sidan dalam satu peta. Klik pin atau daftar di samping untuk detail lokasi, lalu buka rute langsung ke Google Maps.",
+  },
+
+  budaya: {
+    eyebrow: "Budaya",
+    h1: "Yang Diwariskan Turun-Temurun",
+    intro:
+      "Budaya di Pelaga dan Belok/Sidan hidup di dua tempat sekaligus: di pura, lewat upacara yang berulang tiap purnama dan tilem, dan di kebun, lewat pengetahuan petani yang diwariskan dari generasi ke generasi tanpa pernah ditulis dalam buku.",
+    heroCta: "Mulai Menyusuri",
+    jejakSuciLabel: "Jejak Suci",
+    jejakSuciHeading: "Menyusuri Jejak Suci Tanah Pelaga",
+    unduhDokumenLabel: "Unduh Dokumen Lengkap",
+    videoLabel: "Video Etnografi",
+    kearifanLabel: "Kearifan Lokal",
+    kearifanHeading: "Cerita dari Kebun Jeruk Pelaga",
+    kearifanIntroText:
+      "Bukan resep pertanian dari penyuluhan dinas, melainkan pengetahuan lisan yang diamati dan diwariskan petani sendiri, dari kebun ke kebun, musim ke musim — salah satu bentuk warisan budaya yang paling jarang tertulis.",
+    narasumberLabel: "Narasumber",
+    kalenderLabel: "Kalender Musim",
+    kalenderHeading: "Indikator Rawan Lalat Buah",
+    kalenderIntro:
+      "Dibaca seperti petani membacanya, bukan dari data cuaca, tapi dari pola berbunga, buah muda, dan panen yang mereka amati sendiri tahun demi tahun.",
+    kalenderCatatanLabel: "Catatan Metode",
+    segeraHadirLabel: "Segera Hadir",
+    segeraHadirHeading: "Program Budaya yang Sedang Disiapkan",
+    segeraHadirBadge: "Segera Hadir",
+    segeraHadirPenanggungJawabLabel: "Penanggung Jawab",
+    ctaHeading: "Rasakan Langsung di Pelaga dan Belok/Sidan",
+    ctaParagraph:
+      "Lihat kalender hari suci dan perayaan sepanjang tahun di Panduan, atau jelajahi destinasi budaya di kawasan ini.",
+    ctaLihatKalenderAcara: "Lihat Kalender Acara",
   },
 
   notFound: {

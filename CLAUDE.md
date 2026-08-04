@@ -48,14 +48,17 @@ Secondary user: akademisi, masyarakat umum.
 /destinasi/belok-sidan/[slug] → halaman destinasi individual
 /desa/pelaga → profil Desa Pelaga
 /desa/belok-sidan → profil Desa Belok Sidan
+/budaya → video etnografi, kearifan lokal petani jeruk, kalender musim,
+  ringkasan Kebun Sehat, teaser program budaya lain yang belum berjalan
 /tentang → tentang KKN-PPM UGM 2026
 
-### Placeholder (konten diisi proker lain)
-/budaya → placeholder, Proker 4
-
 ### Bilingual (ID/EN)
-Setiap route di atas (kecuali /budaya) punya dua bahasa: Indonesia tanpa
-prefix (default, mis. `/destinasi`) dan Inggris dengan prefix `/en` (mis.
+`proxy.ts` me-rewrite SEMUA path (termasuk yang tanpa konten khusus) ke
+`/id/...` secara internal, jadi setiap halaman WAJIB hidup di dalam
+`app/[locale]/...` supaya bisa diakses — sebuah halaman di `/app/<route>`
+yang sejajar dengan `[locale]` tidak akan pernah ter-render. Karena itu
+setiap route di atas punya dua bahasa: Indonesia tanpa prefix (default,
+mis. `/destinasi`) dan Inggris dengan prefix `/en` (mis.
 `/en/destinasi`). Ditangani lewat `proxy.ts` (pengganti `middleware.ts` di
 versi Next.js ini) yang me-rewrite path tanpa prefix ke `/id/...` secara
 internal. Lihat `lib/i18n.ts` (`localizedPath`, `switchLocalePath`),
@@ -78,7 +81,7 @@ page.tsx
 /[slug]
 page.tsx
 /peta/page.tsx
-/budaya/page.tsx    → belum dipindah ke [locale], masih placeholder Proker 4
+/budaya/page.tsx
 /gastronomi/page.tsx
 /panduan/page.tsx
 /tentang/page.tsx

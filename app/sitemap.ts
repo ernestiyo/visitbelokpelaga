@@ -25,17 +25,15 @@ function entry(
   };
 }
 
-// Halaman placeholder (/budaya) sengaja tidak dimasukkan sampai kontennya
-// diisi oleh proker lain. /peta, /gastronomi, dan /panduan sudah punya
-// konten sendiri jadi dimasukkan seperti halaman lain. Setiap entri
-// mencakup kedua bahasa lewat alternates.languages (id tanpa prefix, en
-// dengan prefix /en) — lihat lib/i18n.ts.
+// Setiap entri mencakup kedua bahasa lewat alternates.languages (id tanpa
+// prefix, en dengan prefix /en) — lihat lib/i18n.ts.
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
 
   const staticPages: MetadataRoute.Sitemap = [
     entry("/", now, "monthly", 1),
     entry("/destinasi", now, "weekly", 0.9),
+    entry("/budaya", now, "monthly", 0.7),
     entry("/gastronomi", now, "monthly", 0.7),
     entry("/peta", now, "monthly", 0.6),
     entry("/panduan", now, "monthly", 0.6),
