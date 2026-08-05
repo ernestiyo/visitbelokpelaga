@@ -34,6 +34,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry("/", now, "monthly", 1),
     entry("/destinasi", now, "weekly", 0.9),
     entry("/budaya", now, "monthly", 0.7),
+    entry("/pertanian", now, "monthly", 0.6),
     entry("/gastronomi", now, "monthly", 0.7),
     entry("/peta", now, "monthly", 0.6),
     entry("/panduan", now, "monthly", 0.6),

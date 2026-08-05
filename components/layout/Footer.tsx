@@ -16,12 +16,17 @@ function formatKetinggian(minMdpl: number, maxMdpl: number, suffix: string): str
 
 export function Footer({ locale, dict, navDict }: FooterProps) {
   const desaList = localizedDesaList(locale);
-  const siteLinks = [
-    ...navDict.items.map((item) => ({
-      label: item.label,
-      href: localizedPath(item.href, locale),
-    })),
+  // Nav inti (Destinasi/Budaya/Gastronomi/Panduan/Peta) tetap jadi satu-satunya
+  // isi "Jelajahi" supaya kolom itu murni navigasi wisata, bukan bercampur
+  // dengan halaman info/program di kolom "Lainnya" — lihat catatan flow situs
+  // di app/[locale]/pertanian/page.tsx.
+  const siteLinks = navDict.items.map((item) => ({
+    label: item.label,
+    href: localizedPath(item.href, locale),
+  }));
+  const infoLinks = [
     { label: dict.tentangLabel, href: localizedPath("/tentang", locale) },
+    { label: dict.pertanianLabel, href: localizedPath("/pertanian", locale) },
   ];
 
   return (
@@ -33,7 +38,7 @@ export function Footer({ locale, dict, navDict }: FooterProps) {
           {dict.quote}
         </p>
 
-        <div className="mt-12 grid gap-12 border-t border-dark-700 pt-12 sm:grid-cols-2">
+        <div className="mt-12 grid gap-12 border-t border-dark-700 pt-12 sm:grid-cols-3">
           <div>
             <h3 className="text-caption font-semibold tracking-[0.2em] text-cream-100/60 uppercase">
               {dict.jelajahi}
@@ -72,6 +77,24 @@ export function Footer({ locale, dict, navDict }: FooterProps) {
                       {" · "}
                       {desa.komoditasUnggulan.slice(0, 2).join(", ")}
                     </p>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="text-caption font-semibold tracking-[0.2em] text-cream-100/60 uppercase">
+              {dict.lainnyaLabel}
+            </h3>
+            <ul className="mt-4 flex flex-col gap-2.5">
+              {infoLinks.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="text-sm text-cream-100 transition-colors hover:text-gold-400"
+                  >
+                    {link.label}
                   </Link>
                 </li>
               ))}

@@ -37,7 +37,9 @@ export const id = {
     duaDesa: "Dua Desa",
     quote:
       "Setiap tikungan menuju Petang menyimpan cerita sendiri. Inilah sebagian yang bisa Anda temukan di Pelaga dan Belok/Sidan.",
+    lainnyaLabel: "Lainnya",
     tentangLabel: "Tentang KKN-PPM UGM 2026",
+    pertanianLabel: "Pertanian & Agrowisata",
     dibuatDalamRangka: "Dibuat dalam rangka",
     kknLabel: "KKN-PPM UGM 2026",
     addressLine: "Desa Pelaga & Desa Belok/Sidan, Kecamatan Petang, Kabupaten Badung, Bali",
@@ -254,6 +256,42 @@ export const id = {
     ctaParagraph:
       "Lihat kalender hari suci dan perayaan sepanjang tahun di Panduan, atau jelajahi destinasi budaya di kawasan ini.",
     ctaLihatKalenderAcara: "Lihat Kalender Acara",
+  },
+
+  pertanian: {
+    eyebrow: "Pertanian & Agrowisata",
+    h1: "Cerita di Balik Kebun yang Anda Kunjungi",
+    intro:
+      "Jeruk, durian, asparagus, dan kopi bukan cuma oleh-oleh atau pemandangan kebun di rute agrowisata Pelaga dan Belok/Sidan. Di baliknya ada pengetahuan petani yang diwariskan turun-temurun, dan praktik menjaga tanaman yang terus berkembang dari musim ke musim.",
+    heroCta: "Baca Kearifan Petani",
+    heroKomoditasLabel: "Empat Komoditas Utama",
+    kearifanLabel: "Kearifan Lokal",
+    kearifanHeading: "Cerita dari Kebun Jeruk Pelaga",
+    kearifanIntroText:
+      "Bukan resep pertanian dari penyuluhan dinas, melainkan pengetahuan lisan yang diamati dan diwariskan petani sendiri, dari kebun ke kebun, musim ke musim: salah satu bentuk warisan budaya yang paling jarang tertulis.",
+    narasumberLabel: "Narasumber",
+    unduhDokumenLabel: "Unduh Dokumen Lengkap",
+    kalenderLabel: "Kalender Musim",
+    kalenderHeading: "Indikator Rawan Lalat Buah",
+    kalenderIntro:
+      "Dibaca seperti petani membacanya, bukan dari data cuaca, tapi dari pola berbunga, buah muda, dan panen yang mereka amati sendiri tahun demi tahun.",
+    kalenderCatatanLabel: "Catatan Metode",
+    kebunSehatLabel: "Pengetahuan & Praktik Kebun",
+    kebunSehatHeading: "Lapisan Baru dari Kearifan yang Sama",
+    kebunSehatIntro:
+      "Membaca gejala dari warna daun dan bertukar cerita antar kebun adalah satu lapis pengetahuan. Petani di Pelaga dan Belok/Sidan kini juga merangkul lapis lain, Pengendalian Hama Terpadu (PHT), metode yang lebih terstruktur untuk menjaga jeruk, durian, asparagus, dan kopi, empat komoditas yang sama-sama membentuk identitas kawasan ini. Bukan pengganti kearifan lisan, melainkan lapisan baru dari cerita yang sama tentang bagaimana warga terus belajar merawat tanah yang mereka tinggali.",
+    kebunSehatJumlahMasalah: (n: number) => `${n} penyakit/hama dibahas`,
+    prinsipPHTHeading: "Enam Prinsip Pengendalian Hama Terpadu",
+    unduhLabel: "Unduh",
+    unduhHeading: "Bawa Panduan Kebun Sehat",
+    unduhParagraph:
+      "Unduh panduan visual lengkap Kebun Sehat dalam format PDF: gejala, pencegahan, dan cara mengatasi penyakit serta hama untuk tiap komoditas.",
+    unduhButton: "Unduh Panduan Kebun Sehat",
+    ctaHeading: "Lihat Langsung di Kebun Agrowisata",
+    ctaParagraph:
+      "Kunjungi Agro Farming & Cultural Hub untuk melihat langsung kebun jeruk, kopi, dan asparagus yang jadi bagian dari cerita ini, atau jelajahi jejak suci dan ritual budaya lain di kawasan ini.",
+    ctaKunjungiAgro: "Kunjungi Agro Farming & Cultural Hub",
+    ctaLihatBudaya: "Jelajahi Jejak Suci",
   },
 
   notFound: {

@@ -37,7 +37,9 @@ export const en = {
     duaDesa: "Two Villages",
     quote:
       "Every bend in the road to Petang holds its own story. Here's some of what you'll find in Pelaga and Belok/Sidan.",
+    lainnyaLabel: "More",
     tentangLabel: "About KKN-PPM UGM 2026",
+    pertanianLabel: "Agriculture & Agrotourism",
     dibuatDalamRangka: "Built for",
     kknLabel: "KKN-PPM UGM 2026",
     addressLine: "Pelaga Village & Belok/Sidan Village, Petang District, Badung Regency, Bali",
@@ -254,6 +256,42 @@ export const en = {
     ctaParagraph:
       "See the year-round calendar of holy days and celebrations in the Guide, or explore this area's cultural destinations.",
     ctaLihatKalenderAcara: "View Events Calendar",
+  },
+
+  pertanian: {
+    eyebrow: "Agriculture & Agrotourism",
+    h1: "The Story Behind the Orchards You Visit",
+    intro:
+      "Citrus, durian, asparagus, and coffee aren't just souvenirs or scenery along Pelaga and Belok/Sidan's agrotourism routes. Behind them is farmers' knowledge passed down through generations, and crop-care practices that keep evolving season to season.",
+    heroCta: "Read the Farmers' Wisdom",
+    heroKomoditasLabel: "Four Key Crops",
+    kearifanLabel: "Local Knowledge",
+    kearifanHeading: "Stories from Pelaga's Citrus Orchards",
+    kearifanIntroText:
+      "Not a farming manual from a government extension program, but oral knowledge observed and passed down by farmers themselves, orchard to orchard, season to season: one of the most rarely written forms of cultural heritage.",
+    narasumberLabel: "Sources",
+    unduhDokumenLabel: "Download Full Document",
+    kalenderLabel: "Seasonal Calendar",
+    kalenderHeading: "Fruit Fly Risk Indicator",
+    kalenderIntro:
+      "Read the way farmers read it, not from weather data, but from the patterns of flowering, young fruit, and harvest they've observed themselves, year after year.",
+    kalenderCatatanLabel: "A Note on Method",
+    kebunSehatLabel: "Orchard Knowledge & Practice",
+    kebunSehatHeading: "A New Layer of the Same Wisdom",
+    kebunSehatIntro:
+      "Reading symptoms from leaf color and swapping stories between orchards is one layer of knowledge. Farmers in Pelaga and Belok/Sidan are now also embracing another, Integrated Pest Management (IPM), a more structured method for protecting citrus, durian, asparagus, and coffee, four crops that shape this area's identity just as much. Not a replacement for oral wisdom, but a new layer of the same story: how residents keep learning to care for the land they live on.",
+    kebunSehatJumlahMasalah: (n: number) => `${n} diseases/pests covered`,
+    prinsipPHTHeading: "Six Principles of Integrated Pest Management",
+    unduhLabel: "Download",
+    unduhHeading: "Take the Healthy Orchard Guide With You",
+    unduhParagraph:
+      "Download the full visual Healthy Orchard (Kebun Sehat) guide as a PDF: symptoms, prevention, and treatment for diseases and pests across each crop. Currently available in Indonesian only.",
+    unduhButton: "Download Orchard Guide (Indonesian)",
+    ctaHeading: "See It for Yourself at the Agrotourism Orchards",
+    ctaParagraph:
+      "Visit Agro Farming & Cultural Hub to see the citrus, coffee, and asparagus orchards behind this story, or explore the area's other sacred trails and cultural rituals.",
+    ctaKunjungiAgro: "Visit Agro Farming & Cultural Hub",
+    ctaLihatBudaya: "Explore Sacred Trails",
   },
 
   notFound: {

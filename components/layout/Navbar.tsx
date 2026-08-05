@@ -42,10 +42,12 @@ export function Navbar({ heroMode, crownSvg, locale }: NavbarProps) {
   }, []);
 
   const homeHref = localizedPath("/", locale);
-  // /budaya juga punya hero dark full-bleed (lihat pengecualian Hero di
-  // CLAUDE.md), jadi navbar-nya transparan di awal seperti homepage.
+  // /budaya dan /pertanian juga punya hero dark full-bleed (lihat pengecualian
+  // Hero di CLAUDE.md), jadi navbar-nya transparan di awal seperti homepage.
   const budayaHref = localizedPath("/budaya", locale);
-  const isHeroPage = heroMode ?? (pathname === homeHref || pathname === budayaHref);
+  const pertanianHref = localizedPath("/pertanian", locale);
+  const isHeroPage =
+    heroMode ?? (pathname === homeHref || pathname === budayaHref || pathname === pertanianHref);
   // showLight = navbar solid cream (default). false = transparan di atas hero gelap.
   const showLight = !isHeroPage || isScrolled;
 

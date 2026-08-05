@@ -1,4 +1,4 @@
-import type { StatusMusimJeruk } from "@/data/budaya";
+import type { StatusMusimJeruk } from "@/data/pertanian";
 import type { KategoriDestinasi } from "@/data/destinasi";
 import type { KategoriHidangan } from "@/data/gastronomi";
 import type {
