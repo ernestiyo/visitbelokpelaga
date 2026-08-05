@@ -40,6 +40,7 @@ export const id = {
     lainnyaLabel: "Lainnya",
     tentangLabel: "Tentang KKN-PPM UGM 2026",
     pertanianLabel: "Pertanian & Agrowisata",
+    wisataPlusLabel: "WISATA+",
     dibuatDalamRangka: "Dibuat dalam rangka",
     kknLabel: "KKN-PPM UGM 2026",
     addressLine: "Desa Pelaga & Desa Belok/Sidan, Kecamatan Petang, Kabupaten Badung, Bali",
@@ -283,6 +284,35 @@ export const id = {
       "Kunjungi Agro Farming & Cultural Hub untuk melihat langsung kebun jeruk, kopi, dan asparagus yang jadi bagian dari cerita ini, atau jelajahi jejak suci dan ritual budaya lain di kawasan ini.",
     ctaKunjungiAgro: "Kunjungi Agro Farming & Cultural Hub",
     ctaLihatBudaya: "Jelajahi Jejak Suci",
+  },
+
+  wisataPlus: {
+    eyebrow: "WISATA+",
+    h1: "Bantu Kami Memahami Pengalaman Anda",
+    programLabel: "Tentang Program",
+    hasilLabel: "Hasil Survei",
+    hasilHeading: "Kepuasan Wisatawan dalam Angka",
+    hasilIntro: (jumlahResponden: number, periode: string) =>
+      `Berdasarkan ${jumlahResponden} wisatawan yang disurvei pada ${periode}, skala kepuasan 1–5.`,
+    csiLabel: "Customer Satisfaction Index",
+    csiRataRataLabel: "Rata-rata seluruh aspek",
+    skorPerAspekHeading: "Skor per Aspek",
+    metodologiLabel: "Catatan Metodologi",
+    skorKategoriHeading: "Skala Rata-rata Skor",
+    csiKategoriHeading: "Skala Customer Satisfaction Index",
+    skorMaksLabel: "dari 5",
+    evaluasiLabel: "Evaluasi Wisatawan",
+    disukaiHeading: "Yang Paling Disukai",
+    ditingkatkanHeading: "Perlu Ditingkatkan",
+    insightLabel: "Insight",
+    insightHeading: "Simpulan Sementara",
+    formLabel: "Isi Survei",
+    formHeading: "Sudah Berkunjung ke Pelaga atau Belok/Sidan?",
+    formParagraph:
+      "Ceritakan pengalaman Anda lewat survei singkat. Masukan Anda membantu desa wisata ini terus berkembang.",
+    formButton: "Isi Survei Sekarang",
+    ctaHeading: "Jelajahi Lebih Jauh Pelaga dan Belok/Sidan",
+    ctaParagraph: "Lihat destinasi dan peta kawasan untuk merencanakan kunjungan Anda.",
   },
 
   notFound: {

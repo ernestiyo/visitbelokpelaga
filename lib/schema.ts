@@ -325,3 +325,43 @@ export function videoObjectSchema(
     inLanguage: inLanguageTag(locale),
   };
 }
+
+export interface AggregateRatingSchema {
+  "@context": "https://schema.org";
+  "@type": "TouristAttraction";
+  name: string;
+  description: string;
+  url: string;
+  inLanguage: string;
+  aggregateRating: {
+    "@type": "AggregateRating";
+    ratingValue: number;
+    bestRating: number;
+    worstRating: number;
+    reviewCount: number;
+  };
+}
+
+// ratingValue dari aspek "kepuasan keseluruhan" (bukan skor CSI, yang
+// merupakan indeks turunan lintas-aspek) supaya paling sesuai makna
+// AggregateRating: rating keseluruhan yang benar-benar diberikan responden.
+export function wisataPlusRatingSchema(
+  params: { name: string; description: string; ratingValue: number; reviewCount: number },
+  locale: Locale,
+): AggregateRatingSchema {
+  return {
+    "@context": "https://schema.org",
+    "@type": "TouristAttraction",
+    name: params.name,
+    description: params.description,
+    url: absoluteUrl("/wisata-plus", locale),
+    inLanguage: inLanguageTag(locale),
+    aggregateRating: {
+      "@type": "AggregateRating",
+      ratingValue: params.ratingValue,
+      bestRating: 5,
+      worstRating: 1,
+      reviewCount: params.reviewCount,
+    },
+  };
+}

@@ -27,6 +27,7 @@ export function Footer({ locale, dict, navDict }: FooterProps) {
   const infoLinks = [
     { label: dict.tentangLabel, href: localizedPath("/tentang", locale) },
     { label: dict.pertanianLabel, href: localizedPath("/pertanian", locale) },
+    { label: dict.wisataPlusLabel, href: localizedPath("/wisata-plus", locale) },
   ];
 
   return (

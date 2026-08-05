@@ -38,6 +38,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry("/gastronomi", now, "monthly", 0.7),
     entry("/peta", now, "monthly", 0.6),
     entry("/panduan", now, "monthly", 0.6),
+    entry("/wisata-plus", now, "monthly", 0.5),
     entry("/tentang", now, "yearly", 0.3),
   ];
 

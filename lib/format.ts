@@ -19,6 +19,14 @@ export function formatNumber(value: number, locale: Locale): string {
   return new Intl.NumberFormat(intlLocale(locale)).format(value);
 }
 
+/** Skor/rating dengan 2 desimal tetap (mis. "4,60" bukan "4,6"), dipakai di /wisata-plus. */
+export function formatSkor(value: number, locale: Locale): string {
+  return new Intl.NumberFormat(intlLocale(locale), {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  }).format(value);
+}
+
 /** iso: "YYYY-MM-DD" */
 export function formatDateLong(iso: string, locale: Locale): string {
   const [y, m, d] = iso.split("-").map(Number);

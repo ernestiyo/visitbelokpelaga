@@ -40,6 +40,7 @@ export const en = {
     lainnyaLabel: "More",
     tentangLabel: "About KKN-PPM UGM 2026",
     pertanianLabel: "Agriculture & Agrotourism",
+    wisataPlusLabel: "WISATA+",
     dibuatDalamRangka: "Built for",
     kknLabel: "KKN-PPM UGM 2026",
     addressLine: "Pelaga Village & Belok/Sidan Village, Petang District, Badung Regency, Bali",
@@ -283,6 +284,35 @@ export const en = {
       "Visit Agro Farming & Cultural Hub to see the citrus, coffee, and asparagus orchards behind this story, or explore the area's other sacred trails and cultural rituals.",
     ctaKunjungiAgro: "Visit Agro Farming & Cultural Hub",
     ctaLihatBudaya: "Explore Sacred Trails",
+  },
+
+  wisataPlus: {
+    eyebrow: "WISATA+",
+    h1: "Help Us Understand Your Experience",
+    programLabel: "About the Program",
+    hasilLabel: "Survey Results",
+    hasilHeading: "Visitor Satisfaction, by the Numbers",
+    hasilIntro: (jumlahResponden: number, periode: string) =>
+      `Based on ${jumlahResponden} visitors surveyed on ${periode}, on a 1-5 satisfaction scale.`,
+    csiLabel: "Customer Satisfaction Index",
+    csiRataRataLabel: "Average across all aspects",
+    skorPerAspekHeading: "Score per Aspect",
+    metodologiLabel: "Methodology Notes",
+    skorKategoriHeading: "Average Score Scale",
+    csiKategoriHeading: "Customer Satisfaction Index Scale",
+    skorMaksLabel: "of 5",
+    evaluasiLabel: "Visitor Evaluation",
+    disukaiHeading: "What Visitors Liked Most",
+    ditingkatkanHeading: "What Needs Improvement",
+    insightLabel: "Insight",
+    insightHeading: "Preliminary Takeaway",
+    formLabel: "Take the Survey",
+    formHeading: "Have You Visited Pelaga or Belok/Sidan?",
+    formParagraph:
+      "Tell us about your experience through a short survey. Your feedback helps this tourism village keep improving.",
+    formButton: "Take the Survey Now",
+    ctaHeading: "Explore More of Pelaga and Belok/Sidan",
+    ctaParagraph: "Check out the destinations and area map to plan your visit.",
   },
 
   notFound: {
