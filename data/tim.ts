@@ -73,7 +73,7 @@ export const timList: AnggotaTim[] = [
     prodi: "Bahasa dan Sastra Indonesia",
     fakultas: "Ilmu Budaya",
     kontribusiWebsite:
-      "Menginventarisasi tradisi dan sastra lisan Belok/Sidan, serta merekam kehidupan desa lewat video dokumenter Sidan-Scrolling.",
+      "Menginventarisasi tradisi dan sastra lisan Belok/Sidan, serta merekam kehidupan desa lewat video dokumenter Sidan Strolling.",
     prioritasWebsite: 4,
   },
   {

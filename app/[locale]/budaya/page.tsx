@@ -1,17 +1,7 @@
-import {
-  BookOpenText,
-  CalendarClock,
-  Download,
-  Hourglass,
-  Landmark,
-  Quote,
-  Scroll,
-  Users,
-} from "lucide-react";
+import { Download, Hourglass, Landmark, Scroll } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { KalenderMusimJeruk } from "@/components/sections/budaya/KalenderMusimJeruk";
 import { Button } from "@/components/ui/Button";
 import { ImageWithLoader } from "@/components/ui/ImageWithLoader";
 import { Ornamen } from "@/components/ui/Ornamen";
@@ -20,41 +10,28 @@ import { RevealOnView } from "@/components/ui/RevealOnView";
 import { ScrollDrift } from "@/components/ui/ScrollDrift";
 import { SectionRule } from "@/components/ui/SectionRule";
 import { getDictionary } from "@/dictionaries";
-import { kalenderMusimJeruk, kearifanLokalKredit, pariwisastraKredit } from "@/data/budaya";
 import { DESTINASI_PHOTOS } from "@/lib/legacyPhotos";
 import { localizedPath, toLocale } from "@/lib/i18n";
 import { generatePageMetadata } from "@/lib/metadata";
 import { videoObjectSchema } from "@/lib/schema";
 import {
-  localizedCatatanMetodeKalenderMusim,
   localizedJejakSuciIntro,
   localizedJejakSuciList,
   localizedJejakSuciPenutup,
-  localizedKearifanLokalBagianList,
-  localizedKearifanLokalIntro,
-  localizedKearifanLokalNarasumber,
-  localizedKearifanLokalPenutup,
   localizedProgramMendatangList,
-  localizedStatusMusimDeskripsi,
-  localizedTitikTemuDuaPetani,
-  localizedVideoEtnografi,
+  localizedVideoEtnografiList,
 } from "@/translations/budaya.en";
 
 interface BudayaPageProps {
   params: Promise<{ locale: string }>;
 }
 
-// Dokumen sumber, semua di-hosting di Google Drive. Kebun Sehat sengaja tidak
-// ditautkan di halaman ini — lihat catatan di data/budaya.ts.
+// Dokumen sumber, semua di-hosting di Google Drive.
 const PARIWISASTRA_URL =
   "https://drive.google.com/file/d/18he0-FaC8Gjxg9a_Ll9WU8wDKwcrO31d/view?usp=drive_link";
-const MEMBACA_PENYAKIT_URL =
-  "https://drive.google.com/file/d/1CTFaPCZ_ozMnZo14FV9oF6foBacz_1HZ/view?usp=drive_link";
-const KALENDER_LALAT_URL =
-  "https://drive.google.com/file/d/1iIK_fyUC2mlZQ6G7z3r_VBYmlW3ts15k/view?usp=drive_link";
 
 const PROGRAM_ICON: Record<string, LucideIcon> = {
-  "sidan-scrolling": Scroll,
+  "sastra-lisan": Scroll,
 };
 
 export async function generateMetadata({ params }: BudayaPageProps): Promise<Metadata> {
@@ -65,8 +42,8 @@ export async function generateMetadata({ params }: BudayaPageProps): Promise<Met
     title: dict.budaya.h1,
     description:
       locale === "en"
-        ? "The living culture of Pelaga and Belok/Sidan: myths and rituals at four sacred sites, the Tilem and Purnama ceremonies, and the orally-inherited knowledge citrus farmers use to read their orchards season to season."
-        : "Budaya yang hidup di Pelaga dan Belok/Sidan: mitos dan ritual di empat situs suci, upacara Tilem dan Purnama, serta pengetahuan lisan yang diwariskan petani jeruk untuk membaca kebun mereka dari musim ke musim.",
+        ? "The living culture of Pelaga and Belok/Sidan: myths and rituals at four sacred sites, and the Tilem and Purnama ceremonies passed down through generations."
+        : "Budaya yang hidup di Pelaga dan Belok/Sidan: mitos dan ritual di empat situs suci, serta upacara Tilem dan Purnama yang terus diwariskan.",
     path: "/budaya",
     locale,
   });
@@ -79,26 +56,23 @@ export default async function BudayaPage({ params }: BudayaPageProps) {
   const jejakSuciIntro = localizedJejakSuciIntro(locale);
   const jejakSuciList = localizedJejakSuciList(locale);
   const jejakSuciPenutup = localizedJejakSuciPenutup(locale);
-  const video = localizedVideoEtnografi(locale);
-  const kearifanIntro = localizedKearifanLokalIntro(locale);
-  const kearifanBagianList = localizedKearifanLokalBagianList(locale);
-  const kearifanPenutup = localizedKearifanLokalPenutup(locale);
-  const kearifanNarasumber = localizedKearifanLokalNarasumber(locale);
-  const statusDeskripsi = localizedStatusMusimDeskripsi(locale);
-  const catatanMetode = localizedCatatanMetodeKalenderMusim(locale);
-  const titikTemu = localizedTitikTemuDuaPetani(locale);
+  const videoEtnografiList = localizedVideoEtnografiList(locale);
+  const [videoNapasTradisiBali, videoSidanStrolling] = videoEtnografiList;
   const programMendatangList = localizedProgramMendatangList(locale);
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(videoObjectSchema(video, locale)),
-        }}
-      />
+      {videoEtnografiList.map((video) => (
+        <script
+          key={video.id}
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(videoObjectSchema(video, locale)),
+          }}
+        />
+      ))}
 
-      {/* A) Hero — satu-satunya momen dark full-bleed di halaman ini, lihat
+      {/* A) Hero, satu-satunya momen dark full-bleed di halaman ini, lihat
       pengecualian Hero di CLAUDE.md. Navbar.tsx sudah diberi tahu untuk
       transparan di /budaya juga (isHeroPage), sama seperti homepage. */}
       <section className="relative -mt-18 flex min-h-screen flex-col justify-center overflow-hidden bg-dark-900 px-5 py-24 md:px-8 lg:px-16">
@@ -230,227 +204,14 @@ export default async function BudayaPage({ params }: BudayaPageProps) {
 
           <div className="mt-14 max-w-3xl border-t border-cream-200 pt-8">
             <p className="text-sm leading-relaxed text-cream-500">{jejakSuciPenutup}</p>
-            <div className="mt-6 flex flex-wrap items-center gap-4">
-              <p className="text-xs font-semibold tracking-wide text-gold-600 uppercase">
-                {pariwisastraKredit}
-              </p>
-              <Button
-                href={PARIWISASTRA_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                variant="ghost"
-                size="sm"
-                iconLeft={<Download className="size-4" aria-hidden="true" />}
-              >
-                {dict.unduhDokumenLabel}
-              </Button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* C) Video Etnografi, kanvas cream */}
-      <section className="relative overflow-hidden bg-cream-50 px-5 py-16 md:px-8 lg:px-16 lg:py-24">
-        <div className="pointer-events-none absolute top-1/3 right-0 z-0 hidden h-72 w-72 translate-x-1/3 text-dark-900/5 lg:block xl:h-96 xl:w-96">
-          <ScrollDrift rotate={-20} y={80} scale={0.1} className="h-full w-full">
-            <Ornamen name="barong-face" className="h-full w-full" />
-          </ScrollDrift>
-        </div>
-
-        <div className="relative mx-auto max-w-5xl">
-          <SectionRule ornament="divider-horizontal-2" label={dict.videoLabel} />
-          <h2 className="mt-6 font-display text-display text-dark-900">{video.judul}</h2>
-
-          <RevealOnView variant="fade-up" delayMs={80}>
-            <div className="mt-10 aspect-video overflow-hidden rounded-[4px] border border-cream-200 shadow-lg">
-              <iframe
-                className="h-full w-full"
-                src={`https://www.youtube.com/embed/${video.youtubeId}`}
-                title={video.judul}
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowFullScreen
-                loading="lazy"
-              />
-            </div>
-          </RevealOnView>
-
-          <div className="mt-8 max-w-3xl space-y-4">
-            {video.paragraf.map((paragraf, index) => (
-              <p key={index} className="text-sm leading-relaxed text-cream-500 sm:text-base">
-                {paragraf}
-              </p>
-            ))}
-          </div>
-          <p className="mt-6 text-xs font-semibold tracking-wide text-gold-600 uppercase">
-            {video.kredit}
-          </p>
-        </div>
-      </section>
-
-      {/* D) Kearifan Lokal Petani Jeruk, kanvas cream-100 — artikel panjang */}
-      <section className="relative overflow-hidden bg-cream-100 px-5 py-16 md:px-8 lg:px-16 lg:py-24">
-        <div className="pointer-events-none absolute top-10 left-0 z-0 hidden h-32 w-8 -translate-x-2 text-gold-400/20 lg:block">
-          <ScrollDrift y={50} className="h-full w-full">
-            <Ornamen name="lines-vertical" className="h-full w-full" />
-          </ScrollDrift>
-        </div>
-        <div className="pointer-events-none absolute top-1/2 right-0 z-0 hidden h-72 w-72 translate-x-1/3 -translate-y-1/2 text-gold-500/15 lg:block xl:h-96 xl:w-96">
-          <ScrollDrift rotate={-90} y={80} className="h-full w-full">
-            <Ornamen name="mandala-lotus" className="h-full w-full" />
-          </ScrollDrift>
-        </div>
-
-        <div className="relative mx-auto max-w-6xl">
-          <div className="grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-16">
-            <div>
-              <SectionRule ornament="divider-horizontal" label={dict.kearifanLabel} />
-              <span className="mt-6 inline-flex size-10 items-center justify-center rounded-full bg-dark-900 text-gold-400">
-                <BookOpenText size={18} strokeWidth={2} aria-hidden="true" />
-              </span>
-              <h2 className="mt-4 font-display text-display text-dark-900">
-                {dict.kearifanHeading}
-              </h2>
-              <p className="mt-4 text-sm leading-relaxed text-cream-500">
-                {dict.kearifanIntroText}
-              </p>
-
-              <div className="mt-8 flex items-start gap-3 border-t border-cream-200 pt-6">
-                <span className="mt-0.5 inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-dark-900 text-gold-400">
-                  <Users size={14} strokeWidth={2} aria-hidden="true" />
-                </span>
-                <div>
-                  <p className="text-xs font-semibold tracking-wide text-gold-600 uppercase">
-                    {dict.narasumberLabel}
-                  </p>
-                  <ul className="mt-1.5 space-y-0.5">
-                    {kearifanNarasumber.map((nama) => (
-                      <li key={nama} className="text-sm text-dark-700">
-                        {nama}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            </div>
-
-            <div className="max-w-2xl">
-              <div className="space-y-4">
-                {kearifanIntro.map((paragraf, index) => (
-                  <p
-                    key={index}
-                    className={
-                      index === 0
-                        ? "border-l-2 border-gold-400/40 pl-4 text-base font-medium text-dark-700 sm:text-lg"
-                        : "text-sm leading-relaxed text-cream-500 sm:text-[0.9375rem]"
-                    }
-                  >
-                    {paragraf}
-                  </p>
-                ))}
-              </div>
-
-              {kearifanBagianList.map((bagian, index) => (
-                <RevealOnView
-                  key={bagian.id}
-                  variant="fade-up"
-                  delayMs={index * 60}
-                  className="mt-12"
-                >
-                  <h3 className="font-display text-title text-dark-900">{bagian.judul}</h3>
-                  <div className="mt-4 space-y-4">
-                    {bagian.paragraf.map((paragraf, paragrafIndex) => (
-                      <p
-                        key={paragrafIndex}
-                        className="text-sm leading-relaxed text-cream-500 sm:text-[0.9375rem]"
-                      >
-                        {paragraf}
-                      </p>
-                    ))}
-                  </div>
-                  {bagian.sorotan && (
-                    <div className="mt-6 flex gap-3 rounded-[4px] border border-gold-400/30 bg-gold-50 px-5 py-4">
-                      <Quote
-                        className="mt-0.5 size-4 shrink-0 text-gold-600"
-                        strokeWidth={2}
-                        aria-hidden="true"
-                      />
-                      <p className="text-sm leading-relaxed text-dark-800 italic">
-                        {bagian.sorotan}
-                      </p>
-                    </div>
-                  )}
-                </RevealOnView>
-              ))}
-
-              <p className="mt-12 border-t border-cream-200 pt-8 text-sm leading-relaxed text-cream-500 sm:text-[0.9375rem]">
-                {kearifanPenutup}
-              </p>
-              <div className="mt-6 flex flex-wrap items-center gap-4">
-                <p className="text-xs font-semibold tracking-wide text-gold-600 uppercase">
-                  {kearifanLokalKredit}
-                </p>
-                <Button
-                  href={MEMBACA_PENYAKIT_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  variant="ghost"
-                  size="sm"
-                  iconLeft={<Download className="size-4" aria-hidden="true" />}
-                >
-                  {dict.unduhDokumenLabel}
-                </Button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* E) Kalender Musim: Indikator Rawan Lalat Buah, kanvas cream */}
-      <section className="relative overflow-hidden bg-cream-50 px-5 py-16 md:px-8 lg:px-16 lg:py-24">
-        <div className="pointer-events-none absolute -top-6 right-0 z-0 hidden h-72 w-56 translate-x-1/5 text-gold-500/10 lg:block xl:h-96 xl:w-72">
-          <ScrollDrift rotate={12} y={70} className="h-full w-full">
-            <Ornamen name="mahkota" className="h-full w-full" />
-          </ScrollDrift>
-        </div>
-
-        <div className="relative mx-auto max-w-6xl">
-          <SectionRule ornament="divider-horizontal-2" label={dict.kalenderLabel} />
-          <h2 className="mt-6 font-display text-display text-dark-900">{dict.kalenderHeading}</h2>
-          <p className="mt-4 max-w-2xl text-cream-500">{dict.kalenderIntro}</p>
-
-          <div className="mt-12">
-            <KalenderMusimJeruk
-              bulanList={kalenderMusimJeruk}
-              statusDeskripsi={statusDeskripsi}
-              locale={locale}
-            />
-          </div>
-
-          <div className="mt-10 flex max-w-3xl gap-3 rounded-[4px] border border-red-700/25 bg-red-50 px-5 py-4">
-            <Quote className="mt-0.5 size-4 shrink-0 text-red-700" strokeWidth={2} aria-hidden="true" />
-            <p className="text-sm leading-relaxed text-dark-800 italic">{titikTemu}</p>
-          </div>
-
-          <div className="mt-10 max-w-3xl border-t border-cream-200 pt-8">
-            <p className="flex items-center gap-2 text-xs font-semibold tracking-wide text-gold-600 uppercase">
-              <CalendarClock size={14} strokeWidth={2} aria-hidden="true" />
-              {dict.kalenderCatatanLabel}
-            </p>
-            <div className="mt-3 space-y-3">
-              {catatanMetode.map((paragraf, index) => (
-                <p key={index} className="text-sm leading-relaxed text-cream-500">
-                  {paragraf}
-                </p>
-              ))}
-            </div>
             <Button
-              href={KALENDER_LALAT_URL}
+              href={PARIWISASTRA_URL}
               target="_blank"
               rel="noopener noreferrer"
               variant="ghost"
               size="sm"
               iconLeft={<Download className="size-4" aria-hidden="true" />}
-              className="mt-5"
+              className="mt-6"
             >
               {dict.unduhDokumenLabel}
             </Button>
@@ -458,8 +219,99 @@ export default async function BudayaPage({ params }: BudayaPageProps) {
         </div>
       </section>
 
-      {/* F) Segera Hadir, kanvas cream-100 */}
+      {/* C) Video Etnografi #1 — Napas Tradisi Bali (Desa Adat Bukian), kanvas cream */}
+      <section
+        id="video-etnografi"
+        className="relative overflow-hidden bg-cream-50 px-5 py-16 md:px-8 lg:px-16 lg:py-24"
+      >
+        <div className="pointer-events-none absolute top-1/4 right-0 z-0 hidden h-72 w-72 translate-x-1/3 text-dark-900/5 lg:block xl:h-96 xl:w-96">
+          <ScrollDrift rotate={-20} y={80} scale={0.1} className="h-full w-full">
+            <Ornamen name="barong-face" className="h-full w-full" />
+          </ScrollDrift>
+        </div>
+
+        <div className="relative mx-auto max-w-6xl">
+          <SectionRule ornament="divider-horizontal-2" label={dict.videoLabel} />
+
+          <RevealOnView variant="fade-up" delayMs={80} className="mt-10">
+            <div className="grid items-center gap-10 lg:grid-cols-[2fr_3fr] lg:gap-16">
+              <div>
+                <h2 className="font-display text-display text-dark-900">
+                  {videoNapasTradisiBali.judul}
+                </h2>
+                <div className="mt-4 space-y-4">
+                  {videoNapasTradisiBali.paragraf.map((paragraf, paragrafIndex) => (
+                    <p
+                      key={paragrafIndex}
+                      className="text-sm leading-relaxed text-cream-500 sm:text-base"
+                    >
+                      {paragraf}
+                    </p>
+                  ))}
+                </div>
+              </div>
+              <div className="aspect-video overflow-hidden rounded-[4px] border border-cream-200 shadow-lg">
+                <iframe
+                  className="h-full w-full"
+                  src={`https://www.youtube.com/embed/${videoNapasTradisiBali.youtubeId}`}
+                  title={videoNapasTradisiBali.judul}
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowFullScreen
+                  loading="lazy"
+                />
+              </div>
+            </div>
+          </RevealOnView>
+        </div>
+      </section>
+
+      {/* D) Video Etnografi #2 — Sidan Strolling (Desa Adat Sidan), kanvas
+      cream-100, kolom video/teks dibalik dari section sebelumnya supaya
+      tidak jadi dua blok identik berurutan */}
       <section className="relative overflow-hidden bg-cream-100 px-5 py-16 md:px-8 lg:px-16 lg:py-24">
+        <div className="pointer-events-none absolute top-1/3 left-0 z-0 hidden h-72 w-72 -translate-x-1/3 text-gold-500/15 lg:block xl:h-96 xl:w-96">
+          <ScrollDrift rotate={90} y={80} className="h-full w-full">
+            <Ornamen name="mandala-lotus" className="h-full w-full" />
+          </ScrollDrift>
+        </div>
+
+        <div className="relative mx-auto max-w-6xl">
+          <SectionRule ornament="divider-horizontal" label={dict.videoLabel} />
+
+          <RevealOnView variant="fade-up" delayMs={80} className="mt-10">
+            <div className="grid items-center gap-10 lg:grid-cols-[3fr_2fr] lg:gap-16">
+              <div className="aspect-video overflow-hidden rounded-[4px] border border-cream-200 shadow-lg lg:order-1">
+                <iframe
+                  className="h-full w-full"
+                  src={`https://www.youtube.com/embed/${videoSidanStrolling.youtubeId}`}
+                  title={videoSidanStrolling.judul}
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowFullScreen
+                  loading="lazy"
+                />
+              </div>
+              <div className="lg:order-2">
+                <h2 className="font-display text-display text-dark-900">
+                  {videoSidanStrolling.judul}
+                </h2>
+                <div className="mt-4 space-y-4">
+                  {videoSidanStrolling.paragraf.map((paragraf, paragrafIndex) => (
+                    <p
+                      key={paragrafIndex}
+                      className="text-sm leading-relaxed text-cream-500 sm:text-base"
+                    >
+                      {paragraf}
+                    </p>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </RevealOnView>
+        </div>
+      </section>
+
+      {/* E) Segera Hadir, kanvas cream */}
+      <section className="relative overflow-hidden bg-cream-50 px-5 py-16 md:px-8 lg:px-16 lg:py-24">
         <div className="pointer-events-none absolute right-6 bottom-6 z-0 h-16 w-16 text-dark-900/10 lg:h-20 lg:w-20">
           <RevealOnView variant="scale-in" className="h-full w-full">
             <ScrollDrift rotate={40} className="h-full w-full">
@@ -479,7 +331,7 @@ export default async function BudayaPage({ params }: BudayaPageProps) {
               const Icon = PROGRAM_ICON[program.id] ?? Hourglass;
               return (
                 <RevealOnView key={program.id} variant="fade-up" delayMs={index * 80}>
-                  <div className="flex h-full flex-col rounded-[4px] border border-cream-200 bg-cream-50 p-6 lg:p-8">
+                  <div className="flex h-full flex-col rounded-[4px] border border-cream-200 bg-cream-100 p-6 lg:p-8">
                     <div className="flex items-start justify-between gap-4">
                       <span className="inline-flex size-11 items-center justify-center rounded-full bg-dark-900 text-gold-400">
                         <Icon size={18} strokeWidth={2} aria-hidden="true" />
@@ -507,8 +359,9 @@ export default async function BudayaPage({ params }: BudayaPageProps) {
         </div>
       </section>
 
-      {/* G) CTA, kanvas cream */}
-      <section className="relative overflow-hidden bg-cream-50 px-5 py-24 text-center md:px-8 lg:px-16">
+      {/* F) CTA, kanvas cream-100, menautkan ke /pertanian supaya konten
+      kebun yang dipindah dari sini tetap gampang ditemukan */}
+      <section className="relative overflow-hidden bg-cream-100 px-5 py-24 text-center md:px-8 lg:px-16">
         <div className="pointer-events-none absolute top-1/2 left-1/2 z-0 h-[28rem] w-[28rem] -translate-x-1/2 -translate-y-1/2 text-gold-500/10">
           <ScrollDrift rotate={100} scale={0.2} className="h-full w-full">
             <Ornamen name="mandala-simple" className="h-full w-full" />
@@ -525,6 +378,9 @@ export default async function BudayaPage({ params }: BudayaPageProps) {
             </Button>
             <Button href={localizedPath("/destinasi", locale)} variant="secondary" size="lg">
               {fullDict.common.ctaJelajahiDestinasi}
+            </Button>
+            <Button href={localizedPath("/pertanian", locale)} variant="ghost" size="lg">
+              {dict.ctaLihatPertanian}
             </Button>
           </div>
         </div>

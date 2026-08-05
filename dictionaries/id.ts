@@ -232,30 +232,21 @@ export const id = {
     eyebrow: "Budaya",
     h1: "Yang Diwariskan Turun-Temurun",
     intro:
-      "Budaya di Pelaga dan Belok/Sidan hidup di dua tempat sekaligus: di pura, lewat upacara yang berulang tiap purnama dan tilem, dan di kebun, lewat pengetahuan petani yang diwariskan dari generasi ke generasi tanpa pernah ditulis dalam buku.",
+      "Budaya di Pelaga dan Belok/Sidan hidup lewat cerita yang diwariskan turun-temurun: mitos asal-usul di balik pura-pura suci, upacara yang berulang tiap purnama dan tilem, dan sastra lisan yang belum semuanya tertulis.",
     heroCta: "Mulai Menyusuri",
     jejakSuciLabel: "Jejak Suci",
     jejakSuciHeading: "Menyusuri Jejak Suci Tanah Pelaga",
     unduhDokumenLabel: "Unduh Dokumen Lengkap",
     videoLabel: "Video Etnografi",
-    kearifanLabel: "Kearifan Lokal",
-    kearifanHeading: "Cerita dari Kebun Jeruk Pelaga",
-    kearifanIntroText:
-      "Bukan resep pertanian dari penyuluhan dinas, melainkan pengetahuan lisan yang diamati dan diwariskan petani sendiri, dari kebun ke kebun, musim ke musim — salah satu bentuk warisan budaya yang paling jarang tertulis.",
-    narasumberLabel: "Narasumber",
-    kalenderLabel: "Kalender Musim",
-    kalenderHeading: "Indikator Rawan Lalat Buah",
-    kalenderIntro:
-      "Dibaca seperti petani membacanya, bukan dari data cuaca, tapi dari pola berbunga, buah muda, dan panen yang mereka amati sendiri tahun demi tahun.",
-    kalenderCatatanLabel: "Catatan Metode",
     segeraHadirLabel: "Segera Hadir",
     segeraHadirHeading: "Program Budaya yang Sedang Disiapkan",
     segeraHadirBadge: "Segera Hadir",
     segeraHadirPenanggungJawabLabel: "Penanggung Jawab",
     ctaHeading: "Rasakan Langsung di Pelaga dan Belok/Sidan",
     ctaParagraph:
-      "Lihat kalender hari suci dan perayaan sepanjang tahun di Panduan, atau jelajahi destinasi budaya di kawasan ini.",
+      "Lihat kalender hari suci dan perayaan sepanjang tahun di Panduan, jelajahi destinasi budaya di kawasan ini, atau baca pengetahuan petani jeruk di balik kebun-kebun agrowisatanya.",
     ctaLihatKalenderAcara: "Lihat Kalender Acara",
+    ctaLihatPertanian: "Lihat Pengetahuan Kebun",
   },
 
   pertanian: {

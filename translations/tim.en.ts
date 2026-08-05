@@ -62,7 +62,7 @@ export const kontribusiWebsiteEn: Record<string, string> = {
   "Ravelina Adia":
     "Put together the Travel Pattern Guidebook and Calendar of Event, then became this site's lead consultant on content and typography — tourism IS her field, after all.",
   "Mazaya Syahida Yudhianto":
-    "Catalogued Belok/Sidan's oral traditions and literature, and documented village life through the Sidan-Scrolling documentary video.",
+    "Catalogued Belok/Sidan's oral traditions and literature, and documented village life through the Sidan Strolling documentary video.",
   "Reyson Simbolon": "Built WISATA+, a visitor satisfaction analysis program for the area.",
   "Dehya Bisma Rifani":
     "Interviewed residents for Suwara Desa and recorded visual ethnography of local culture through For Your Pelaga.",
