@@ -139,8 +139,8 @@ export default async function BudayaPage({ params }: BudayaPageProps) {
                 key={index}
                 className={
                   index === 0
-                    ? "border-l-2 border-gold-400/40 pl-4 text-base font-medium text-dark-700 sm:text-lg"
-                    : "text-sm leading-relaxed text-cream-500"
+                    ? "border-l-2 border-gold-400/40 pl-4 text-base font-medium text-dark-700 sm:text-lg text-justify"
+                    : "text-sm leading-relaxed text-cream-500 text-justify"
                 }
               >
                 {paragraf}
@@ -181,7 +181,7 @@ export default async function BudayaPage({ params }: BudayaPageProps) {
                         {situs.paragraf.map((paragraf, paragrafIndex) => (
                           <p
                             key={paragrafIndex}
-                            className="text-sm leading-relaxed text-cream-500"
+                            className="text-sm leading-relaxed text-cream-500 text-justify"
                           >
                             {paragraf}
                           </p>
@@ -203,7 +203,7 @@ export default async function BudayaPage({ params }: BudayaPageProps) {
           </div>
 
           <div className="mt-14 max-w-3xl border-t border-cream-200 pt-8">
-            <p className="text-sm leading-relaxed text-cream-500">{jejakSuciPenutup}</p>
+            <p className="text-sm leading-relaxed text-cream-500 text-justify">{jejakSuciPenutup}</p>
             <Button
               href={PARIWISASTRA_URL}
               target="_blank"
@@ -243,7 +243,7 @@ export default async function BudayaPage({ params }: BudayaPageProps) {
                   {videoNapasTradisiBali.paragraf.map((paragraf, paragrafIndex) => (
                     <p
                       key={paragrafIndex}
-                      className="text-sm leading-relaxed text-cream-500 sm:text-base"
+                      className="text-sm leading-relaxed text-cream-500 text-justify sm:text-base"
                     >
                       {paragraf}
                     </p>
@@ -298,7 +298,7 @@ export default async function BudayaPage({ params }: BudayaPageProps) {
                   {videoSidanStrolling.paragraf.map((paragraf, paragrafIndex) => (
                     <p
                       key={paragrafIndex}
-                      className="text-sm leading-relaxed text-cream-500 sm:text-base"
+                      className="text-sm leading-relaxed text-cream-500 text-justify sm:text-base"
                     >
                       {paragraf}
                     </p>
@@ -324,7 +324,7 @@ export default async function BudayaPage({ params }: BudayaPageProps) {
           <SectionRule ornament="divider-horizontal-2" label={dict.videoLabel} />
 
           <RevealOnView variant="fade-up" delayMs={80} className="mt-10">
-            <div className="grid items-center gap-10 lg:grid-cols-[2fr_3fr] lg:gap-16">
+            <div className="grid items-start gap-10 lg:grid-cols-[2fr_3fr] lg:gap-16">
               <div>
                 <h2 className="font-display text-display text-dark-900">
                   {videoBarongSidan.judul}
@@ -333,22 +333,27 @@ export default async function BudayaPage({ params }: BudayaPageProps) {
                   {videoBarongSidan.paragraf.map((paragraf, paragrafIndex) => (
                     <p
                       key={paragrafIndex}
-                      className="text-sm leading-relaxed text-cream-500 sm:text-base"
+                      className="text-sm leading-relaxed text-cream-500 text-justify sm:text-base"
                     >
                       {paragraf}
                     </p>
                   ))}
                 </div>
               </div>
-              <div className="aspect-video overflow-hidden rounded-[4px] border border-cream-200 shadow-lg">
-                <iframe
-                  className="h-full w-full"
-                  src={`https://www.youtube.com/embed/${videoBarongSidan.youtubeId}?autoplay=1&mute=1&loop=1&playlist=${videoBarongSidan.youtubeId}`}
-                  title={videoBarongSidan.judul}
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  allowFullScreen
-                  loading="lazy"
-                />
+              {/* Sticky di desktop supaya videonya tetap terlihat selagi
+              artikel di kolom sebelah kiri di-scroll; lg:top-28 memberi
+              jarak di bawah navbar (h-18) yang sticky. */}
+              <div className="lg:sticky lg:top-28">
+                <div className="aspect-video overflow-hidden rounded-[4px] border border-cream-200 shadow-lg">
+                  <iframe
+                    className="h-full w-full"
+                    src={`https://www.youtube.com/embed/${videoBarongSidan.youtubeId}?autoplay=1&mute=1&loop=1&playlist=${videoBarongSidan.youtubeId}`}
+                    title={videoBarongSidan.judul}
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowFullScreen
+                    loading="lazy"
+                  />
+                </div>
               </div>
             </div>
           </RevealOnView>
