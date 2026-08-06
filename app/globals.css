@@ -1,5 +1,20 @@
 @import "tailwindcss";
 
+/* Redefinisi variant hover: bawaan Tailwind supaya cuma aktif di perangkat
+   yang benar-benar punya mouse. Tanpa ini, men-tap Button/Card di HP (link
+   maupun button) memicu :hover (translate/shadow/scale) yang lalu "nyangkut"
+   sampai user tap di tempat lain — makanya tombol/kartu terlihat aneh
+   (miring/bergeser) setelah disentuh. Ini dipakai luas (Button.tsx, Card.tsx,
+   hover:underline di link, dll) jadi diperbaiki sekali di sini, bukan per
+   pemakaian. */
+@custom-variant hover {
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      @slot;
+    }
+  }
+}
+
 :root {
   --background: #fafaf8;
   --foreground: #0f1e11;
@@ -13,14 +28,20 @@
   --font-sans: var(--font-konkhmer-sleokchher);
   --font-display: var(--font-sanggar);
 
-  /* Typography scale — display/hero (Sanggar) turun ke caption (label) */
-  --text-colossal: 8rem;
+  /* Typography scale — display/hero (Sanggar) turun ke caption (label).
+     colossal/hero/display/title dipakai fluid (clamp) karena kebanyakan
+     dipakai TANPA prefix sm:/lg: di seluruh section heading — tanpa clamp,
+     ukuran desktop-nya (mis. 48px text-display) langsung flat di HP kecil.
+     Nilai max clamp = angka lama, dicapai persis di sekitar breakpoint lg
+     (1024px) supaya tampilan desktop tidak berubah; nilai min dicapai di
+     ~320px viewport. */
+  --text-colossal: clamp(3rem, 0.73rem + 11.4vw, 8rem);
   --text-colossal--line-height: 0.9;
-  --text-hero: 4.5rem;
+  --text-hero: clamp(2.125rem, 1.05rem + 5.4vw, 4.5rem);
   --text-hero--line-height: 1.05;
-  --text-display: 3rem;
+  --text-display: clamp(1.75rem, 1.2rem + 2.8vw, 3rem);
   --text-display--line-height: 1.1;
-  --text-title: 2rem;
+  --text-title: clamp(1.375rem, 1.1rem + 1.4vw, 2rem);
   --text-title--line-height: 1.2;
   --text-subtitle: 1.25rem;
   --text-subtitle--line-height: 1.5;
@@ -62,6 +83,12 @@
 
 html {
   scroll-behavior: smooth;
+  /* Matikan kotak highlight abu-abu bawaan browser saat tap di iOS/Android —
+     bentuknya persegi dan tidak ikut rounded-full/rounded-[4px] elemen yang
+     disentuh, jadi kelihatan seperti "cacat" di atas tombol/kartu bulat.
+     Feedback tap tetap ada lewat active: (bg/translate) yang sudah dipakai
+     di Button.tsx dkk. */
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {

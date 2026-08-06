@@ -225,7 +225,7 @@ export function KalenderAcara({ acaraList, locale, terdekatOrnament }: KalenderA
                 onClick={() => setSelectedTanggal(tanggal)}
                 aria-haspopup="dialog"
                 className={cn(
-                  "mx-auto flex h-10 w-10 items-center justify-center rounded-full text-sm font-semibold transition-all",
+                  "mx-auto flex aspect-square w-full max-w-10 items-center justify-center rounded-full text-sm font-semibold transition-all",
                   isSelected
                     ? "bg-dark-900 text-gold-400 ring-2 ring-gold-500 ring-offset-2 ring-offset-cream-50"
                     : "bg-gold-400 text-dark-900 hover:bg-gold-500 hover:-translate-y-0.5",
