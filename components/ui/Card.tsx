@@ -109,7 +109,7 @@ function CardDestinasi({
   return (
     <article
       className={cn(
-        "group relative flex flex-col rounded-3xl border border-cream-200 bg-cream-50 shadow-sm transition-shadow duration-300 hover:shadow-xl",
+        "group relative flex h-full flex-col rounded-3xl border border-cream-200 bg-cream-50 shadow-sm transition-shadow duration-300 hover:shadow-xl",
         className,
       )}
     >
