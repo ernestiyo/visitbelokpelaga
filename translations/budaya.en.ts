@@ -88,6 +88,15 @@ const videoEtnografiEn: Record<string, Pick<VideoEtnografi, "judul" | "paragraf"
       "The hope is that, through this video, Desa Adat Sidan's local traditions can be accessed and preserved across generations.",
     ],
   },
+  "mengenal-barong-sidan": {
+    judul: "Understanding Barong: A Symbol of Prosperity for the People of Desa Sidan",
+    paragraf: [
+      "In Balinese culture, the Barong is known as a symbol of the forces of good that maintain balance between good and evil. But beyond that, its presence also reflects the social condition of the community that upholds it, especially in terms of collective prosperity. According to local residents, the Barong isn't understood only as a religious symbol. “The Barong, that's a symbol of prosperity,” said one resident of the Sidan traditional village during an interview (11/07/2026). That statement offers a new way of seeing the Barong: beyond its artistic and spiritual dimensions, it has become something bound up with the everyday life of the Sidan community — close and deeply felt.",
+      "In this traditional village, stories and understanding about the Barong don't begin and end on a performance stage, but in the closest parts of daily life, like the rice fields. “So that when it passes by the plants, they turn out perfect,” he added. The people of Sidan believe the Barong acts as an intermediary between humans and nature. Through that statement, we can understand that the Barong also becomes a symbol of hope for the community's calm and prosperous continuity. Yet even though the Barong's identity is closely tied to Balinese society, not every village has one. “But it's rare for people around here (outside Sidan) to have a Barong. Rare in villages,” he said. That scarcity is what makes it special in two ways: (1) a Barong isn't property owned by an individual, but belongs collectively to a community, like a village; and (2) not every village even has a Barong in physical form.",
+      "Beyond being a symbol that brings prosperity to life, the Barong is also believed to carry hope for good during critical moments, and is trusted as a ward against misfortune, such as illness. In an interview, one resident explained that the Barong is usually brought out when many people in a place have died, as an expression of the community's faith in good things to come. “Its hair is given… its water is drunk… it's worn as a bracelet (made from the Barong's hair),” he continued, explaining that the Barong is also believed to be a cure and part of healing rituals. This shows that the Barong isn't just folklore or a symbol seen in public, but is also close to personal life, such as healing the sick.",
+      "The Barong doesn't stop at being a symbol of hope for community and individual life — it naturally also appears whenever local traditions are held. What makes it unique is that its appearances differ by place and occasion, following wherever it is practiced. In this Sidan traditional village, the Barong is customarily brought out during Buda Kliwon, among other occasions. “Only here, specifically,” the resident emphasized. Besides Buda Kliwon, it has also previously appeared at the Ngiring Sesuhunan ceremony, present as a revered symbol carried along by residents circling the village temple. Still, depending on the place, the Barong may also be used in other traditional ceremonies or customs according to local practice. This variation in Barong practice across Balinese tradition shows that culture may not run entirely uniform — but that culture is, in truth, something living, growing, and adaptive alongside its people.",
+    ],
+  },
 };
 
 export function localizedVideoEtnografiList(locale: Locale): VideoEtnografi[] {
@@ -97,13 +106,7 @@ export function localizedVideoEtnografiList(locale: Locale): VideoEtnografi[] {
 
 // --- Segera Hadir ---
 
-const programMendatangEn: Record<string, Pick<ProgramMendatang, "judul" | "deskripsi">> = {
-  "sastra-lisan": {
-    judul: "Oral Tradition of Belok/Sidan",
-    deskripsi:
-      "An inventory of Belok/Sidan's oral traditions and folklore, passed down by word of mouth and still largely unwritten.",
-  },
-};
+const programMendatangEn: Record<string, Pick<ProgramMendatang, "judul" | "deskripsi">> = {};
 
 export function localizedProgramMendatangList(locale: Locale): ProgramMendatang[] {
   if (locale === "id") return programMendatangList;

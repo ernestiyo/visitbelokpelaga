@@ -1,4 +1,4 @@
-import { Download, Hourglass, Landmark, Scroll } from "lucide-react";
+import { Download, Hourglass, Landmark } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -30,9 +30,7 @@ interface BudayaPageProps {
 const PARIWISASTRA_URL =
   "https://drive.google.com/file/d/18he0-FaC8Gjxg9a_Ll9WU8wDKwcrO31d/view?usp=drive_link";
 
-const PROGRAM_ICON: Record<string, LucideIcon> = {
-  "sastra-lisan": Scroll,
-};
+const PROGRAM_ICON: Record<string, LucideIcon> = {};
 
 export async function generateMetadata({ params }: BudayaPageProps): Promise<Metadata> {
   const locale = toLocale((await params).locale);
@@ -57,7 +55,7 @@ export default async function BudayaPage({ params }: BudayaPageProps) {
   const jejakSuciList = localizedJejakSuciList(locale);
   const jejakSuciPenutup = localizedJejakSuciPenutup(locale);
   const videoEtnografiList = localizedVideoEtnografiList(locale);
-  const [videoNapasTradisiBali, videoSidanStrolling] = videoEtnografiList;
+  const [videoNapasTradisiBali, videoSidanStrolling, videoBarongSidan] = videoEtnografiList;
   const programMendatangList = localizedProgramMendatangList(locale);
 
   return (
@@ -312,8 +310,55 @@ export default async function BudayaPage({ params }: BudayaPageProps) {
         </div>
       </section>
 
-      {/* E) Segera Hadir, kanvas cream */}
+      {/* E) Video Etnografi #3 — Mengenal Barong (Desa Adat Sidan), kanvas
+      cream, hasil proker sastra lisan Belok/Sidan (Mazaya Syahida
+      Yudhianto) — diputar otomatis & loop karena berdurasi pendek */}
       <section className="relative overflow-hidden bg-cream-50 px-5 py-16 md:px-8 lg:px-16 lg:py-24">
+        <div className="pointer-events-none absolute top-1/4 right-0 z-0 hidden h-72 w-72 translate-x-1/3 text-dark-900/5 lg:block xl:h-96 xl:w-96">
+          <ScrollDrift rotate={20} y={80} scale={0.1} className="h-full w-full">
+            <Ornamen name="barong-face" className="h-full w-full" />
+          </ScrollDrift>
+        </div>
+
+        <div className="relative mx-auto max-w-6xl">
+          <SectionRule ornament="divider-horizontal-2" label={dict.videoLabel} />
+
+          <RevealOnView variant="fade-up" delayMs={80} className="mt-10">
+            <div className="grid items-center gap-10 lg:grid-cols-[2fr_3fr] lg:gap-16">
+              <div>
+                <h2 className="font-display text-display text-dark-900">
+                  {videoBarongSidan.judul}
+                </h2>
+                <div className="mt-4 space-y-4">
+                  {videoBarongSidan.paragraf.map((paragraf, paragrafIndex) => (
+                    <p
+                      key={paragrafIndex}
+                      className="text-sm leading-relaxed text-cream-500 sm:text-base"
+                    >
+                      {paragraf}
+                    </p>
+                  ))}
+                </div>
+              </div>
+              <div className="aspect-video overflow-hidden rounded-[4px] border border-cream-200 shadow-lg">
+                <iframe
+                  className="h-full w-full"
+                  src={`https://www.youtube.com/embed/${videoBarongSidan.youtubeId}?autoplay=1&mute=1&loop=1&playlist=${videoBarongSidan.youtubeId}`}
+                  title={videoBarongSidan.judul}
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowFullScreen
+                  loading="lazy"
+                />
+              </div>
+            </div>
+          </RevealOnView>
+        </div>
+      </section>
+
+      {/* F) Segera Hadir, kanvas cream-100 — hanya render kalau ada program
+      yang benar-benar masih menunggu rilis */}
+      {programMendatangList.length > 0 && (
+      <section className="relative overflow-hidden bg-cream-100 px-5 py-16 md:px-8 lg:px-16 lg:py-24">
         <div className="pointer-events-none absolute right-6 bottom-6 z-0 h-16 w-16 text-dark-900/10 lg:h-20 lg:w-20">
           <RevealOnView variant="scale-in" className="h-full w-full">
             <ScrollDrift rotate={40} className="h-full w-full">
@@ -360,8 +405,9 @@ export default async function BudayaPage({ params }: BudayaPageProps) {
           </div>
         </div>
       </section>
+      )}
 
-      {/* F) CTA, kanvas cream-100, menautkan ke /pertanian supaya konten
+      {/* G) CTA, kanvas cream-100, menautkan ke /pertanian supaya konten
       kebun yang dipindah dari sini tetap gampang ditemukan */}
       <section className="relative overflow-hidden bg-cream-100 px-5 py-24 text-center md:px-8 lg:px-16">
         <div className="pointer-events-none absolute top-1/2 left-1/2 z-0 h-[28rem] w-[28rem] -translate-x-1/2 -translate-y-1/2 text-gold-500/10">

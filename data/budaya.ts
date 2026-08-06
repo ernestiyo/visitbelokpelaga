@@ -2,11 +2,13 @@
 // - PARIWISASTRA ("Menyusuri Jejak Suci & Cerita dari Tanah Pelaga"), riset
 //   etnografi & folklor Dahayu Sasmita Dharma (Antropologi Budaya) atas empat
 //   pura/situs suci di Pelaga.
-// - Dua video etnografi (YouTube, Tim KKN-PPM UGM BelokKePelaga 2026): upacara
-//   Tilem & Purnama di Desa Adat Bukian, dan tradisi Sangkep, Ngiring
-//   Sesuhunan, & Purnama di Desa Adat Sidan ("Sidan Strolling").
-// Program budaya lain (inventarisasi sastra lisan Belok/Sidan) belum
-// berjalan, lihat programMendatangList, ditandai "Segera Hadir" di halaman.
+// - Tiga video etnografi (YouTube, Tim KKN-PPM UGM BelokKePelaga 2026): upacara
+//   Tilem & Purnama di Desa Adat Bukian, tradisi Sangkep, Ngiring Sesuhunan,
+//   & Purnama di Desa Adat Sidan ("Sidan Strolling"), dan wawancara warga
+//   desa adat Sidan tentang makna Barong ("Mengenal Barong") — hasil proker
+//   inventarisasi sastra lisan Belok/Sidan (Mazaya Syahida Yudhianto).
+// programMendatangList ("Segera Hadir") sengaja kosong untuk saat ini —
+// tidak ada lagi program budaya yang masih menunggu rilis.
 //
 // Pengetahuan petani jeruk, kalender musim lalat buah, dan panduan Kebun
 // Sehat sebelumnya ada di sini, sekarang di /pertanian (lihat data/pertanian.ts)
@@ -107,6 +109,21 @@ export const videoEtnografiList: VideoEtnografi[] = [
       "Harapannya, dengan dibuatnya video ini, tradisi-tradisi lokal di Desa Adat Sidan dapat diakses dan turut dilestarikan antargenerasi.",
     ],
   },
+  // Sumber: wawancara warga desa adat Sidan (11/07/2026) — hasil proker
+  // dokumentasi sastra lisan Belok/Sidan (Mazaya Syahida Yudhianto, lihat
+  // riwayat programMendatangList di bawah). Kutipan langsung dipertahankan
+  // verbatim dari draf artikel tim riset.
+  {
+    id: "mengenal-barong-sidan",
+    youtubeId: "sEoMmhJULUY",
+    judul: "Mengenal Barong: Simbol Kemakmuran bagi Masyarakat Desa Sidan",
+    paragraf: [
+      "Barong dalam kebudayaan Bali dikenal sebagai simbol kekuatan kebaikan yang menjaga keseimbangan antara unsur baik dan buruk. Namun, lebih dari itu, keberadaan Barong juga mencerminkan kondisi sosial masyarakat pendukungnya, terutama dalam aspek kemakmuran kolektif. Menurut warga setempat, Barong dalam kebudayaan Bali tidak hanya dimaknai sebagai simbol religius. “Kalau Barong itu kan lambang kemakmuran,” ungkap salah satu warga desa adat Sidan saat wawancara (11/07/2026). Ungkapan tersebut menghadirkan cara pandang baru terhadap Barong, bahwa di luar aspek kesenian dan spiritual, Barong sudah menjadi bagian yang terikat bersama warga Sidan dalam kehidupan bermasyarakat, dekat dan terasa.",
+      "Di desa adat Sidan ini, cerita dan pemahaman tentang Barong tidak bermula dan berputar di panggung kesenian, melainkan dari bagian-bagian terdekat, seperti sawah. “Biar tanaman itu kalau dilewatin, tanaman-tanamannya jadi sempurna,” ungkapnya lagi. Masyarakat desa adat Sidan mempercayai Barong sebagai perantara manusia dan juga alam. Melalui ungkapan tersebut, kita dapat mengerti bahwa Barong juga menjadi simbol harapan bagi masyarakat untuk keberlangsungan hidup yang tenang dan makmur. Namun, meskipun Barong sudah lekat identitasnya terhadap masyarakat Bali, tidak semua desa memiliki Barong. “Tapi jarang orang di sini (di luar desa adat Sidan) punya Barong. Jarang di pedesaan,” ucapnya. Kelangkaan inilah yang membuat kedua sisi istimewa: (1) Barong bukanlah properti yang dimiliki oleh individu, melainkan milik bersama suatu komunitas, seperti desa; dan (2) tidak semua desa memiliki Barong dalam bentuk fisik.",
+      "Barong, selain sebagai simbol yang memakmurkan kehidupan, juga dipercaya sebagai harapan baik pada saat-saat genting dan dipercaya pula sebagai penangkal bala, seperti penyakit. Dalam wawancara yang dilakukan bersama salah satu warga, beliau mengungkapkan bahwa biasanya Barong dikeluarkan ketika banyak orang yang meninggal di sebuah tempat, sebagai keyakinan masyarakat terhadap hal-hal baik yang akan datang di hari yang akan datang. “Rambutnya (Barong) itu dikasih… minum airnya… dipakai (menjadi) gelang (rambut Barongnya),” lanjutnya lagi ketika menjelaskan bahwa Barong juga diyakini sebagai penawar sakit dan menjadi bagian dari ritual penyembuhan. Hal ini menunjukkan bahwa Barong tidak hanya folklor semata atau simbol yang tampak di ruang publik, tetapi juga dekat dengan kehidupan pribadi, seperti menyembuhkan orang-orang sakit.",
+      "Tidak berhenti sebagai simbol harapan bagi kehidupan masyarakat dan individu, Barong tentu saja muncul pula ketika tradisi-tradisi lokal diselenggarakan. Yang menjadikannya unik, munculnya Barong ini berbeda-beda tempat dan kegiatannya, mengikuti di mana Barong tersebut dipraktikkan. Di desa adat Sidan ini, Barong biasa dikeluarkan salah satunya adalah saat Buda Kliwon. “Khusus di sini saja,” tegas warga tersebut. Selain Buda Kliwon, sebelumnya pada acara Ngiring Sesuhunan, Barong juga turut hadir sebagai simbol yang dijunjung dan diiring bersama para warga mengitari pura di desa. Namun, kembali lagi pada ketentuan antartempat, Barong bisa saja digunakan pada upacara adat lain atau tradisi lain-lainnya sesuai kebiasaan masyarakat. Variasi praktik Barong dalam tradisi Bali ini menunjukkan bahwa budaya mungkin tidak sepenuhnya dapat berjalan seragam, tetapi sejatinya budaya merupakan hal yang hidup, tumbuh, dan adaptif bersama masyarakat.",
+    ],
+  },
 ];
 
 // --- Segera Hadir ---
@@ -118,12 +135,7 @@ export interface ProgramMendatang {
   penanggungJawab: string;
 }
 
-export const programMendatangList: ProgramMendatang[] = [
-  {
-    id: "sastra-lisan",
-    judul: "Sastra Lisan Belok/Sidan",
-    deskripsi:
-      "Inventarisasi tradisi dan sastra lisan Belok/Sidan yang selama ini hidup dari mulut ke mulut dan belum banyak tertulis.",
-    penanggungJawab: "Mazaya Syahida Yudhianto, Bahasa dan Sastra Indonesia",
-  },
-];
+// "Sastra Lisan Belok/Sidan" (Mazaya Syahida Yudhianto) sudah rilis —
+// lihat video "Mengenal Barong" di videoEtnografiList di atas — jadi
+// dikeluarkan dari daftar "Segera Hadir".
+export const programMendatangList: ProgramMendatang[] = [];
