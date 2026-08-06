@@ -102,6 +102,7 @@ export async function generateMetadata({ params }: DesaPageProps): Promise<Metad
         : `Profil ${desa.nama}: desa wisata di ketinggian ${formatKetinggian(desa, suffix)}, ${desa.jarakDariDenpasarKm} km dari Denpasar, dengan komoditas unggulan ${komoditasJoin} serta ${jumlahDestinasi} destinasi wisata.`,
     path: `/desa/${desa.slug}`,
     locale,
+    useDefaultOgImage: false,
   });
 }
 
@@ -214,6 +215,7 @@ export default async function DesaPage({ params }: DesaPageProps) {
                   alt={heroPhoto.alt}
                   intensity={30}
                   sizes="(min-width: 1024px) 60vw, 100vw"
+                  eager
                   className="absolute inset-0"
                 />
               </div>

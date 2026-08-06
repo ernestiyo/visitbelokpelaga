@@ -51,6 +51,9 @@ export async function generateMetadata({
       locale === "en"
         ? "Explore Pelaga and Belok/Sidan tourism villages in Kecamatan Petang, Badung Regency, Bali: waterfalls, coffee and citrus farms, marigold fields, and highland trekking trails."
         : "Jelajahi Desa Wisata Pelaga dan Belok/Sidan di Kecamatan Petang, Kabupaten Badung, Bali: air terjun, kebun kopi dan jeruk, ladang bunga gumitir, hingga jalur trekking dataran tinggi.",
+    verification: {
+      google: "OMK-r-jrOc4h-RUvJZz4S5PXpxtk7z_63UpyREmJJaM",
+    },
   };
 }
 

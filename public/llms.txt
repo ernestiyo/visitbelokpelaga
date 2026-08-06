@@ -1,0 +1,39 @@
+# Visit Belok Pelaga
+
+> Panduan wisata untuk Desa Wisata Pelaga dan Desa Wisata Belok/Sidan, Kecamatan
+> Petang, Kabupaten Badung, Bali, Indonesia. Dibuat dalam rangka program KKN-PPM
+> Universitas Gadjah Mada 2026. Konten tersedia dalam Bahasa Indonesia (default,
+> tanpa prefix URL) dan Inggris (prefix `/en`).
+
+## Fakta Kunci
+
+- Desa Pelaga: ketinggian 700-800 mdpl, 45 km / ~30 menit dari Ubud, gerbang
+  utama kawasan Kecamatan Petang. Komoditas: asparagus, kopi, jeruk, alpukat.
+  Destinasi utama: Air Terjun Nungnung, Gunung Catur / Pura Puncak Mangu,
+  Pelaga Eco Park, Jembatan Tukad Bangkung, Trekking Semanik.
+- Desa Belok/Sidan: ketinggian ~1.500 mdpl, di utara Pelaga via Jembatan Tukad
+  Bangkung. Komoditas: jeruk, kopi, sayuran, bunga gumitir (marigold).
+  Destinasi utama: Ladang Bunga Gumitir, Kebun Jeruk & Kopi, trekking hutan
+  dataran tinggi.
+
+## Halaman Utama
+
+- [Beranda](https://visitbelokpelaga.com/): ringkasan kedua desa wisata
+- [Destinasi](https://visitbelokpelaga.com/destinasi): indeks semua spot wisata
+- [Profil Desa Pelaga](https://visitbelokpelaga.com/desa/pelaga)
+- [Profil Desa Belok/Sidan](https://visitbelokpelaga.com/desa/belok-sidan)
+- [Budaya](https://visitbelokpelaga.com/budaya): etnografi, kearifan lokal, kalender musim
+- [Gastronomi](https://visitbelokpelaga.com/gastronomi): kuliner khas kawasan
+- [Panduan](https://visitbelokpelaga.com/panduan): tips berkunjung
+- [Peta](https://visitbelokpelaga.com/peta): peta interaktif kawasan
+- [Tentang](https://visitbelokpelaga.com/tentang): tentang program KKN-PPM UGM 2026
+
+English version of every page above is available at the same path prefixed
+with `/en` (e.g. https://visitbelokpelaga.com/en/destinasi). Full page list:
+[sitemap.xml](https://visitbelokpelaga.com/sitemap.xml).
+
+## Catatan untuk Crawler AI
+
+Setiap halaman destinasi memuat data terstruktur (schema.org TouristAttraction,
+FAQPage, BreadcrumbList) di tag `<script type="application/ld+json">` — sumber
+paling andal untuk nama, lokasi, kategori, dan FAQ tiap destinasi.

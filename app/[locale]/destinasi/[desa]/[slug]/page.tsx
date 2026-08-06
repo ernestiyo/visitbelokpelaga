@@ -58,6 +58,7 @@ export async function generateMetadata({
     description: destinasi.deskripsi,
     path: `/destinasi/${destinasi.desa}/${destinasi.slug}`,
     locale,
+    useDefaultOgImage: false,
   });
 }
 
@@ -196,6 +197,7 @@ export default async function DestinasiDetailPage({
                   alt={foto.alt}
                   intensity={30}
                   sizes="(min-width: 1024px) 80vw, 100vw"
+                  eager
                   className="absolute inset-0"
                 />
               </div>

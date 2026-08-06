@@ -21,7 +21,7 @@ import {
 } from "@/lib/legacyPhotos";
 import { localizedPath, toLocale } from "@/lib/i18n";
 import { generatePageMetadata } from "@/lib/metadata";
-import { websiteSchema } from "@/lib/schema";
+import { organizationSchema, websiteSchema } from "@/lib/schema";
 import { cn } from "@/lib/utils";
 import { localizedDesaList } from "@/translations/desa.en";
 import { localizedDestinasiList } from "@/translations/destinasi.en";
@@ -57,6 +57,7 @@ export async function generateMetadata({ params }: HomeProps): Promise<Metadata>
         : "Jelajahi Desa Wisata Pelaga dan Belok/Sidan di Kecamatan Petang, Kabupaten Badung, Bali: air terjun, kebun kopi dan jeruk, ladang bunga gumitir, hingga jalur trekking dataran tinggi.",
     path: "/",
     locale,
+    useDefaultOgImage: false,
   });
 }
 
@@ -119,6 +120,10 @@ export default async function Home({ params }: HomeProps) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema(locale)) }}
       />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema(locale)) }}
+      />
 
       {/* A) Hero — satu-satunya momen dark full-bleed yang disengaja */}
       <section className="relative -mt-18 flex min-h-screen flex-col justify-center overflow-hidden bg-dark-900 px-5 py-20 md:px-8 lg:px-16">
@@ -127,6 +132,7 @@ export default async function Home({ params }: HomeProps) {
           alt={HERO_PHOTO.alt}
           intensity={60}
           tone="dark"
+          eager
           className="absolute inset-0 z-0"
         />
         <div className="absolute inset-0 z-[1] bg-dark-900/50 mix-blend-multiply" />

@@ -209,6 +209,43 @@ export function touristDestinationSchema(
   };
 }
 
+export interface OrganizationSchema {
+  "@context": "https://schema.org";
+  "@type": "Organization";
+  name: string;
+  url: string;
+  logo: string;
+  description: string;
+  inLanguage: string;
+  areaServed: {
+    "@type": "AdministrativeArea";
+    name: string;
+  };
+}
+
+// Sinyal entitas untuk Knowledge Panel & GEO (mesin jawab AI mengandalkan
+// data entitas terstruktur untuk memutuskan sumber mana yang dikutip).
+// sameAs (Instagram/Facebook resmi desa) sengaja belum diisi — tambahkan
+// begitu akunnya ada, supaya tidak menaut ke profil yang salah/belum ada.
+export function organizationSchema(locale: Locale): OrganizationSchema {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: SITE_NAME,
+    url: absoluteUrl("/", locale),
+    logo: `${SITE_URL}/images/logo/logo-belokkepelaga.png`,
+    description:
+      locale === "en"
+        ? "Tourism information initiative for Pelaga and Belok/Sidan tourism villages, Kecamatan Petang, Badung Regency, Bali, built as part of UGM's 2026 KKN-PPM community service program."
+        : "Inisiatif informasi wisata untuk Desa Wisata Pelaga dan Belok/Sidan, Kecamatan Petang, Kabupaten Badung, Bali, dibuat dalam rangka KKN-PPM UGM 2026.",
+    inLanguage: inLanguageTag(locale),
+    areaServed: {
+      "@type": "AdministrativeArea",
+      name: "Kecamatan Petang, Kabupaten Badung, Bali",
+    },
+  };
+}
+
 export function websiteSchema(locale: Locale): WebSiteSchema {
   return {
     "@context": "https://schema.org",

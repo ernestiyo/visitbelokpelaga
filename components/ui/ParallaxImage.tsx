@@ -16,6 +16,10 @@ export interface ParallaxImageProps {
   sizes?: string;
   /** Warna skeleton loader — "dark" untuk section dark-900 (mis. Hero) */
   tone?: "light" | "dark";
+  /** true untuk foto LCP di atas fold (mis. Hero halaman) — matikan lazy-load.
+   * Next 16 di proyek ini deprecate prop `priority`; ganti `loading="eager"` +
+   * `fetchPriority="high"` (lihat node_modules/next/dist/docs .../image.md). */
+  eager?: boolean;
 }
 
 export function ParallaxImage({
@@ -25,6 +29,7 @@ export function ParallaxImage({
   intensity = 40,
   sizes = "100vw",
   tone = "light",
+  eager = false,
 }: ParallaxImageProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const layerRef = useRef<HTMLDivElement>(null);
@@ -81,6 +86,8 @@ export function ParallaxImage({
           sizes={sizes}
           tone={tone}
           className="object-cover"
+          loading={eager ? "eager" : undefined}
+          fetchPriority={eager ? "high" : undefined}
         />
       </div>
     </div>

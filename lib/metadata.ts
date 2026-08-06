@@ -4,7 +4,9 @@ import { DEFAULT_LOCALE, localizedPath } from "./i18n";
 
 export const SITE_NAME = "Visit Belok Pelaga";
 export const SITE_URL = "https://visitbelokpelaga.com";
-export const DEFAULT_OG_IMAGE = "/images/hero/og-default.jpg";
+// Fallback untuk route yang TIDAK punya opengraph-image.tsx sendiri (lihat
+// lib/og.ts) — dipakai apa adanya, sekadar foto asli (bukan kartu bermerek).
+const DEFAULT_OG_IMAGE = "/images/legacy/foto-objek-wisata/tukad-bangkung-edited-hero.webp";
 
 export interface GeneratePageMetadataOptions {
   /** Judul halaman, tanpa nama situs — template di root layout menambahkannya otomatis */
@@ -14,8 +16,16 @@ export interface GeneratePageMetadataOptions {
   /** Path relatif halaman TANPA prefix locale, contoh: "/destinasi/pelaga/air-terjun-nungnung" */
   path: string;
   locale: Locale;
-  /** Path gambar OG relatif terhadap metadataBase, default ke gambar OG situs */
-  ogImage?: string;
+  /**
+   * Set `false` HANYA kalau route ini punya opengraph-image.tsx sendiri di
+   * folder page.tsx yang sama (mis. destinasi/[desa]/[slug], desa/[slug],
+   * homepage — lihat app/[locale]/**\/opengraph-image.tsx). Next.js
+   * memberi metadata eksplisit (field `images` di sini) prioritas di atas
+   * file convention tsb, dan — sudah diverifikasi lewat build — file
+   * convention di folder ANCESTOR TIDAK diwariskan ke route sibling/cucu
+   * di fork Next.js 16 ini, jadi tiap route lain tetap butuh fallback manual.
+   */
+  useDefaultOgImage?: boolean;
 }
 
 const OG_LOCALE: Record<Locale, string> = {
@@ -28,11 +38,15 @@ export function generatePageMetadata({
   description,
   path,
   locale,
-  ogImage = DEFAULT_OG_IMAGE,
+  useDefaultOgImage = true,
 }: GeneratePageMetadataOptions): Metadata {
   const socialTitle = `${title} | ${SITE_NAME}`;
   const canonicalPath = localizedPath(path, locale);
   const otherLocale: Locale = locale === "en" ? "id" : "en";
+  // `images` HARUS benar-benar tidak ada di object (bukan cuma undefined)
+  // supaya Next.js jatuh ke file convention opengraph-image.tsx — key yang
+  // ada dengan value undefined tetap dianggap "diset" dan memblokir fallback.
+  const images = useDefaultOgImage ? [DEFAULT_OG_IMAGE] : null;
 
   return {
     title,
@@ -50,7 +64,7 @@ export function generatePageMetadata({
       description,
       url: canonicalPath,
       siteName: SITE_NAME,
-      images: [{ url: ogImage }],
+      ...(images ? { images: images.map((url) => ({ url })) } : {}),
       locale: OG_LOCALE[locale],
       alternateLocale: OG_LOCALE[otherLocale],
       type: "website",
@@ -59,7 +73,7 @@ export function generatePageMetadata({
       card: "summary_large_image",
       title: socialTitle,
       description,
-      images: [ogImage],
+      ...(images ? { images } : {}),
     },
   };
 }
