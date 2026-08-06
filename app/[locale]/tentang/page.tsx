@@ -144,7 +144,7 @@ export default async function TentangPage({ params }: TentangPageProps) {
 
           <RevealOnView variant="fade-up" delayMs={120} className="mt-12">
             <div className="relative overflow-hidden py-4 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
-              <div className="flex w-max animate-marquee items-center gap-20">
+              <div className="flex w-max animate-marquee items-center gap-5">
                 {[0, 1].map((salinan) => (
                   <Image
                     key={salinan}
