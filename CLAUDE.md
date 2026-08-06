@@ -224,8 +224,8 @@ adalah default untuk section dua-kolom — bukan pengecualian sesekali.
 - Lokasi: Kecamatan Petang, Kabupaten Badung, Bali (utara Pelaga)
 - Ketinggian: 1.500 mdpl
 - Akses: melalui Desa Pelaga via Jembatan Tukad Bangkung
-- Spot utama: Ladang Bunga Gumitir, Air Terjun Sudamala, Jembatan Tukad Bangkung,
-  Trekking Hutan, Kebun Jeruk & Kopi
+- Spot utama: Ladang Bunga Gumitir, Jembatan Tukad Bangkung, Trekking Hutan,
+  Kebun Jeruk & Kopi
 - Komoditas: jeruk, kopi, sayuran, bunga gumitir
 
 ---

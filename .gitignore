@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# raw/working photo material — not used by the app, see public/images/legacy for the processed copies actually wired in
+public/images/PARIWISATA/

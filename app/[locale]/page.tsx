@@ -98,7 +98,12 @@ export default async function Home({ params }: HomeProps) {
 
   // Diurutkan berdasarkan jumlah highlight; jika seri, destinasi yang sudah
   // punya foto asli (lihat lib/legacyPhotos.ts) diprioritaskan.
+  // "air-terjun-tukad-bangkung" sengaja dikecualikan dari featured homepage —
+  // digantikan "jembatan-tukad-bangkung" yang mencakup tema serupa (lembah)
+  // plus kuliner ber-view di sekitarnya. Foto air terjunnya tetap tampil di
+  // halaman destinasinya sendiri.
   const featuredDestinasi = [...destinasiList]
+    .filter((d) => d.slug !== "air-terjun-tukad-bangkung")
     .sort((a, b) => {
       const highlightDiff = b.highlight.length - a.highlight.length;
       if (highlightDiff !== 0) return highlightDiff;

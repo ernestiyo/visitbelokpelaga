@@ -152,7 +152,9 @@ export default async function BudayaPage({ params }: BudayaPageProps) {
 
           <div className="mt-14 grid gap-6 sm:grid-cols-2">
             {jejakSuciList.map((situs, index) => {
-              const foto = situs.destinasiSlug ? DESTINASI_PHOTOS[situs.destinasiSlug] : undefined;
+              // Situs tanpa destinasiSlug (belum terdokumentasi di data/destinasi.ts)
+              // pakai id-nya sendiri sebagai key foto — lihat lib/legacyPhotos.ts.
+              const foto = DESTINASI_PHOTOS[situs.destinasiSlug ?? situs.id];
               return (
                 <RevealOnView key={situs.id} variant="fade-up" delayMs={index * 70}>
                   <article className="flex h-full flex-col overflow-hidden rounded-[4px] border border-cream-200 bg-cream-50 shadow-sm">

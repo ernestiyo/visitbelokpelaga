@@ -132,13 +132,6 @@ export const destinasiTranslationsEn: Record<string, DestinasiTranslation> = {
       "Located in Banjar Bukian",
     ],
   },
-  "lala-farm": {
-    deskripsi:
-      "A local farm/smallholding in the Pelaga area. The guidebook lists it among the attractions without a detailed description — field information still needs to be filled in.",
-    tips: [
-      "No official description yet from the guidebook or Google Maps — a field visit is recommended before promoting this spot",
-    ],
-  },
   "bali-jhon-swing": {
     deskripsi:
       "A destination combining a restaurant, café, and swing rides set against Pelaga's valleys and hills. The swing fee is usually separate from food.",
@@ -168,11 +161,13 @@ export const destinasiTranslationsEn: Record<string, DestinasiTranslation> = {
       "One of the tallest bridges in Asia, with pillars about 71 meters high",
       "Valley and mountain views from up high",
       "The main landmark for food stalls, cafés, and cycling routes in the Petang area",
+      "Surrounded by a dozen-plus warungs and eateries along Jl. Catur — several have dining tables with direct views of the bridge and valley",
     ],
     tips: [
       "Stop only in the areas provided for photos — avoid stopping in the middle of the traffic lane",
       "Visit on a clear day so the valley view isn't obscured by fog",
       "Bring a jacket — it gets quite windy up on the bridge",
+      "After taking photos, stop by one of the warungs near the bridge for a meal with a valley view — several are known for freshwater fish dishes like mujair nyat-nyat",
     ],
     faq: [
       {
@@ -305,20 +300,6 @@ export const destinasiTranslationsEn: Record<string, DestinasiTranslation> = {
       "A crop-to-cup concept: see the farm-to-roasting process firsthand",
       "Organic Balinese Arabica coffee-tasting packages",
       "An integrated café on site",
-    ],
-  },
-  "air-terjun-sudamala": {
-    nama: "Sudamala Waterfall",
-    deskripsi:
-      "A hidden, still-pristine waterfall in the forests of Belok/Sidan, reached via a short trek past local citrus and coffee farms.",
-    highlight: [
-      "A natural setting, still rarely visited",
-      "A short trek past local citrus and coffee farms",
-      "Clear water straight from the highland forest",
-    ],
-    tips: [
-      "Use a local guide — the route isn't fully clear yet",
-      "Wear non-slip footwear — the trail can be slippery in the rainy season",
     ],
   },
   "trekking-hutan": {

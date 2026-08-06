@@ -228,23 +228,6 @@ export const destinasiList: Destinasi[] = [
     faq: [],
   },
   {
-    id: "pelaga-07",
-    slug: "lala-farm",
-    desa: "pelaga",
-    nama: "Lala Farm",
-    deskripsi:
-      "Kebun/peternakan lokal di kawasan Pelaga. Guidebook memasukkannya ke daftar atraksi tanpa deskripsi rinci. Informasi lapangan masih perlu dilengkapi.",
-    kategori: "Agro",
-    koordinat: { lat: -8.3124672, lng: 115.2308395 },
-    jamBuka: "Tidak tercantum",
-    hargaTiket: null,
-    highlight: [],
-    tips: [
-      "Belum ada deskripsi resmi dari guidebook maupun Google Maps, disarankan survei lapangan sebelum dipromosikan",
-    ],
-    faq: [],
-  },
-  {
     id: "pelaga-08",
     slug: "bali-jhon-swing",
     desa: "pelaga",
@@ -288,11 +271,13 @@ export const destinasiList: Destinasi[] = [
       "Salah satu jembatan tertinggi di Asia, pilar setinggi ±71 meter",
       "Panorama lembah dan pegunungan dari ketinggian",
       "Titik patokan utama warung, kafe, dan rute sepeda di kawasan Petang",
+      "Dikelilingi belasan warung dan rumah makan di sepanjang Jl. Catur — beberapa punya meja makan dengan pemandangan langsung ke jembatan dan lembah",
     ],
     tips: [
       "Berhenti di area yang aman dan disediakan untuk berfoto, hindari berhenti di tengah jalur kendaraan",
       "Kunjungi saat cuaca cerah agar pemandangan lembah terlihat jelas tanpa kabut",
       "Bawa jaket karena angin di area jembatan cukup kencang",
+      "Setelah berfoto, mampir ke salah satu warung di sekitar jembatan untuk makan sambil menikmati pemandangan lembah — beberapa terkenal dengan menu ikan air tawar seperti mujair nyat-nyat",
     ],
     faq: [
       {
@@ -498,28 +483,6 @@ export const destinasiList: Destinasi[] = [
   },
   // BELUM TERVERIFIKASI guidebook — data awal proyek, perlu dicek lapangan
   // oleh tim Proker 1 sebelum dipublikasikan sebagai fakta final.
-  {
-    id: "belok-sidan-06",
-    slug: "air-terjun-sudamala",
-    desa: "belok-sidan",
-    nama: "Air Terjun Sudamala",
-    deskripsi:
-      "Air terjun tersembunyi di hutan Belok/Sidan yang masih alami, ditempuh dengan trekking pendek melewati kebun jeruk dan kopi warga.",
-    kategori: "Alam",
-    koordinat: { lat: -8.2148, lng: 115.1877 },
-    jamBuka: "08.00 - 17.00 WITA",
-    hargaTiket: 15000,
-    highlight: [
-      "Suasana alami dan masih jarang dikunjungi wisatawan",
-      "Trekking pendek melewati kebun jeruk dan kopi warga",
-      "Air jernih langsung dari hutan dataran tinggi",
-    ],
-    tips: [
-      "Gunakan jasa pemandu lokal karena akses jalan menuju lokasi belum sepenuhnya jelas",
-      "Kenakan alas kaki anti-selip karena jalur trekking bisa licin saat musim hujan",
-    ],
-    faq: [],
-  },
   {
     id: "belok-sidan-07",
     slug: "trekking-hutan",
