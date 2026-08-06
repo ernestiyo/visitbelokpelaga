@@ -121,6 +121,23 @@ body {
   );
 }
 
+/* Sponsor marquee (/tentang) — strip logo digandakan dua kali berdampingan
+   lalu digeser -50% supaya loop-nya mulus (ujung salinan pertama nyambung
+   persis ke awal salinan kedua yang identik). Dinonaktifkan otomatis oleh
+   blok prefers-reduced-motion di atas. */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 28s linear infinite;
+}
+
 /* Peta (/peta) — desaturasi tile OSM supaya nyatu ke kanvas cream/dark,
    hanya kena tile-nya sendiri supaya pin custom (dark/gold) tetap penuh warna. */
 .map-tile-muted .leaflet-tile-pane {

@@ -202,10 +202,10 @@ export const en = {
     introBefore:
       "visitbelokpelaga.com was created as part of KKN-PPM UGM Period II 2026, a community service program from Universitas Gadjah Mada that placed students from across disciplines in Desa Pelaga and Desa Belok/Sidan, Petang District, Badung Regency, Bali, for a full program period. On the ground, the unit is known as",
     unitHighlight: "Belok ke Pelaga",
-    statMahasiswa: "Students",
-    statProgramStudi: "Study Programs",
-    statFakultas: "Faculties",
-    statDesaDampingan: "Partner Villages",
+    sponsorLabel: "Support",
+    sponsorHeading: "Thank You for the Support",
+    sponsorParagraph:
+      "This unit's work programs wouldn't have been possible without support from many parties — sponsors, partners, and institutions who believed in what we're doing in Pelaga and Belok/Sidan. Thank you so much for all the support.",
     kontributorLabel: "Website Contributors",
     kontributorHeading: "Who Built This Website",
     kontributorIntro: (jumlahKontributor: number, jumlahTotal: number) =>

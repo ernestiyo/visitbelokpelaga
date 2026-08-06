@@ -2,13 +2,11 @@ import { AtSign } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Button } from "@/components/ui/Button";
-import { CountUp } from "@/components/ui/CountUp";
 import { Ornamen } from "@/components/ui/Ornamen";
 import { RevealOnView } from "@/components/ui/RevealOnView";
 import { ScrollDrift } from "@/components/ui/ScrollDrift";
 import { SectionRule } from "@/components/ui/SectionRule";
 import { getDictionary } from "@/dictionaries";
-import { desaList } from "@/data/desa";
 import type { AnggotaTim } from "@/data/tim";
 import { localizedPath, toLocale } from "@/lib/i18n";
 import { generatePageMetadata } from "@/lib/metadata";
@@ -39,6 +37,12 @@ const LOGO_BELOK_KE_PELAGA = {
 
 const LOGO_LIST = [LOGO_UGM, LOGO_KKN_PPM_UGM, LOGO_BELOK_KE_PELAGA];
 
+const SPONSOR_STRIP = {
+  src: "/images/sponsor.png",
+  width: 6775,
+  height: 919,
+};
+
 function isKontributor(anggota: AnggotaTim): boolean {
   return Boolean(anggota.kontribusiWebsite);
 }
@@ -66,9 +70,6 @@ export default async function TentangPage({ params }: TentangPageProps) {
     .filter(isKontributor)
     .sort((a, b) => (a.prioritasWebsite ?? 99) - (b.prioritasWebsite ?? 99));
   const pendukung = timList.filter((anggota) => !isKontributor(anggota));
-
-  const jumlahProdi = new Set(timList.map((anggota) => anggota.prodi)).size;
-  const jumlahFakultas = new Set(timList.map((anggota) => anggota.fakultas)).size;
 
   return (
     <>
@@ -123,27 +124,51 @@ export default async function TentangPage({ params }: TentangPageProps) {
               </ScrollDrift>
             </RevealOnView>
           </div>
-
-          <div className="mt-14 grid grid-cols-2 gap-x-8 gap-y-10 border-t border-cream-200 pt-10 sm:grid-cols-4">
-            {[
-              { value: timList.length, suffix: dict.tentang.statMahasiswa },
-              { value: jumlahProdi, suffix: dict.tentang.statProgramStudi },
-              { value: jumlahFakultas, suffix: dict.tentang.statFakultas },
-              { value: desaList.length, suffix: dict.tentang.statDesaDampingan },
-            ].map((stat, index) => (
-              <RevealOnView key={stat.suffix} variant="fade-up" delayMs={index * 80}>
-                <p className="font-display text-4xl text-dark-900 sm:text-5xl">
-                  <CountUp value={stat.value} locale={locale} className="tabular-nums" />
-                </p>
-                <p className="mt-1 text-sm text-cream-500">{stat.suffix}</p>
-              </RevealOnView>
-            ))}
-          </div>
         </div>
       </section>
 
-      {/* B) Kontributor website — kanvas cream-100, list editorial dengan ordinal */}
-      <section className="relative overflow-hidden bg-cream-100 px-5 py-16 md:px-8 lg:px-16 lg:py-24">
+      {/* A2) Sponsor & dukungan — kanvas cream-100, strip logo marquee tak
+      berujung (digandakan 2x lalu digeser -50%, lihat .animate-marquee di
+      globals.css). Gambar sumber tunggal (public/images/sponsor.png). */}
+      <section className="relative overflow-hidden bg-cream-100 px-5 py-16 md:px-8 lg:px-16 lg:py-20">
+        <div className="relative mx-auto max-w-6xl">
+          <SectionRule ornament="divider-horizontal" label={dict.tentang.sponsorLabel} />
+          <RevealOnView variant="fade-up" className="mt-6">
+            <h2 className="max-w-2xl font-display text-title text-dark-900 sm:text-display">
+              {dict.tentang.sponsorHeading}
+            </h2>
+            <p className="mt-4 max-w-2xl text-base leading-relaxed text-cream-500">
+              {dict.tentang.sponsorParagraph}
+            </p>
+          </RevealOnView>
+
+          <RevealOnView variant="fade-up" delayMs={120} className="mt-12">
+            <div className="relative overflow-hidden py-4 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
+              <div className="flex w-max animate-marquee items-center gap-20">
+                {[0, 1].map((salinan) => (
+                  <Image
+                    key={salinan}
+                    src={SPONSOR_STRIP.src}
+                    alt={
+                      salinan === 0
+                        ? "Logo sponsor dan mitra pendukung program KKN-PPM UGM Belok ke Pelaga"
+                        : ""
+                    }
+                    aria-hidden={salinan === 1}
+                    width={SPONSOR_STRIP.width}
+                    height={SPONSOR_STRIP.height}
+                    className="h-14 w-auto shrink-0 object-contain sm:h-20"
+                    priority={salinan === 0}
+                  />
+                ))}
+              </div>
+            </div>
+          </RevealOnView>
+        </div>
+      </section>
+
+      {/* B) Kontributor website — kanvas cream-50, list editorial dengan ordinal */}
+      <section className="relative overflow-hidden bg-cream-50 px-5 py-16 md:px-8 lg:px-16 lg:py-24">
         <div className="pointer-events-none absolute top-1/3 right-0 z-0 hidden h-72 w-72 translate-x-1/3 text-dark-900/5 lg:block xl:h-96 xl:w-96">
           <ScrollDrift rotate={-30} y={80} scale={0.1} className="h-full w-full">
             <Ornamen name="barong-complex" className="h-full w-full" />
@@ -188,8 +213,8 @@ export default async function TentangPage({ params }: TentangPageProps) {
         </div>
       </section>
 
-      {/* C) Tim pendukung — kanvas cream, panel asimetris */}
-      <section className="relative overflow-hidden bg-cream-50 px-5 py-16 md:px-8 lg:px-16 lg:py-24">
+      {/* C) Tim pendukung — kanvas cream-100, panel asimetris */}
+      <section className="relative overflow-hidden bg-cream-100 px-5 py-16 md:px-8 lg:px-16 lg:py-24">
         <div className="pointer-events-none absolute top-1/2 left-0 z-0 hidden h-72 w-72 -translate-x-1/3 -translate-y-1/2 text-gold-500/15 lg:block xl:h-96 xl:w-96">
           <ScrollDrift rotate={90} y={80} className="h-full w-full">
             <Ornamen name="mandala-lotus" className="h-full w-full" />
@@ -230,8 +255,8 @@ export default async function TentangPage({ params }: TentangPageProps) {
         </div>
       </section>
 
-      {/* D) Tentang program — kanvas cream-100, penutup */}
-      <section className="relative overflow-hidden bg-cream-100 px-5 py-16 md:px-8 lg:px-16 lg:py-24">
+      {/* D) Tentang program — kanvas cream-50, penutup */}
+      <section className="relative overflow-hidden bg-cream-50 px-5 py-16 md:px-8 lg:px-16 lg:py-24">
         <div className="pointer-events-none absolute right-0 bottom-0 h-32 w-32 translate-x-6 translate-y-6 rotate-180 text-dark-900/10">
           <RevealOnView variant="slide-left" className="h-full w-full">
             <ScrollDrift rotate={70} className="h-full w-full">

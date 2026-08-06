@@ -202,10 +202,10 @@ export const id = {
     introBefore:
       "visitbelokpelaga.com lahir dari KKN-PPM UGM Periode II Tahun 2026, program pengabdian masyarakat Universitas Gadjah Mada yang menempatkan mahasiswa lintas program studi di Desa Pelaga dan Desa Belok/Sidan, Kecamatan Petang, Kabupaten Badung, Bali, selama satu periode penuh. Di lapangan, unit ini dikenal sebagai",
     unitHighlight: "Belok ke Pelaga",
-    statMahasiswa: "Mahasiswa",
-    statProgramStudi: "Program Studi",
-    statFakultas: "Fakultas",
-    statDesaDampingan: "Desa Dampingan",
+    sponsorLabel: "Dukungan",
+    sponsorHeading: "Terima Kasih atas Dukungannya",
+    sponsorParagraph:
+      "Program kerja unit ini tidak akan berjalan tanpa dukungan dari berbagai pihak — mulai dari sponsor, mitra, hingga instansi yang percaya pada apa yang kami kerjakan di Pelaga dan Belok/Sidan. Terima kasih banyak atas segala bentuk supportnya.",
     kontributorLabel: "Kontributor Website",
     kontributorHeading: "Yang Membangun Website Ini",
     kontributorIntro: (jumlahKontributor: number, jumlahTotal: number) =>
