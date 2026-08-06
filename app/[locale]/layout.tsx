@@ -1,3 +1,5 @@
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata } from "next";
 import { Konkhmer_Sleokchher } from "next/font/google";
 import localFont from "next/font/local";
@@ -66,6 +68,8 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
         <Navbar crownSvg={crownSvg} locale={locale} />
         <main className="flex-1 pt-18">{children}</main>
         <Footer locale={locale} dict={dict.footer} navDict={dict.nav} />
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );
